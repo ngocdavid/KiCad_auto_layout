@@ -56,7 +56,7 @@ Compiler KiCad 10 đã mở cho candidate; báo cáo RC4 xác nhận 26/26 fixtu
 REVIEW chỉ đọc, báo cáo ở ngoài project hoặc thư mục review/evidence mới; `skillctl review BOARD` là kiểm kê headless, không tự thực hiện toàn bộ 457 kiểm tra. Đọc playbook DESIGN_REVIEW để chạy review đầy đủ. REPAIR dùng ECO có phạm vi duyệt, bảo vệ baseline và kiểm tra lại; `skillctl repair` không tự sửa PCB. Không thêm router nhiều lớp, fanout, Freerouting hay quyền import via. Những phần này dành cho V3.8. KiCad 10, Windows/macOS, ba board thật và hiệu quả token thực tế cần nghiệm thu độc lập. Tài liệu V3.6.x lịch sử chỉ tham khảo, không dùng để vượt chính sách V3.7.
 
 ## 8. Lịch sử bổ sung RC2
-Đọc `references/V37_RC2_COMPLETION.md` để sử dụng full ledger, mapping evidence, dependency hash, so sánh ECO, review tổng hợp và native qualification. RC1 V3.7 phải được xác minh bằng bộ RC1 gốc trước khi reset trên bản sao bằng `workflow.py reapprove-v37`; không sao chép chữ ký cũ. V3.6 không bị buộc migration. Tại thời điểm RC2, compiler KiCad 10 còn bị chặn; V3.7.0 sử dụng chính sách mới ở phần cuối.
+RC1 V3.7 phải được xác minh bằng bộ RC1 gốc trước khi reset trên bản sao bằng `workflow.py reapprove-v37`; không sao chép chữ ký cũ. V3.6 không bị buộc migration. Tại thời điểm RC2, compiler KiCad 10 còn bị chặn; V3.7.0 sử dụng chính sách mới ở phần cuối.
 
 
 ## RC3 — Tinh chỉnh vận hành
@@ -70,7 +70,7 @@ RC4 đã bổ sung 14 fixture nâng cao vào 12 fixture sàn chế tạo của R
 .\.venv\Scripts\python.exe scripts\native_release_v37.py --kicad-cli "C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" -o review\native-v37.json
 ```
 
-Thay đường dẫn CLI bằng đường dẫn cài đặt thực tế. Runner tự tạo đủ 26 fixture trong thư mục tạm, chạy native DRC và giữ báo cáo, mã băm, phiên bản CLI, cùng loại và tên rule. `READY_FOR_HUMAN_NATIVE_REVIEW` chỉ cho biết các control phù hợp và cần kỹ sư xem xét; `NOT_TESTED` hoặc `BLOCKED` không cho phép phát hành. Không có cờ mở khóa tự động. Không chạy lại phê duyệt chỉ vì nâng cấp RC3→RC4 nếu kiểm tra chữ ký/evidence hiện có vẫn đạt. Xem `references/V37_NATIVE_QUALIFICATION.md` để kiểm tra ngữ nghĩa và phạm vi nghiệm thu.
+Thay đường dẫn CLI bằng đường dẫn cài đặt thực tế. Runner tự tạo đủ 26 fixture trong thư mục tạm, chạy native DRC và giữ báo cáo, mã băm, phiên bản CLI, cùng loại và tên rule. `READY_FOR_HUMAN_NATIVE_REVIEW` chỉ cho biết các control phù hợp và cần kỹ sư xem xét; `NOT_TESTED` hoặc `BLOCKED` không cho phép phát hành. Không có cờ mở khóa tự động. Không chạy lại phê duyệt chỉ vì nâng cấp RC3→RC4 nếu kiểm tra chữ ký/evidence hiện có vẫn đạt. Xem `references/V37_STABLE_RELEASE.md` để kiểm tra ngữ nghĩa và phạm vi nghiệm thu.
 
 ## V3.7.0 — sử dụng hiện hành
 Đọc `references/V37_STABLE_RELEASE.md` trước khi nâng cấp. `kicad_major: 10` sinh candidate chưa xác minh; bắt buộc native DRC và phê duyệt dự án. Validator SHA-256 thay đổi, không dùng chữ ký RC2/RC3/RC4 như phê duyệt Stable.

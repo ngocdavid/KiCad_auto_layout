@@ -1,3 +1,0 @@
-# Five-stage release control
-
-Stages 1 schematic/ERC + pinmux/power/audit; 2 footprint/placement; 3 routing + project rules + electrical/native DRC; 4 optimized board, DRC, return path; 5 verified PCBA exports. Record immutable evidence for each kind with `scripts/workflow.py --project <copy> record <stage> <kind> <file>`. Human approval uses an external Ed25519 private key; `record/status/check/pcba_release` verify using the external read-only `PCB_AGENT_PUBLIC_KEY_FILE`. No private key is needed by Agent. Always preserve raw reports and compare input SHA against the recorded board/schematic. No automatic stage advancement. See `STAGE_INDEX.md` and `REPORT_SCHEMAS.md`.

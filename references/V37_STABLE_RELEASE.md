@@ -1,7 +1,7 @@
 # V3.7.0 Stable — Native compatibility and migration
 
 ## Evidence boundary
-The supplied 2026-12-07 RC4 native report is archived in `references/archive/VALIDATION_REPORT_V37_RC4_NATIVE.md`. Its RC4 ZIP SHA-256 was checked against the actual input archive: `9a62566293513f94782c9e8e9215e0d088f88bc5c5a420485f04c6cf2108989c`. The report states 476/476 Python tests, 26/26 native controls on Ubuntu 24.04 + KiCad 10.0.8, and a signed 5-stage native fixture with 24 manufacturing artifacts. Raw files mentioned by the report were not supplied. These are external RC4 results, not independent native tests of Stable.
+The supplied 2026-12-07 RC4 native report (retained in git history) had its RC4 ZIP SHA-256 checked against the actual input archive: `9a62566293513f94782c9e8e9215e0d088f88bc5c5a420485f04c6cf2108989c`. The report states 476/476 Python tests, 26/26 native controls on Ubuntu 24.04 + KiCad 10.0.8, and a signed 5-stage native fixture with 24 manufacturing artifacts. Raw files mentioned by the report were not supplied. These are external RC4 results, not independent native tests of Stable.
 
 ## Compiler and project verification
 `kicad_major: 10` is now supported for **CANDIDATE_UNVALIDATED** generation. Target 10 uses the same syntax branch as target 9, including `within_diff_pairs`. Existing overlap, floors, layer/whole-route and review guards remain. On all 26 controls target 9 and 10 must emit identical DRU bytes. Do not treat compatibility as manufacturing approval. For any installed KiCad version rerun native controls and project-specific DRC; other 10.x builds are not certified by the RC4 report.

@@ -23,7 +23,7 @@ python scripts/native_smoke_v37.py PROJECT/board.kicad_pcb -o smoke.json
 Headless inventory never authorizes routing; exact courtyard and routing candidate extraction still require verified native geometry. Use `--backend native` for native comparison. Native ERC/DRC and final engineering evidence remain mandatory. Compiler 10 candidate generation is enabled; `native_release_v37.py` runs all 26 qualification candidates; `compiler_probe_v37.py` remains a width-only diagnostic.
 
 ## Workflow
-See references/STAGE_INDEX.md, five playbooks, current policy and the 15 prompts. See references/LEGACY_SCHEMAS.md for explicit migration. Prior detailed technical reference documents remain available; their historical flags do not override the current policy. See VALIDATION_V38_STABLE.txt, VALIDATION_V37_STABLE.txt and historical validation reports for test scope, limitations and acceptance criteria. All 457 rule IDs and 25 conflicts preserved.
+See references/STAGE_INDEX.md, five playbooks, current policy and the 15 prompts. See references/LEGACY_SCHEMAS.md for explicit migration. Prior detailed technical reference documents remain available; their historical flags do not override the current policy. See VALIDATION_V38_STABLE.txt and CHANGELOG.md for test scope, limitations and acceptance criteria. All 457 rule IDs and 25 conflicts preserved.
 
 
 ## V3.8 layout tools
