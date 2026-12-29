@@ -29,6 +29,15 @@ class Paths(unittest.TestCase):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td);(p/'a').mkdir();(p/'b').touch()
    with self.assertRaises(ValueError):relative_name(p/'a',p/'b')
+ @unittest.skipIf(os.name=='nt','POSIX symlink root test')
+ def test_symlinked_root_relative_name(self):
+  with tempfile.TemporaryDirectory() as td:
+   base=Path(td);real=base/'real';real.mkdir();(real/'sub').mkdir();(real/'sub'/'a.kicad_sch').write_text('x',encoding='utf-8')
+   link=base/'link';link.symlink_to(real,target_is_directory=True)
+   self.assertEqual(relative_name(link,link/'sub'/'a.kicad_sch'),'sub/a.kicad_sch')
+   self.assertEqual(relative_name(link,real/'sub'/'a.kicad_sch'),'sub/a.kicad_sch')
+   outside=base/'out.kicad_sch';outside.write_text('y',encoding='utf-8');(real/'escape.kicad_sch').symlink_to(outside)
+   with self.assertRaises(ValueError):relative_name(link,link/'escape.kicad_sch')
  def test_case_collision(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);a=root/'A.kicad_sch';b=root/'a.kicad_sch'

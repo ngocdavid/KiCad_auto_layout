@@ -35,4 +35,4 @@ class OperationalRC3(unittest.TestCase):
     def test_policy_identity(self):
         sys.path.insert(0,str(ROOT))
         from evidence_engine.lifecycle import policy_stamp
-        self.assertEqual(policy_stamp(),{'policy_sha256':'c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd','validator_sha256':'7cc37fd4ba070ff0d126e37ac8ca06fbd00aeebbe5bceeb08329768e3ec8fb5c'})
+        self.assertEqual(policy_stamp(),{'policy_sha256':'c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd','validator_sha256':'76a44550ac2b72c14675e04b51a89b54ca3f5ac001487ca49ba52307290c2ee9'})

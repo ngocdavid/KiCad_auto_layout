@@ -6,5 +6,5 @@ External RC4 native qualification: as reported by user, Ubuntu 24.04, KiCad/pcbn
 All 377 baseline files preserved, 152 Python and 100 JSON byte-identical. Five original files changed: four Markdown files and pyproject.toml version metadata. No executable changes. Production schema remains V3.7; candidate subsystem stays opt-in and permanently quarantined. MST/fanout preview only; no BGA or SES importer. No automatic promotion. No approval reset for otherwise valid RC4 approvals solely due to release promotion. Earlier validator identities require controlled migration.
 {
   "policy_sha256": "c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd",
-  "validator_sha256": "7cc37fd4ba070ff0d126e37ac8ca06fbd00aeebbe5bceeb08329768e3ec8fb5c"
+  "validator_sha256": "76a44550ac2b72c14675e04b51a89b54ca3f5ac001487ca49ba52307290c2ee9"
 }

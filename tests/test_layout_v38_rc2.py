@@ -16,7 +16,7 @@ class RC2(unittest.TestCase):
         if safe:e['PYTHONSAFEPATH']='1'
         else:e.pop('PYTHONSAFEPATH',None)
         e.update(env or {})
-        return subprocess.run([sys.executable,*(['-P'] if safe else []),str(ROOT/'scripts'/script),*map(str,args)],cwd=cwd,env=e,capture_output=True,text=True,timeout=30)
+        return subprocess.run([sys.executable,*(['-P'] if safe and sys.version_info>=(3,11) else []),str(ROOT/'scripts'/script),*map(str,args)],cwd=cwd,env=e,capture_output=True,text=True,timeout=30)
     def test_native_module_entrypoint(self):
         with tempfile.TemporaryDirectory() as td:
             for safe in (True,False):
@@ -90,4 +90,4 @@ def LoadBoard(path):return Board()
                 with self.assertRaises(ValueError):append_copper(p,q,d,plan(d))
                 self.assertFalse(q.exists())
     def test_production_stamp(self):
-        self.assertEqual(policy_stamp(),{'policy_sha256':'c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd','validator_sha256':'7cc37fd4ba070ff0d126e37ac8ca06fbd00aeebbe5bceeb08329768e3ec8fb5c'})
+        self.assertEqual(policy_stamp(),{'policy_sha256':'c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd','validator_sha256':'76a44550ac2b72c14675e04b51a89b54ca3f5ac001487ca49ba52307290c2ee9'})

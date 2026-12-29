@@ -32,7 +32,7 @@ class Stable37(unittest.TestCase):
         env=dict(os.environ,PYTHONSAFEPATH='1');env.pop('PYTHONPATH',None)
         for name in ('apply_routes','embedded_schematic_audit','functional_group_constraints','native_smoke_v361','native_smoke_v362','route_core','routing_regression_check','routing_style_extract','schematic_pcb_parity','doctor','native_worker'):
             with self.subTest(name=name):
-                r=subprocess.run([sys.executable,'-P',str(ROOT/'scripts'/f'{name}.py'),'--help'],env=env,capture_output=True,timeout=15)
+                r=subprocess.run([sys.executable,*(['-P'] if sys.version_info>=(3,11) else []),str(ROOT/'scripts'/f'{name}.py'),'--help'],env=env,capture_output=True,timeout=15)
                 self.assertEqual(r.returncode,0,r.stderr.decode(errors='replace'))
     def test_doctor_explicit_interpreter_no_fallback(self):
         with patch.object(doctor,'invoke',side_effect=RuntimeError('no binding')) as call,patch.object(doctor,'probe',return_value={'native_cli':'NOT_FOUND'}):

@@ -47,9 +47,9 @@ class RC3(unittest.TestCase):
     def test_auto_fanout(self):
         q=json.loads((ROOT/'examples/layout_v38_demo/fanout_request.json').read_text());q.update(min_escape_mm=.9,max_escape_mm=3);r=auto_fanout(base.fixture(),q);self.assertEqual(r['status'],'FANOUT_PREVIEW_ONLY');self.assertEqual(r['results'][0]['status'],'ESCAPE_PREVIEW')
     def test_cli_safe_path(self):
-        r=subprocess.run([sys.executable,'-P',str(ROOT/'scripts/layout_rc3.py'),'--help'],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr)
+        r=subprocess.run([sys.executable,*(['-P'] if sys.version_info>=(3,11) else []),str(ROOT/'scripts/layout_rc3.py'),'--help'],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr)
     def test_stamp(self):
-        self.assertEqual(policy_stamp()['validator_sha256'],'7cc37fd4ba070ff0d126e37ac8ca06fbd00aeebbe5bceeb08329768e3ec8fb5c')
+        self.assertEqual(policy_stamp()['validator_sha256'],'76a44550ac2b72c14675e04b51a89b54ca3f5ac001487ca49ba52307290c2ee9')
     def test_unsigned_project(self):
         with tempfile.TemporaryDirectory() as t,self.assertRaises(ValueError):scope(t,base.fixture(),'G')
 class SignedRC3(unittest.TestCase):

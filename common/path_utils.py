@@ -13,12 +13,17 @@ def validate_relative(name):
     return PurePosixPath(name)
 
 def relative_name(root, path):
-    root=Path(root).resolve(); path=Path(path)
+    root_abs=Path(root).absolute(); resolved_root=root_abs.resolve(); path=Path(path)
     # Lexical name preserves project membership; resolve separately to reject escape.
-    absolute=path.absolute()
-    if not absolute.resolve().is_relative_to(root):
+    absolute=path.absolute(); resolved_path=absolute.resolve()
+    if not resolved_path.is_relative_to(resolved_root):
         raise ValueError('Path escapes project: '+str(path))
-    name=absolute.relative_to(root).as_posix()
+    if absolute.is_relative_to(resolved_root):
+        name=absolute.relative_to(resolved_root).as_posix()
+    elif absolute.is_relative_to(root_abs):
+        name=absolute.relative_to(root_abs).as_posix()
+    else:
+        name=resolved_path.relative_to(resolved_root).as_posix()
     validate_relative(name)
     return name
 

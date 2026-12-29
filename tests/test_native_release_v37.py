@@ -75,7 +75,7 @@ class NativeRelease(unittest.TestCase):
         _,_,profile=advanced.make('skew',False);old,_=compile_profile(profile);profile['kicad_major']=10
         new,report=compile_profile(profile);self.assertEqual(old,new);self.assertEqual(report['status'],'CANDIDATE_UNVALIDATED')
     def test_safe_path_report_no_overwrite(self):
-        out=self.root/'new'/'report.json';cmd=[sys.executable,'-P',str(ROOT/'scripts/native_release_v37.py'),'--kicad-cli',str(self.root/'missing'),'-o',str(out)]
+        out=self.root/'new'/'report.json';cmd=[sys.executable,*(['-P'] if sys.version_info>=(3,11) else []),str(ROOT/'scripts/native_release_v37.py'),'--kicad-cli',str(self.root/'missing'),'-o',str(out)]
         env=dict(os.environ,PYTHONSAFEPATH='1');env.pop('PYTHONPATH',None)
         p=subprocess.run(cmd,cwd=self.root,env=env,capture_output=True,timeout=30);self.assertEqual(p.returncode,2,p.stderr);raw=out.read_bytes();self.assertEqual(json.loads(raw)['status'],'NOT_TESTED');self.assertTrue(raw.endswith(b'\n'))
         p=subprocess.run(cmd,cwd=self.root,env=env,capture_output=True,timeout=30);self.assertNotEqual(p.returncode,0);self.assertEqual(out.read_bytes(),raw)

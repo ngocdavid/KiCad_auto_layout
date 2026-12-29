@@ -60,7 +60,7 @@ class SafePathRuntimeRC4(unittest.TestCase):
         (self.p/'pcbnew.py').write_text(FAKE+'\nFP.GetBoundingBox=lambda self,*args: Box()\nPCB_TRACK.GetNetCode=lambda self: 1\nPCB_TRACK.IsLocked=lambda self: False\nPCB_VIA.GetNetCode=lambda self: 1\n',encoding='utf-8')
         self.b=self.p/'board.kicad_pcb';self.b.write_text('fixture');self.s=self.p/'board.kicad_sch';self.s.write_text('fixture')
     def cli(self,name,*args):
-        r=subprocess.run([sys.executable,'-P',str(ROOT/'scripts'/name),*map(str,args)],cwd=self.p,env=self.env,capture_output=True,text=True,timeout=30)
+        r=subprocess.run([sys.executable,*(['-P'] if sys.version_info>=(3,11) else []),str(ROOT/'scripts'/name),*map(str,args)],cwd=self.p,env=self.env,capture_output=True,text=True,timeout=30)
         self.assertEqual(r.returncode,0,r.stderr);return r
     @unittest.skipIf(os.name=='nt','POSIX executable CLI fixture')
     def test_erc_and_xml_actual_cli_paths(self):
@@ -78,5 +78,5 @@ class SafePathRuntimeRC4(unittest.TestCase):
         # Deliberately missing CLI blocks after import/worker, before any source copy.
         c=self.p/'candidate.json';c.write_text(json.dumps({'schema':'kicad-routing-candidates-v2.6','all_routed':True,'source_sha256':hashlib.sha256(self.b.read_bytes()).hexdigest(),'routes':[]}))
         with tempfile.TemporaryDirectory() as td:
-            dest=Path(td)/'copy';r=subprocess.run([sys.executable,'-P',str(ROOT/'scripts/candidate_import_core.py'),'--project',str(self.p),'--destination',str(dest),'--board',self.b.name,'--candidates',str(c),'--kicad-cli','definitely-missing-rc4-cli','--apply'],cwd=self.p,env=self.env,capture_output=True,text=True,timeout=30)
+            dest=Path(td)/'copy';r=subprocess.run([sys.executable,*(['-P'] if sys.version_info>=(3,11) else []),str(ROOT/'scripts/candidate_import_core.py'),'--project',str(self.p),'--destination',str(dest),'--board',self.b.name,'--candidates',str(c),'--kicad-cli','definitely-missing-rc4-cli','--apply'],cwd=self.p,env=self.env,capture_output=True,text=True,timeout=30)
             self.assertNotEqual(r.returncode,0);self.assertIn('kicad-cli not installed',r.stderr);self.assertFalse(dest.exists())
