@@ -1,0 +1,146 @@
+{
+  "project": "example-arm-embedded",
+  "processor": {
+    "family": "arm-mcu",
+    "mpn": "TBD",
+    "package": "TBD",
+    "datasheet_revision": "",
+    "reference_manual_revision": "",
+    "errata_revision": ""
+  },
+  "blocks": {
+    "power_input": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "power_regulation": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "power_domains": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "processor": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "clock": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "reset_boot": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "program_debug": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "decoupling": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "external_interfaces": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "protection": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "dram": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "nonvolatile_storage": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "power_sequencing": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "high_speed_interfaces": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "thermal": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "analog": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "sensor": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "memory": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    },
+    "rf": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": ""
+    }
+  },
+  "power_domains": [
+    {
+      "name": "VDD",
+      "nominal_v": null,
+      "max_current_ma": null,
+      "source": "",
+      "evidence": ""
+    }
+  ],
+  "critical_pin_assignments": [],
+  "placement_relations": [],
+  "mechanically_locked_refs": [],
+  "open_decisions": [
+    {
+      "id": "confirm-exact-mpn-and-pinout",
+      "blocking": true,
+      "owner": "electrical-engineer"
+    }
+  ]
+}

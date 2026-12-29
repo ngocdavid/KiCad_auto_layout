@@ -1,0 +1,110 @@
+{
+  "family": "analog",
+  "variants": [
+    "ADC single",
+    "ADC differential",
+    "DAC voltage",
+    "DAC current",
+    "comparator",
+    "opamp",
+    "PGA",
+    "VREF",
+    "current sense",
+    "4-20mA",
+    "0-10V",
+    "plus minus 10V",
+    "thermocouple",
+    "RTD",
+    "bridge",
+    "strain gauge",
+    "load cell",
+    "capacitive touch",
+    "resistive touch",
+    "inductive sensor",
+    "resolver",
+    "sigma delta",
+    "DFSDM",
+    "MDF",
+    "AFE"
+  ],
+  "rules": [
+    {
+      "id": "IF-ANALOG-01",
+      "requirement": "Calculate source impedance and acquisition settling",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ANALOG-02",
+      "requirement": "Check common mode and absolute limits",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ANALOG-03",
+      "requirement": "Budget noise reference drift and error",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ANALOG-04",
+      "requirement": "Design anti alias and input protection",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ANALOG-05",
+      "requirement": "Use Kelvin connection where required",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ANALOG-06",
+      "requirement": "Keep analog return continuous and away from switching current",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

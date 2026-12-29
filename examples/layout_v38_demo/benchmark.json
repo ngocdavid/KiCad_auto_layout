@@ -1,0 +1,129 @@
+{
+  "status": "BENCHMARK_PREVIEW_ONLY",
+  "repeats": 5,
+  "median_seconds": 0.022879378999277833,
+  "times_seconds": [
+    0.022879378999277833,
+    0.025772228999812796,
+    0.01909119300034945,
+    0.022863285999846994,
+    0.023767992000102822
+  ],
+  "deterministic": true,
+  "candidate_status": "CANDIDATE_ONLY",
+  "routes": [
+    {
+      "net": "GPIO_A",
+      "status": "CANDIDATE_ONLY",
+      "segments": [
+        {
+          "x1": 2.13,
+          "y1": 3.27,
+          "x2": 2.36,
+          "y2": 3.5,
+          "layer": "F.Cu",
+          "width": 0.2
+        },
+        {
+          "x1": 2.36,
+          "y1": 3.5,
+          "x2": 3.0,
+          "y2": 3.5,
+          "layer": "F.Cu",
+          "width": 0.2
+        },
+        {
+          "x1": 3.0,
+          "y1": 3.5,
+          "x2": 12.09,
+          "y2": 3.5,
+          "layer": "B.Cu",
+          "width": 0.2
+        },
+        {
+          "x1": 12.09,
+          "y1": 3.5,
+          "x2": 12.17,
+          "y2": 3.42,
+          "layer": "B.Cu",
+          "width": 0.2
+        }
+      ],
+      "vias": [
+        {
+          "x": 3.0,
+          "y": 3.5,
+          "from_layer": "F.Cu",
+          "to_layer": "B.Cu",
+          "span_layers": [
+            "F.Cu",
+            "In1.Cu",
+            "In2.Cu",
+            "B.Cu"
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3,
+          "type": "through"
+        }
+      ],
+      "metrics": {
+        "length_mm": 10.168406,
+        "vias": 1,
+        "expanded": 67
+      }
+    },
+    {
+      "net": "GPIO_B",
+      "status": "CANDIDATE_ONLY",
+      "segments": [
+        {
+          "x1": 2.12,
+          "y1": 7.23,
+          "x2": 2.23,
+          "y2": 7.23,
+          "layer": "F.Cu",
+          "width": 0.2
+        },
+        {
+          "x1": 2.23,
+          "y1": 7.23,
+          "x2": 3.5,
+          "y2": 8.5,
+          "layer": "F.Cu",
+          "width": 0.2
+        },
+        {
+          "x1": 3.5,
+          "y1": 8.5,
+          "x2": 10.5,
+          "y2": 8.5,
+          "layer": "F.Cu",
+          "width": 0.2
+        },
+        {
+          "x1": 10.5,
+          "y1": 8.5,
+          "x2": 11.69,
+          "y2": 7.31,
+          "layer": "F.Cu",
+          "width": 0.2
+        },
+        {
+          "x1": 11.69,
+          "y1": 7.31,
+          "x2": 12.08,
+          "y2": 7.31,
+          "layer": "F.Cu",
+          "width": 0.2
+        }
+      ],
+      "vias": [],
+      "metrics": {
+        "length_mm": 10.978965,
+        "vias": 0,
+        "expanded": 242
+      }
+    }
+  ],
+  "native_tested": false
+}

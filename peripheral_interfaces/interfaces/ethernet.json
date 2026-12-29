@@ -1,0 +1,120 @@
+{
+  "family": "ethernet",
+  "variants": [
+    "MII",
+    "RMII",
+    "GMII",
+    "RGMII",
+    "SGMII",
+    "QSGMII",
+    "USXGMII",
+    "XGMII",
+    "XLGMII",
+    "XFI",
+    "SFI",
+    "MDIO",
+    "10BASE-T",
+    "100BASE-TX",
+    "1000BASE-T",
+    "2.5GBASE-T",
+    "5GBASE-T",
+    "10GBASE-T",
+    "10BASE-T1S",
+    "10BASE-T1L",
+    "100BASE-T1",
+    "1000BASE-T1",
+    "BASE-KX",
+    "BASE-KR",
+    "SFP",
+    "SFP+",
+    "SFP28",
+    "QSFP",
+    "QSFP-DD",
+    "PoE",
+    "EtherCAT",
+    "PROFINET",
+    "EtherNet/IP",
+    "TSN",
+    "PTP"
+  ],
+  "rules": [
+    {
+      "id": "IF-ETHERNET-01",
+      "requirement": "Separate MAC PHY and MDI constraints",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ETHERNET-02",
+      "requirement": "Verify RGMII clock delay ownership exactly once",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ETHERNET-03",
+      "requirement": "Check strap sampling and MDIO pullup",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ETHERNET-04",
+      "requirement": "Select magnetics or single pair coupling per PHY",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ETHERNET-05",
+      "requirement": "Review chassis isolation and PoE safety",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ETHERNET-06",
+      "requirement": "Validate channel and reference clock",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

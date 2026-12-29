@@ -1,0 +1,38 @@
+{
+  "schema": "routing-style-profile-3.3",
+  "reviewed": false,
+  "reviewer": "",
+  "source": "ILLUSTRATIVE ONLY: replace with actual datasheet/stackup/DFM/current requirements and review",
+  "layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "classes": {
+    "DIGITAL_STD": {
+      "width_mm_by_layer": {
+        "F.Cu": 0.2,
+        "B.Cu": 0.2
+      },
+      "clearance_mm": 0.2,
+      "via_palette": [
+        {
+          "type": "through",
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3
+        }
+      ]
+    }
+  },
+  "net_classes": {},
+  "bus_corridors": [],
+  "exceptions": [],
+  "notes": [
+    "Example widths/vias are NOT design requirements.",
+    "Fill real effective class names and every routed net; add signal layers only where intended.",
+    "Define special RF/DDR/MIPI/power geometry independently."
+  ]
+}

@@ -1,0 +1,12 @@
+KiCad Auto Layout V3.8 RC3 — Signed Scope & Layout Optimization Candidate
+Baseline RC1 SHA256 cc8dcaf64ef759a0eef114d31415f11862f161d663114931a5673f9edde326bf; includes recovered RC2 source (11 tests) and 16 new RC3 tests.
+Full Linux regression: 536/536 PASS, 49.657 s (single run).
+RC3 focused: 16/16 PASS, 1.381 s. Static quality: 150 Python files, no findings (symtable screen, not exhaustive).
+Native KiCad and pcbnew unavailable; no new native qualification. User RC1 report states native success after import patch; no independent revalidation here.
+Policy SHA256 c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd
+Validator SHA256 c9c159bdae9f8c17389292a739c8744f94a998c88740a486c0295ef4699e62b1 (unchanged V3.7)
+RC1 JSON 99/99 byte-identical; no RC1 files deleted.
+P0 signed group: implemented experimental scope reading signed Stage 1/2 and immutable artifacts, exact GENERAL_GPIO scope, numerical limits, nominal width/via, reserved corridors, full-stack constraint coverage, signed predecessor receipt and existing copper locks. Tested constraint checks and actual synthetic signed Stage 2 rejecting synthetic model. Native positive signed-plan/stage and signed predecessor receipts not yet end-to-end qualified; receipt is a human attestation not automatic connectivity proof. No promotion.
+P1 congestion/order: bounded 4 attempts; congestion cost on proximity to prior routes, geometric screening and lexicographic ranking. Synthetic fixture all 4 pass, 2/2 nets, 21.147372 mm, 1 via, 6 bends, 4 peak bin samples; no quality improvement over baseline on this fixture; measured attempt times [0.016868329999851994, 0.017304559999956837, 0.01229930899989995, 0.012859163000030094] seconds. Not a production benchmark.
+P1 multi-terminal: MST branch previews, synthetic + native reader entry, no branch-union connectivity proof and no importer. P1 QFP/QFN auto-fanout: axis-aligned body and eligible pins only, preview only. P1 width/bend: existing exact width and <=45-degree turns, quality metrics and ranking, no global aesthetic optimizer.
+P1 native benchmark: pending. BGA, special nets, multi-terminal/fanout importer, region containment, nonrectangular/complex geometry, ripup, Freerouting production integration deferred. Production authority V3.7.0 unchanged. Quarantine required.

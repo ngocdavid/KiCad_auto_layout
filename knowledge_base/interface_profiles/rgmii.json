@@ -1,0 +1,12 @@
+{
+  "schema": "engineering-interface-checklist-3.4",
+  "interface": "rgmii",
+  "reviewed": false,
+  "required_research": [
+    "TX/RX timing separately",
+    "internal PHY/MAC clock delay",
+    "package delay",
+    "endpoint topology"
+  ],
+  "source": "adapted from supplied PCB Expert V4.2.0; no activated numerical limits"
+}

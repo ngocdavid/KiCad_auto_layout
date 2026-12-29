@@ -1,0 +1,85 @@
+{
+  "family": "i2c",
+  "variants": [
+    "I2C standard",
+    "I2C fast",
+    "I2C fast plus",
+    "I2C high speed",
+    "I2C ultra fast",
+    "I3C",
+    "I3C basic",
+    "SMBus",
+    "PMBus",
+    "CCI",
+    "DDC",
+    "I2C mux",
+    "I2C buffer"
+  ],
+  "rules": [
+    {
+      "id": "IF-I2C-01",
+      "requirement": "Calculate pullup range from worst case sink and rise time",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-I2C-02",
+      "requirement": "Check summed capacitance and parallel pullups",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-I2C-03",
+      "requirement": "Check address conflicts and translator topology",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-I2C-04",
+      "requirement": "Verify push pull compatibility for I3C",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-I2C-05",
+      "requirement": "Keep bus branches within documented timing budget",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

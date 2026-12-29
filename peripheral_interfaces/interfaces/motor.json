@@ -1,0 +1,90 @@
+{
+  "family": "motor",
+  "variants": [
+    "complementary PWM",
+    "3 phase PWM",
+    "gate driver",
+    "half bridge",
+    "full bridge",
+    "H bridge",
+    "step direction",
+    "servo PWM",
+    "DShot",
+    "OneShot",
+    "MultiShot",
+    "Hall",
+    "encoder",
+    "brake",
+    "fault",
+    "isolated PWM",
+    "digital power",
+    "current feedback"
+  ],
+  "rules": [
+    {
+      "id": "IF-MOTOR-01",
+      "requirement": "Define safe reset state and hardware interlock",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-MOTOR-02",
+      "requirement": "Check gate driver supply and dead time",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-MOTOR-03",
+      "requirement": "Separate high di dt loop from logic return",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-MOTOR-04",
+      "requirement": "Verify current feedback common mode",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-MOTOR-05",
+      "requirement": "Check fault shutdown independent of firmware when required",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

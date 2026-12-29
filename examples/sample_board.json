@@ -1,0 +1,17 @@
+{
+ "source_board":"synthetic-not-a-kicad-board",
+ "board":[0,0,70,45],
+ "footprints":[
+  {"ref":"J1","x":8,"y":23,"width":8,"height":12,"rotation":0,"locked":true,"group":"IO"},
+  {"ref":"U1","x":32,"y":19,"width":12,"height":12,"rotation":0,"group":"MCU"},
+  {"ref":"C1","x":48,"y":8,"width":3,"height":2,"rotation":0,"group":"MCU"},
+  {"ref":"C2","x":58,"y":17,"width":3,"height":2,"rotation":0,"group":"MCU"},
+  {"ref":"R1","x":27,"y":36,"width":3,"height":2,"rotation":0,"group":"MCU"},
+  {"ref":"J2","x":61,"y":29,"width":8,"height":12,"rotation":0,"locked":true,"group":"IO"}
+ ],
+ "nets":[
+  {"name":"VCC","refs":["J1","U1","C1","C2"]},
+  {"name":"GND","refs":["J1","U1","C1","C2","J2"]},
+  {"name":"SIG","refs":["U1","R1","J2"]}
+ ]
+}

@@ -1,0 +1,2 @@
+# Integration limitations
+Use installed `pcbnew` only with a compatible KiCad Python, and `kicad-cli` for native ERC/DRC/export; check local version help. Extracted pad bounding boxes are conservative. Unmodeled zone fills/keepouts, nonrectangular board outlines and arcs block automatic routing; no via import or native Push & Shove. Use Freerouting only if installed and verified separately. `electrical_rules.py` checks review metadata, not actual EMI/impedance/return-plane simulation.

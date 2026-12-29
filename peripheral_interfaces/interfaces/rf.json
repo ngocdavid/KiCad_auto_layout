@@ -1,0 +1,109 @@
+{
+  "family": "rf",
+  "variants": [
+    "WiFi",
+    "WiFi HaLow",
+    "Bluetooth",
+    "BLE",
+    "802.15.4",
+    "Zigbee",
+    "Thread",
+    "subGHz",
+    "LoRa",
+    "FSK",
+    "NFC",
+    "RFID",
+    "UWB",
+    "GNSS",
+    "cellular",
+    "satellite modem",
+    "RF single",
+    "RF differential",
+    "IQ",
+    "RFFE",
+    "DigRF",
+    "coax",
+    "PA LNA control",
+    "MIMO"
+  ],
+  "rules": [
+    {
+      "id": "IF-RF-01",
+      "requirement": "Distinguish module integration from chip RF design",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RF-02",
+      "requirement": "Use vendor antenna keepout and matching topology",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RF-03",
+      "requirement": "Calculate feed impedance from actual stackup",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RF-04",
+      "requirement": "Review ground stitching and connector launch",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RF-05",
+      "requirement": "Check RF supply noise and coexistence",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RF-06",
+      "requirement": "Require antenna and RF measurement as applicable",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

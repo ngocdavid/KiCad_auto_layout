@@ -1,0 +1,23 @@
+{
+  "package": "QFP",
+  "reviewed": true,
+  "reviewer": "SYNTHETIC ONLY",
+  "rationale": "Fixture directional escape test only",
+  "ref": "U1",
+  "body_rect_mm": [
+    1,
+    2.8,
+    2.2,
+    3.8
+  ],
+  "pins": [
+    {
+      "pin": "1",
+      "net": "GPIO_A",
+      "side": "E",
+      "layer": "F.Cu",
+      "min_escape_mm": 0.9,
+      "max_escape_mm": 3
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "stage-policy-v37-1",
+  "stages": {
+    "1": {
+      "name": "schematic",
+      "playbook": "STAGE_01_SCHEMATIC.md",
+      "agent": "embedded_schematic_agent.md",
+      "references": [
+        "ARM_EMBEDDED_SCHEMATIC_GUIDE.md",
+        "PERIPHERAL_V36_GUIDE.md",
+        "ENGINEERING_V34_GUIDE.md"
+      ],
+      "scripts": [
+        "native_netlist_export.py",
+        "embedded_schematic_audit.py",
+        "schematic_topology_audit.py",
+        "peripheral.py",
+        "peripheral_pinmux.py",
+        "peripheral_calculators.py",
+        "native_check.py",
+        "highspeed_classifier.py"
+      ],
+      "required_evidence": [
+        "schematic",
+        "bom",
+        "erc_report",
+        "component_review",
+        "schematic_audit",
+        "pinmux",
+        "power_budget",
+        "engineering_gate"
+      ],
+      "requires_approval": []
+    },
+    "2": {
+      "name": "footprint_mechanical",
+      "playbook": "STAGE_02_PLACEMENT.md",
+      "agent": "functional_placement_agent.md",
+      "references": [
+        "FUNCTIONAL_PLACEMENT.md",
+        "EXPERT_LAYOUT_GUIDE.md",
+        "ROUTING_STRATEGY_V35_GUIDE.md",
+        "PROFESSIONAL_ROUTING_GUIDE.md"
+      ],
+      "scripts": [
+        "placement_geometry_export.py",
+        "placement_courtyard.py",
+        "expert_review.py",
+        "expert_rank.py",
+        "routing_style_extract.py",
+        "routing_strategy.py",
+        "constraint_compile.py"
+      ],
+      "required_evidence": [
+        "board",
+        "footprint_review",
+        "mechanical_review",
+        "placement_report",
+        "engineering_gate"
+      ],
+      "requires_approval": [
+        1
+      ]
+    },
+    "3": {
+      "name": "routing",
+      "playbook": "STAGE_03_ROUTING.md",
+      "agent": "routing_agent.md",
+      "references": [
+        "ARM_ROUTING_RULES.md",
+        "ROUTING_STRATEGY_V35_GUIDE.md",
+        "PROFESSIONAL_ROUTING_GUIDE.md",
+        "ENGINEERING_V34_GUIDE.md",
+        "PERIPHERAL_V36_GUIDE.md"
+      ],
+      "scripts": [
+        "extract_board.py",
+        "quality.py",
+        "geometry_review.py",
+        "routing_strategy.py",
+        "route.py",
+        "apply_routes.py",
+        "routing_quality_check.py",
+        "engineering_audit.py",
+        "native_check.py",
+        "project_rules.py"
+      ],
+      "required_evidence": [
+        "board",
+        "drc_report",
+        "routing_report",
+        "electrical_review",
+        "project_rules",
+        "engineering_gate"
+      ],
+      "requires_approval": [
+        1,
+        2
+      ]
+    },
+    "4": {
+      "name": "optimization",
+      "playbook": "STAGE_04_OPTIMIZATION.md",
+      "agent": "review_agent.md",
+      "references": [
+        "LEGACY_ROUTING_REPAIR.md",
+        "PROFESSIONAL_ROUTING_GUIDE.md",
+        "ENGINEERING_V34_GUIDE.md"
+      ],
+      "scripts": [
+        "routing_quality_check.py",
+        "routing_compare.py",
+        "engineering_audit.py",
+        "engineering_pipeline.py",
+        "native_check.py"
+      ],
+      "required_evidence": [
+        "board",
+        "drc_report",
+        "comparison_report",
+        "return_path_review",
+        "engineering_gate"
+      ],
+      "requires_approval": [
+        1,
+        2,
+        3
+      ]
+    },
+    "5": {
+      "name": "pcba_release",
+      "playbook": "STAGE_05_RELEASE.md",
+      "agent": "manufacturing_agent.md",
+      "references": [
+        "APPROVAL_AND_EVIDENCE.md",
+        "REPORT_SCHEMAS.md",
+        "COMMAND_REFERENCE.md"
+      ],
+      "scripts": [
+        "pcba_release.py",
+        "native_check.py",
+        "routing_quality_check.py",
+        "engineering_audit.py"
+      ],
+      "required_evidence": [
+        "release_manifest",
+        "fab_package",
+        "assembly_package",
+        "engineering_gate"
+      ],
+      "requires_approval": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

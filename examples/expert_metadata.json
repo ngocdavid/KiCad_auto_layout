@@ -1,0 +1,7 @@
+{
+  "groups":{"U1":"processor","C1":"processor","R1":"interfaces"},
+  "group_limits_mm":{"processor":15.0},
+  "critical_pairs":[{"a":["U1","1"],"b":["R1","1"],"max_mm":30.0,"evidence":"EXAMPLE ONLY, replace with device-specific reviewed requirement"}],
+  "alignment_groups":[{"refs":["R1","C1"],"axis":"x","tolerance_mm":2.0}],
+  "max_detour_ratio":1.30,"max_bends_per_net":3,"max_vias_per_net":2
+}

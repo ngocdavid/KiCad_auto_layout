@@ -1,0 +1,105 @@
+{
+  "family": "camera",
+  "variants": [
+    "DVP",
+    "DCMI",
+    "parallel CSI",
+    "BT601",
+    "BT656",
+    "BT1120",
+    "CSI2",
+    "CSI3",
+    "D-PHY",
+    "C-PHY",
+    "A-PHY",
+    "subLVDS",
+    "SLVS",
+    "SLVS-EC",
+    "HiSPi",
+    "Camera Link",
+    "CoaXPress",
+    "FPD-Link",
+    "GMSL",
+    "V-by-One"
+  ],
+  "rules": [
+    {
+      "id": "IF-CAMERA-01",
+      "requirement": "Identify PHY separately from camera protocol",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAMERA-02",
+      "requirement": "Verify sensor rails reset and control bus",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAMERA-03",
+      "requirement": "Map lanes and polarity only if allowed",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAMERA-04",
+      "requirement": "For C-PHY route trios not pairs",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAMERA-05",
+      "requirement": "Budget skew and connector cable channel",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAMERA-06",
+      "requirement": "Check sensor clock and exposure trigger",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

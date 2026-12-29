@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "demo": {
+      "document": "Synthetic example only",
+      "revision": "demo",
+      "section": "demo",
+      "location": "not a vendor source"
+    }
+  },
+  "devices": {
+    "U1": {
+      "part": "DEMO-MCU",
+      "package": "DEMO",
+      "revision": "demo",
+      "source": "demo",
+      "pins": {
+        "P1": [
+          "SDA"
+        ],
+        "P2": [
+          "SCL"
+        ]
+      }
+    }
+  },
+  "interfaces": [
+    {
+      "id": "BUS1",
+      "family": "i2c",
+      "variant": "I2C fast",
+      "device": "U1",
+      "source": "demo",
+      "topology": "two devices, open drain",
+      "pins": {
+        "P1": "SDA",
+        "P2": "SCL"
+      },
+      "constraints": [
+        {
+          "net": "SDA",
+          "metric": "rise_time",
+          "unit": "ns",
+          "max": 300,
+          "source": "demo"
+        }
+      ],
+      "pin_nets": {
+        "P1": "SDA",
+        "P2": "SCL"
+      }
+    }
+  ]
+}

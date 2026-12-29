@@ -1,0 +1,39 @@
+{
+  "kicad_major": 9,
+  "stackup": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "B.Cu"
+    ],
+    "source": "DEMO ONLY: replace with confirmed stackup",
+    "reviewed": false
+  },
+  "manufacturer": {
+    "source": "DEMO ONLY: replace with fab capability",
+    "reviewed": false,
+    "minimums": {
+      "track_width": 0.15,
+      "clearance": 0.15,
+      "hole_size": 0.25,
+      "via_diameter": 0.55,
+      "annular_width": 0.15,
+      "edge_clearance": 0.5
+    }
+  },
+  "rules": [
+    {
+      "netclass": "USB_APPROVED",
+      "layer": "F.Cu",
+      "constraint": "track_width",
+      "limits": {
+        "min": 0.16,
+        "opt": 0.17,
+        "max": 0.18
+      },
+      "source": "DEMO ONLY: replace with verified impedance geometry",
+      "reviewed": false
+    }
+  ]
+}

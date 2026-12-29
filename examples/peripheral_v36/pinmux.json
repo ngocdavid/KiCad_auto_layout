@@ -1,0 +1,1 @@
+{"part":"SYNTHETIC","package":"FIXTURE","revision":"demo","source":"Synthetic example only; replace with vendor pin table","pins":{"1":["SDA","TX"],"2":["SCL"],"3":["TX"]},"reserved":[],"requests":[{"id":"I2C_SDA","function":"SDA"},{"id":"I2C_SCL","function":"SCL"},{"id":"UART_TX","function":"TX"}]}

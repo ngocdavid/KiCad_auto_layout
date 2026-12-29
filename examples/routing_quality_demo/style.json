@@ -1,0 +1,36 @@
+{
+  "schema": "routing-style-profile-3.3",
+  "reviewed": true,
+  "reviewer": "SYNTHETIC FIXTURE ONLY",
+  "source": "Artificial demonstration, not a real design or approved dimensions",
+  "layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "classes": {
+    "DIGITAL_STD": {
+      "width_mm_by_layer": {
+        "F.Cu": 0.2,
+        "B.Cu": 0.2
+      },
+      "clearance_mm": 0.2,
+      "via_palette": [
+        {
+          "type": "through",
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "diameter_mm": 0.6,
+          "drill_mm": 0.3
+        }
+      ]
+    }
+  },
+  "net_classes": {
+    "/BUS_A": "DIGITAL_STD",
+    "/KEEP": "DIGITAL_STD"
+  },
+  "bus_corridors": [],
+  "exceptions": []
+}

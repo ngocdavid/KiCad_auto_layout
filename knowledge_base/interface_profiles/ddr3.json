@@ -1,0 +1,13 @@
+{
+  "id": "ddr3",
+  "status": "REFERENCE_ONLY",
+  "required_inputs": [
+    "controller",
+    "byte lanes",
+    "topology",
+    "package delays",
+    "timing budget"
+  ],
+  "limits": {},
+  "notes": "Use exact controller and endpoint documentation; no universal numeric rules."
+}

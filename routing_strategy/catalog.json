@@ -1,0 +1,419 @@
+{
+  "schema": "routing-strategy-3.5",
+  "rules": [
+    {
+      "id": "RS-01",
+      "requirement": "Classify every connected net using pin function and topology",
+      "stage": 1,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-02",
+      "requirement": "Record edge rate, timing and noise sensitivity or justified unknown disposition",
+      "stage": 1,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-03",
+      "requirement": "Declare complete signal groups and effective class per net",
+      "stage": 1,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-04",
+      "requirement": "Identify differential pairs and timing groups",
+      "stage": 1,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-05",
+      "requirement": "Identify branching topology",
+      "stage": 1,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-06",
+      "requirement": "Exclude unclassified or specialized nets from generic autorouter",
+      "stage": 1,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-07",
+      "requirement": "Assign permitted signal layers",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-08",
+      "requirement": "Declare reference planes",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-09",
+      "requirement": "Reserve critical routing corridors",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-10",
+      "requirement": "Reserve high-current corridors before routing",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-11",
+      "requirement": "Reserve fanout and timing tuning regions",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-12",
+      "requirement": "Review congestion and escape feasibility before placement approval",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-13",
+      "requirement": "Plan routing waves before creating tracks",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-14",
+      "requirement": "Declare group dependencies",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-15",
+      "requirement": "Complete local critical loops early",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-16",
+      "requirement": "Plan BGA escape before bulk routing",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-17",
+      "requirement": "Prefer constrained groups among dependency-ready groups",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-18",
+      "requirement": "Protect critical resources before ordinary routing",
+      "stage": 2,
+      "review_stages": [
+        3,
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-19",
+      "requirement": "Treat differential pair as indivisible routing unit",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-20",
+      "requirement": "Route memory by byte lane and timing group",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-21",
+      "requirement": "Route synchronous bus in shared corridor",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-22",
+      "requirement": "Preserve lane order where topology permits",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-23",
+      "requirement": "Coordinate layer transitions within group",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-24",
+      "requirement": "Tune only to verified timing budget",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-25",
+      "requirement": "Review and lock accepted groups",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-26",
+      "requirement": "Do not occupy another group corridor without authorization",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-27",
+      "requirement": "Rip up only authorized candidate copper",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-28",
+      "requirement": "Never relax width or clearance for congestion",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-29",
+      "requirement": "Return to placement when routing infeasible",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-30",
+      "requirement": "Bound retries and retain best valid candidate",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-31",
+      "requirement": "Run geometry audit after each wave",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-32",
+      "requirement": "Verify locked groups after each wave",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-33",
+      "requirement": "Review reference path after refill",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-34",
+      "requirement": "Verify timing after related topologies complete",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-35",
+      "requirement": "Record group status and evidence",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    },
+    {
+      "id": "RS-36",
+      "requirement": "Complete and verify every group before Stage 3 approval",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "enforcement": "review_required",
+      "missing_evidence": "UNKNOWN"
+    }
+  ]
+}

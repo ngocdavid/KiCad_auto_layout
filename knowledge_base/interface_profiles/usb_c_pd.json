@@ -1,0 +1,14 @@
+{
+  "schema": "engineering-interface-checklist-3.4",
+  "interface": "usb_c_pd",
+  "reviewed": false,
+  "required_research": [
+    "port role",
+    "CC1/CC2 exact pin topology",
+    "PD controller",
+    "VBUS current and protection",
+    "ESD return",
+    "cable shield"
+  ],
+  "source": "adapted from supplied PCB Expert V4.2.0; no activated numerical limits"
+}

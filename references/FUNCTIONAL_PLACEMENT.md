@@ -1,0 +1,2 @@
+# Functional grouping
+Pin fixed mechanical anchors first. Use validated groups (not merely Ref prefixes): supply input/protection/regulation, MCU+decoupling, clock/reset, debug, memory, quiet analog/sensors, RF, I/O connectors/ESD. Assign members in manifest, measure pad-to-pad length and corridor congestion. Keep critical decoupling/oscillator/ESD physically near required pins/connectors. Do not split return planes just to draw visual group borders. Multi-start placement chooses only candidates passing physical and KiCad checks.

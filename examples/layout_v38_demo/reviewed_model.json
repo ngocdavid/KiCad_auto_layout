@@ -1,0 +1,219 @@
+{
+  "schema": "kicad-v38-reviewed-geometry-1",
+  "mode": "SYNTHETIC_FIXTURE",
+  "review": {
+    "reviewer": "SYNTHETIC ONLY",
+    "rationale": "Test integer lattice, off-grid stubs and complete physical via span; no production limits"
+  },
+  "board": {
+    "bounds": [
+      0.03,
+      0.04,
+      15.03,
+      10.04
+    ],
+    "physical_layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "B.Cu"
+    ],
+    "routing_layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "via_allowed_layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "thickness_mm": 1.6,
+    "outline_kind": "RECTANGLE_VERIFIED",
+    "geometry_status": "REVIEWED_CONSERVATIVE",
+    "has_unmodeled_geometry": false,
+    "has_unmodeled_zones": false,
+    "has_unmodeled_keepouts": false,
+    "obstacles": [
+      {
+        "type": "rect",
+        "x1": 1.88,
+        "y1": 3.02,
+        "x2": 2.38,
+        "y2": 3.52,
+        "layers": [
+          "F.Cu"
+        ],
+        "source": "pad_bbox",
+        "ref": "U1",
+        "pin": "1",
+        "net": "GPIO_A",
+        "center_mm": [
+          2.13,
+          3.27
+        ]
+      },
+      {
+        "type": "rect",
+        "x1": 11.92,
+        "y1": 3.17,
+        "x2": 12.42,
+        "y2": 3.67,
+        "layers": [
+          "B.Cu"
+        ],
+        "source": "pad_bbox",
+        "ref": "J1",
+        "pin": "1",
+        "net": "GPIO_A",
+        "center_mm": [
+          12.17,
+          3.42
+        ]
+      },
+      {
+        "type": "rect",
+        "x1": 1.87,
+        "y1": 6.98,
+        "x2": 2.37,
+        "y2": 7.48,
+        "layers": [
+          "F.Cu"
+        ],
+        "source": "pad_bbox",
+        "ref": "U2",
+        "pin": "1",
+        "net": "GPIO_B",
+        "center_mm": [
+          2.12,
+          7.23
+        ]
+      },
+      {
+        "type": "rect",
+        "x1": 11.83,
+        "y1": 7.06,
+        "x2": 12.33,
+        "y2": 7.56,
+        "layers": [
+          "F.Cu"
+        ],
+        "source": "pad_bbox",
+        "ref": "J2",
+        "pin": "1",
+        "net": "GPIO_B",
+        "center_mm": [
+          12.08,
+          7.31
+        ]
+      },
+      {
+        "type": "rect",
+        "x1": 5,
+        "y1": 2,
+        "x2": 8,
+        "y2": 5,
+        "layers": [
+          "In1.Cu"
+        ],
+        "source": "synthetic_inner_obstacle"
+      },
+      {
+        "type": "rect",
+        "x1": 6,
+        "y1": 6.5,
+        "x2": 8,
+        "y2": 8,
+        "layers": [
+          "F.Cu"
+        ],
+        "source": "synthetic_obstacle"
+      }
+    ]
+  },
+  "rules": {
+    "grid_mm": 0.5,
+    "track_width_mm": 0.2,
+    "clearance_mm": 0.2,
+    "edge_clearance_mm": 0.3,
+    "via_diameter_mm": 0.6,
+    "via_drill_mm": 0.3,
+    "min_annular_mm": 0.15,
+    "min_drill_mm": 0.25,
+    "max_via_aspect_ratio": 8,
+    "approved_via_palette_mm": [
+      [
+        0.6,
+        0.3
+      ]
+    ],
+    "via_penalty_mm": 4,
+    "bend_penalty_mm": 0.35,
+    "max_expansions": 50000
+  },
+  "nets": [
+    {
+      "name": "GPIO_A",
+      "pins": [
+        {
+          "ref": "U1",
+          "pin": "1"
+        },
+        {
+          "ref": "J1",
+          "pin": "1"
+        }
+      ],
+      "start": {
+        "x": 2.13,
+        "y": 3.27,
+        "layer": "F.Cu"
+      },
+      "end": {
+        "x": 12.17,
+        "y": 3.42,
+        "layer": "B.Cu"
+      }
+    },
+    {
+      "name": "GPIO_B",
+      "pins": [
+        {
+          "ref": "U2",
+          "pin": "1"
+        },
+        {
+          "ref": "J2",
+          "pin": "1"
+        }
+      ],
+      "start": {
+        "x": 2.12,
+        "y": 7.23,
+        "layer": "F.Cu"
+      },
+      "end": {
+        "x": 12.08,
+        "y": 7.31,
+        "layer": "F.Cu"
+      }
+    }
+  ],
+  "allowed_nets": [
+    "GPIO_A",
+    "GPIO_B"
+  ],
+  "protected_nets": [
+    "KEEP"
+  ],
+  "net_reviews": {
+    "GPIO_A": {
+      "classification": "LOW_SPEED",
+      "reviewer": "SYNTHETIC ONLY",
+      "rationale": "Test only"
+    },
+    "GPIO_B": {
+      "classification": "LOW_SPEED",
+      "reviewer": "SYNTHETIC ONLY",
+      "rationale": "Test only"
+    }
+  }
+}

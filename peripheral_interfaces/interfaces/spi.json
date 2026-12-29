@@ -1,0 +1,85 @@
+{
+  "family": "spi",
+  "variants": [
+    "SPI",
+    "3 wire SPI",
+    "dual SPI",
+    "QSPI",
+    "OSPI",
+    "hexadeca SPI",
+    "SPI SDR",
+    "SPI DTR",
+    "Microwire",
+    "HyperBus",
+    "Xccela",
+    "xSPI",
+    "SPI daisy chain"
+  ],
+  "rules": [
+    {
+      "id": "IF-SPI-01",
+      "requirement": "Verify clock mode and data direction",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SPI-02",
+      "requirement": "Budget launch capture timing with flight time",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SPI-03",
+      "requirement": "Check shared MISO tristate and chip select startup",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SPI-04",
+      "requirement": "Group data by strobe and clock",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SPI-05",
+      "requirement": "Select termination from driver and topology",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

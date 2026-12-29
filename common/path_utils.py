@@ -1,0 +1,36 @@
+"""Canonical relative paths for portable evidence; never normalize signed JSON in place."""
+from pathlib import Path, PurePosixPath, PureWindowsPath
+
+def validate_relative(name):
+    if not isinstance(name,str) or not name or '\\' in name or '\x00' in name:
+        raise ValueError('Invalid relative POSIX path')
+    parts=name.split('/')
+    if any(x in ('','.','..') or ':' in x for x in parts) or PureWindowsPath(name).drive:
+        raise ValueError('Noncanonical or unsafe relative path: '+name)
+    reserved={'CON','PRN','AUX','NUL',*(f'COM{i}' for i in range(1,10)),*(f'LPT{i}' for i in range(1,10))}
+    if any(part.endswith(('.', ' ')) or part.split('.')[0].upper() in reserved or any(ord(c)<32 or c in '<>"|?*' for c in part) for part in parts):
+        raise ValueError('Path is not portable to Windows: '+name)
+    return PurePosixPath(name)
+
+def relative_name(root, path):
+    root=Path(root).resolve(); path=Path(path)
+    # Lexical name preserves project membership; resolve separately to reject escape.
+    absolute=path.absolute()
+    if not absolute.resolve().is_relative_to(root):
+        raise ValueError('Path escapes project: '+str(path))
+    name=absolute.relative_to(root).as_posix()
+    validate_relative(name)
+    return name
+
+def canonical_files(root, paths, digest):
+    result={}; folded={}
+    for p in paths:
+        name=relative_name(root,p)
+        parts=name.split('/')
+        for count in range(1,len(parts)+1):
+            prefix='/'.join(parts[:count]);key=prefix.casefold()
+            if key in folded and folded[key]!=prefix:
+                raise ValueError('Case-insensitive path collision: '+name)
+            folded[key]=prefix
+        result[name]=digest(p)
+    return result

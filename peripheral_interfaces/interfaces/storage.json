@@ -1,0 +1,107 @@
+{
+  "family": "storage",
+  "variants": [
+    "SPI NOR",
+    "SPI NAND",
+    "parallel NOR",
+    "ONFI NAND",
+    "Toggle NAND",
+    "SD",
+    "MMC",
+    "SDIO",
+    "SD UHS-I",
+    "SD UHS-II",
+    "SD UHS-III",
+    "SD Express",
+    "eMMC",
+    "eMMC HS200",
+    "eMMC HS400",
+    "UFS",
+    "CompactFlash",
+    "CFast",
+    "CFexpress",
+    "EEPROM",
+    "FRAM",
+    "MRAM"
+  ],
+  "rules": [
+    {
+      "id": "IF-STORAGE-01",
+      "requirement": "Verify boot ROM supported mode and voltage",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-STORAGE-02",
+      "requirement": "Check card detect and write protect where applicable",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-STORAGE-03",
+      "requirement": "Verify power switching and voltage transition",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-STORAGE-04",
+      "requirement": "Budget clock data strobe timing",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-STORAGE-05",
+      "requirement": "Check hot plug and connector ESD",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-STORAGE-06",
+      "requirement": "Check NAND ready busy and ECC responsibilities",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pcie",
+  "status": "REFERENCE_ONLY",
+  "required_inputs": [
+    "generation",
+    "impedance",
+    "loss budget"
+  ],
+  "limits": {},
+  "notes": "Use exact controller and endpoint documentation; no universal numeric rules."
+}

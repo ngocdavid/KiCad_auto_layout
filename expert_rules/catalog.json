@@ -1,0 +1,526 @@
+{
+  "schema": "expert-rule-catalog-3.0",
+  "description": "Editable expert rules; auto checks are advisory only",
+  "rules": [
+    {
+      "id": "FUNCTION_01",
+      "category": "functional_placement",
+      "mode": "auto",
+      "metric": "group_spread",
+      "priority": "quality",
+      "why": "Functional blocks reviewed and named",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "FUNCTION_02",
+      "category": "functional_placement",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Power entry fixed before processor placement",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "FUNCTION_03",
+      "category": "functional_placement",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Mechanical connectors anchored before layout",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "FUNCTION_04",
+      "category": "functional_placement",
+      "mode": "auto",
+      "metric": "pair_distance",
+      "priority": "quality",
+      "why": "Clock, MCU and oscillator capacitor form one group",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "FUNCTION_05",
+      "category": "functional_placement",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Debug header accessible without crossing noisy regions",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "FUNCTION_06",
+      "category": "functional_placement",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Memory adjacent to controller interface",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "FUNCTION_07",
+      "category": "functional_placement",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "ESD devices physically close to external connectors",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "FUNCTION_08",
+      "category": "functional_placement",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Sensitive analog and power switch zones separated",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "FUNCTION_09",
+      "category": "functional_placement",
+      "mode": "auto",
+      "metric": "alignment",
+      "priority": "quality",
+      "why": "Silkscreen orientation and alignment of passives",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "DECOUPLE_01",
+      "category": "mcu_decoupling",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Each VDD domain has correctly selected bypass capacitor",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DECOUPLE_02",
+      "category": "mcu_decoupling",
+      "mode": "auto",
+      "metric": "pair_distance",
+      "priority": "electrical",
+      "why": "MCU power pads to bypass pads distance within reviewed bound",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "DECOUPLE_03",
+      "category": "mcu_decoupling",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Bypass GND connects to local reference without long detour",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DECOUPLE_04",
+      "category": "mcu_decoupling",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Bulk capacitors at entry of each rail",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DECOUPLE_05",
+      "category": "mcu_decoupling",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Analog supply bypass follows datasheet topology",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DECOUPLE_06",
+      "category": "mcu_decoupling",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Ground-via location does not extend power-current loop",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DECOUPLE_07",
+      "category": "mcu_decoupling",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Multiple supply domains are not accidentally shorted",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "CLOCK_01",
+      "category": "clock_reset",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Oscillator traces short and symmetric where mandated",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "CLOCK_02",
+      "category": "clock_reset",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "No high-dvdt routing beneath crystal",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "CLOCK_03",
+      "category": "clock_reset",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Crystal and loading components inside quiet zone",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "CLOCK_04",
+      "category": "clock_reset",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Boot-straps meet voltage and reset timing",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "CLOCK_05",
+      "category": "clock_reset",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Reset trace and pull components close to their owner",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "POWER_01",
+      "category": "power_layout",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Buck hot-loop encloses minimum area",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "POWER_02",
+      "category": "power_layout",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Switch node copper controlled by EMI review",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "POWER_03",
+      "category": "power_layout",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Feedback return away from noisy switch network",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "POWER_04",
+      "category": "power_layout",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Power/ground current densities fit trace and copper geometry",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "POWER_05",
+      "category": "power_layout",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Power sequencing matches MCU/SoC specifications",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "POWER_06",
+      "category": "power_layout",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Thermal spreading and vias support regulator dissipation",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "POWER_07",
+      "category": "power_layout",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Supply delivery avoids neck-down and bottlenecks",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "ROUTE_01",
+      "category": "routing_style",
+      "mode": "auto",
+      "metric": "routing_detour",
+      "priority": "quality",
+      "why": "No unreasonable detour on ordinary signal nets",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "ROUTE_02",
+      "category": "routing_style",
+      "mode": "auto",
+      "metric": "routing_bends",
+      "priority": "quality",
+      "why": "Avoid unnecessary short zigzag segments",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "ROUTE_03",
+      "category": "routing_style",
+      "mode": "auto",
+      "metric": "routing_vias",
+      "priority": "quality",
+      "why": "Minimize unnecessary vias",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "ROUTE_04",
+      "category": "routing_style",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Fanout organized for MCU pin pitch",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "ROUTE_05",
+      "category": "routing_style",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "No uncontrolled stubs on timing critical nets",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "ROUTE_06",
+      "category": "routing_style",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Differential pair geometry follows the impedance budget",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "ROUTE_07",
+      "category": "routing_style",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Length matching applied only to groups that require it",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "ROUTE_08",
+      "category": "routing_style",
+      "mode": "manual",
+      "metric": null,
+      "priority": "quality",
+      "why": "Routing corridors do not bottleneck other nets",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_01",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Continuous return plane under high-speed traces",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_02",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Return-current discontinuities are addressed at plane splits",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_03",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Transition stitching near signal vias reviewed",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_04",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Stackup dielectric data confirmed by fabricator",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_05",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Controlled impedance calculated against approved stackup",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_06",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "ESD discharge paths separated from sensitive signals",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_07",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Copper zones and plane breaks assessed after refill",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "EMI_08",
+      "category": "emi_stackup",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "No sensitive analog trace routed next to switch node",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DFM_01",
+      "category": "manufacturing",
+      "mode": "auto",
+      "metric": "courtyard_overlap",
+      "priority": "hard",
+      "why": "Footprint courtyard envelopes do not overlap",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "DFM_02",
+      "category": "manufacturing",
+      "mode": "auto",
+      "metric": "board_edge",
+      "priority": "hard",
+      "why": "Courtyards stay within rectangular board envelope",
+      "action": "Propose local geometry or placement alternative; never overwrite without DRC",
+      "verification": "Compare measured geometry in exported data and confirm KiCad DRC"
+    },
+    {
+      "id": "DFM_03",
+      "category": "manufacturing",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Assembly orientations reviewed for polarity and pin 1",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DFM_04",
+      "category": "manufacturing",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Test points accessible after component population",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DFM_05",
+      "category": "manufacturing",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Mechanical fit verified against 3D enclosure",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DFM_06",
+      "category": "manufacturing",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Silkscreen markings legible and not over pads",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DFM_07",
+      "category": "manufacturing",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Solder mask/web minimum manufacturing review complete",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    },
+    {
+      "id": "DFM_08",
+      "category": "manufacturing",
+      "mode": "manual",
+      "metric": null,
+      "priority": "electrical",
+      "why": "Copper-to-edge and mounting hole clearances verified",
+      "action": "Request source-specific expert review and evidence before approval",
+      "verification": "Review datasheet, schematic, copper/stackup and engineering evidence"
+    }
+  ]
+}

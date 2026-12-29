@@ -1,0 +1,11 @@
+{
+  "id": "buck",
+  "status": "REFERENCE_ONLY",
+  "required_inputs": [
+    "device application note",
+    "current",
+    "thermal budget",
+    "layout reference",
+    "critical current paths"
+  ]
+}

@@ -1,0 +1,2 @@
+# Core workflow signing; install in an isolated Python environment, not KiCad's Python.
+cryptography>=41.0.0

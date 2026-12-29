@@ -1,0 +1,2570 @@
+{
+  "schema": "peripheral-lifecycle-v37-1",
+  "rules": {
+    "IF-ANALOG-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Calculate source impedance and acquisition settling"
+    },
+    "IF-ANALOG-02": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check common mode and absolute limits"
+    },
+    "IF-ANALOG-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget noise reference drift and error"
+    },
+    "IF-ANALOG-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Design anti alias and input protection"
+    },
+    "IF-ANALOG-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Use Kelvin connection where required"
+    },
+    "IF-ANALOG-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Keep analog return continuous and away from switching current"
+    },
+    "IF-AUDIO-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Verify master clock ownership and format"
+    },
+    "IF-AUDIO-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget clock jitter and data timing"
+    },
+    "IF-AUDIO-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check microphone bias and codec references"
+    },
+    "IF-AUDIO-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Separate high current speaker return from input"
+    },
+    "IF-AUDIO-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check analog filtering and output load"
+    },
+    "IF-CAMERA-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Identify PHY separately from camera protocol"
+    },
+    "IF-CAMERA-02": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify sensor rails reset and control bus"
+    },
+    "IF-CAMERA-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Map lanes and polarity only if allowed"
+    },
+    "IF-CAMERA-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "For C-PHY route trios not pairs"
+    },
+    "IF-CAMERA-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget skew and connector cable channel"
+    },
+    "IF-CAMERA-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check sensor clock and exposure trigger"
+    },
+    "IF-CAN-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Select protocol-specific transceiver"
+    },
+    "IF-CAN-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check bus topology and propagation against bit timing"
+    },
+    "IF-CAN-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify termination and common mode range"
+    },
+    "IF-CAN-04": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check fault and standby state"
+    },
+    "IF-CAN-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Review surge ESD and cable shield"
+    },
+    "IF-CLOCK-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check oscillator load ESR and startup margin"
+    },
+    "IF-CLOCK-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify clock input termination and common mode"
+    },
+    "IF-CLOCK-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget jitter at receiver"
+    },
+    "IF-CLOCK-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Place crystal loop close and isolated"
+    },
+    "IF-CLOCK-05": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify clock tree and shared resource conflicts"
+    },
+    "IF-DEBUG-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify connector pinout and target voltage sense"
+    },
+    "IF-DEBUG-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Preserve reset and recovery access"
+    },
+    "IF-DEBUG-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check boot strap conflicts and pulls"
+    },
+    "IF-DEBUG-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget trace loading and timing"
+    },
+    "IF-DEBUG-05": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Avoid powering target through probe unless intended"
+    },
+    "IF-DISPLAY-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check panel power sequence and backlight"
+    },
+    "IF-DISPLAY-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify lane mapping and pixel clock"
+    },
+    "IF-DISPLAY-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check HPD DDC AUX and sideband levels"
+    },
+    "IF-DISPLAY-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget video channel loss and skew"
+    },
+    "IF-DISPLAY-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check connector ESD and return"
+    },
+    "IF-DISPLAY-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify analog video termination where applicable"
+    },
+    "IF-ETHERNET-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Separate MAC PHY and MDI constraints"
+    },
+    "IF-ETHERNET-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify RGMII clock delay ownership exactly once"
+    },
+    "IF-ETHERNET-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check strap sampling and MDIO pullup"
+    },
+    "IF-ETHERNET-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Select magnetics or single pair coupling per PHY"
+    },
+    "IF-ETHERNET-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Review chassis isolation and PoE safety"
+    },
+    "IF-ETHERNET-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Validate channel and reference clock"
+    },
+    "IF-FPGA-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify FPGA bank voltage and supported standards"
+    },
+    "IF-FPGA-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check transceiver quad and refclock allocation"
+    },
+    "IF-FPGA-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Map lanes and allowed swaps"
+    },
+    "IF-FPGA-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget SYSREF and deterministic latency if applicable"
+    },
+    "IF-FPGA-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Validate channel loss and equalization"
+    },
+    "IF-FPGA-06": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify configuration pin state"
+    },
+    "IF-GPIO-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check bank voltage and aggregate current"
+    },
+    "IF-GPIO-02": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Define reset and unpowered state"
+    },
+    "IF-GPIO-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Size pull resistors from leakage and timing"
+    },
+    "IF-GPIO-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Protect external inputs and inductive loads"
+    },
+    "IF-GPIO-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Keep switching return away from analog reference"
+    },
+    "IF-I2C-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Calculate pullup range from worst case sink and rise time"
+    },
+    "IF-I2C-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check summed capacitance and parallel pullups"
+    },
+    "IF-I2C-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check address conflicts and translator topology"
+    },
+    "IF-I2C-04": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify push pull compatibility for I3C"
+    },
+    "IF-I2C-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Keep bus branches within documented timing budget"
+    },
+    "IF-ISOLATION-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Determine insulation class and working voltage"
+    },
+    "IF-ISOLATION-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Derive creepage clearance from applicable standard and environment"
+    },
+    "IF-ISOLATION-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check CMTI and propagation delay"
+    },
+    "IF-ISOLATION-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify isolated power and return separation"
+    },
+    "IF-ISOLATION-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Inspect copper all layers across barrier"
+    },
+    "IF-MOTOR-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Define safe reset state and hardware interlock"
+    },
+    "IF-MOTOR-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check gate driver supply and dead time"
+    },
+    "IF-MOTOR-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Separate high di dt loop from logic return"
+    },
+    "IF-MOTOR-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify current feedback common mode"
+    },
+    "IF-MOTOR-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check fault shutdown independent of firmware when required"
+    },
+    "IF-PARALLEL-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Verify address mapping and byte enables"
+    },
+    "IF-PARALLEL-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check bus turnaround and contention"
+    },
+    "IF-PARALLEL-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget address data strobes setup hold"
+    },
+    "IF-PARALLEL-04": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Check WAIT polarity and pull state"
+    },
+    "IF-PARALLEL-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Route groups by timing and return path"
+    },
+    "IF-PCIE-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify root endpoint roles and lane mapping"
+    },
+    "IF-PCIE-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check reference clock architecture and reset timing"
+    },
+    "IF-PCIE-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Locate AC coupling according to transmitter requirements"
+    },
+    "IF-PCIE-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check sideband voltage and connector keying"
+    },
+    "IF-PCIE-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget channel loss and via discontinuities"
+    },
+    "IF-PCIE-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Require generation-specific compliance evidence"
+    },
+    "IF-RAM-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Confirm controller memory compatibility and rank geometry"
+    },
+    "IF-RAM-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Map byte lanes and permitted swaps"
+    },
+    "IF-RAM-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Choose CA CK topology from vendor"
+    },
+    "IF-RAM-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget DQ DQS and CA CK skew including package"
+    },
+    "IF-RAM-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify VREF VTT ODT ZQ and training"
+    },
+    "IF-RAM-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Plan BGA escape and continuous reference"
+    },
+    "IF-RAM-07": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Require SI/PI evidence as applicable"
+    },
+    "IF-RF-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Distinguish module integration from chip RF design"
+    },
+    "IF-RF-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Use vendor antenna keepout and matching topology"
+    },
+    "IF-RF-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Calculate feed impedance from actual stackup"
+    },
+    "IF-RF-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Review ground stitching and connector launch"
+    },
+    "IF-RF-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check RF supply noise and coexistence"
+    },
+    "IF-RF-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Require antenna and RF measurement as applicable"
+    },
+    "IF-SATA-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify PHY and connector compatibility"
+    },
+    "IF-SATA-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check coupling and common mode"
+    },
+    "IF-SATA-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget channel loss and differential skew"
+    },
+    "IF-SATA-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Review hot plug power and grounding"
+    },
+    "IF-SATA-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify external cable ESD"
+    },
+    "IF-SECURITY-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify card voltage class and clock reset order"
+    },
+    "IF-SECURITY-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check connector protection and contact detection"
+    },
+    "IF-SECURITY-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check power off isolation"
+    },
+    "IF-SECURITY-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify tamper pin states and access policy"
+    },
+    "IF-SINGLE_WIRE-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify open drain versus push pull"
+    },
+    "IF-SINGLE_WIRE-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check pullup and parasite power if applicable"
+    },
+    "IF-SINGLE_WIRE-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget pulse width and cable capacitance"
+    },
+    "IF-SINGLE_WIRE-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify level and protection"
+    },
+    "IF-SINGLE_WIRE-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check bus turnaround"
+    },
+    "IF-SPI-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Verify clock mode and data direction"
+    },
+    "IF-SPI-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget launch capture timing with flight time"
+    },
+    "IF-SPI-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check shared MISO tristate and chip select startup"
+    },
+    "IF-SPI-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Group data by strobe and clock"
+    },
+    "IF-SPI-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Select termination from driver and topology"
+    },
+    "IF-STORAGE-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Verify boot ROM supported mode and voltage"
+    },
+    "IF-STORAGE-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check card detect and write protect where applicable"
+    },
+    "IF-STORAGE-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify power switching and voltage transition"
+    },
+    "IF-STORAGE-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget clock data strobe timing"
+    },
+    "IF-STORAGE-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check hot plug and connector ESD"
+    },
+    "IF-STORAGE-06": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Check NAND ready busy and ECC responsibilities"
+    },
+    "IF-SYSTEM-01": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify power sequence and rail dependencies"
+    },
+    "IF-SYSTEM-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check reset supervisor threshold and timing"
+    },
+    "IF-SYSTEM-03": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check strap defaults and sampling windows"
+    },
+    "IF-SYSTEM-04": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify unpowered IO injection and leakage"
+    },
+    "IF-SYSTEM-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check watchdog and recovery behavior"
+    },
+    "IF-SYSTEM-06": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify shared clocks and always-on domain"
+    },
+    "IF-UART-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Distinguish logic UART from cable PHY"
+    },
+    "IF-UART-02": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify inversion and direction control"
+    },
+    "IF-UART-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "For differential multidrop verify end termination and stub budget"
+    },
+    "IF-UART-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check idle bias and receiver failsafe"
+    },
+    "IF-UART-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Place cable protection near connector"
+    },
+    "IF-USB-01": {
+      "planning_stage": null,
+      "verification_stages": [
+        1
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence"
+      ],
+      "carry_forward": true,
+      "requirement": "Determine data role and power role independently"
+    },
+    "IF-USB-02": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify CC termination and VBUS discharge/protection"
+    },
+    "IF-USB-03": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Check orientation mux and lane mapping"
+    },
+    "IF-USB-04": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Select low capacitance protection per speed"
+    },
+    "IF-USB-05": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Budget differential channel loss and discontinuities"
+    },
+    "IF-USB-06": {
+      "planning_stage": 1,
+      "verification_stages": [
+        1,
+        3,
+        4
+      ],
+      "release_required": true,
+      "depends_on": [
+        "signed_schematic_tree",
+        "interface_intent",
+        "catalog_policy",
+        "origin_evidence",
+        "physical_design",
+        "project_rules",
+        "toolchain_and_external_evidence"
+      ],
+      "carry_forward": false,
+      "requirement": "Verify PHY clock and power sequence"
+    }
+  }
+}

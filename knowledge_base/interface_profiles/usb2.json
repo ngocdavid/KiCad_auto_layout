@@ -1,0 +1,11 @@
+{
+  "id": "usb2",
+  "status": "REFERENCE_ONLY",
+  "required_inputs": [
+    "impedance",
+    "pair skew",
+    "channel budget"
+  ],
+  "limits": {},
+  "notes": "Use exact controller and endpoint documentation; no universal numeric rules."
+}

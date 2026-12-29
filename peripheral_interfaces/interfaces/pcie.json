@@ -1,0 +1,103 @@
+{
+  "family": "pcie",
+  "variants": [
+    "PCIe Gen1",
+    "PCIe Gen2",
+    "PCIe Gen3",
+    "PCIe Gen4",
+    "PCIe Gen5",
+    "PCIe Gen6",
+    "PCIe Gen7",
+    "PCI",
+    "PCI-X",
+    "mini PCIe",
+    "M.2",
+    "CXL",
+    "NVMe",
+    "RapidIO",
+    "Serial RapidIO",
+    "VME",
+    "VME64",
+    "VPX"
+  ],
+  "rules": [
+    {
+      "id": "IF-PCIE-01",
+      "requirement": "Verify root endpoint roles and lane mapping",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PCIE-02",
+      "requirement": "Check reference clock architecture and reset timing",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PCIE-03",
+      "requirement": "Locate AC coupling according to transmitter requirements",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PCIE-04",
+      "requirement": "Check sideband voltage and connector keying",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PCIE-05",
+      "requirement": "Budget channel loss and via discontinuities",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PCIE-06",
+      "requirement": "Require generation-specific compliance evidence",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

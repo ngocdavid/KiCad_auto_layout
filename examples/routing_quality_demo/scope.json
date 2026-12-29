@@ -1,0 +1,24 @@
+{
+  "schema": "routing-eco-scope-3.3",
+  "reviewed": true,
+  "reviewer": "SYNTHETIC FIXTURE ONLY",
+  "reason": "Correct two mis-sized tracks and one right-angle corner, preserve separate net",
+  "baseline_sha256": "3853607c51e97b024b22ba9906dd0c8850d934c03556679e64670b25c0a7c27e",
+  "profile_sha256": "a9fc530ef5f3b2ca7ee80c61fa5ecad811163c95ec28012e07ebcf9d1022327c",
+  "editable_ids": [
+    "00000000-0000-0000-0000-000000000001",
+    "00000000-0000-0000-0000-000000000002"
+  ],
+  "allowed_nets": [
+    "/BUS_A"
+  ],
+  "allowed_layers": [
+    "F.Cu"
+  ],
+  "region_mm": [
+    1,
+    1,
+    10,
+    10
+  ]
+}

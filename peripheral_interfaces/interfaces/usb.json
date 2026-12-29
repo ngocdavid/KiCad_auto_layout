@@ -1,0 +1,104 @@
+{
+  "family": "usb",
+  "variants": [
+    "USB LS",
+    "USB FS",
+    "USB HS",
+    "USB 3.2 Gen1",
+    "USB 3.2 Gen2",
+    "USB 3.2 Gen2x2",
+    "USB4",
+    "USB4 v2",
+    "OTG",
+    "Type-C",
+    "USB PD",
+    "BC1.2",
+    "Alt Mode",
+    "UTMI",
+    "ULPI",
+    "HSIC",
+    "SSIC",
+    "eUSB2",
+    "Thunderbolt"
+  ],
+  "rules": [
+    {
+      "id": "IF-USB-01",
+      "requirement": "Determine data role and power role independently",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-USB-02",
+      "requirement": "Verify CC termination and VBUS discharge/protection",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-USB-03",
+      "requirement": "Check orientation mux and lane mapping",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-USB-04",
+      "requirement": "Select low capacitance protection per speed",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-USB-05",
+      "requirement": "Budget differential channel loss and discontinuities",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-USB-06",
+      "requirement": "Verify PHY clock and power sequence",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

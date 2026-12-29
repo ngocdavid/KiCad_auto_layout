@@ -1,0 +1,90 @@
+{
+  "family": "debug",
+  "variants": [
+    "JTAG",
+    "boundary scan",
+    "cJTAG",
+    "SWD",
+    "SWO",
+    "ETM",
+    "trace",
+    "serial trace",
+    "ICSP",
+    "ISP",
+    "UPDI",
+    "PDI",
+    "debugWIRE",
+    "BDM",
+    "Nexus",
+    "UART boot",
+    "USB DFU",
+    "FPGA config"
+  ],
+  "rules": [
+    {
+      "id": "IF-DEBUG-01",
+      "requirement": "Verify connector pinout and target voltage sense",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DEBUG-02",
+      "requirement": "Preserve reset and recovery access",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DEBUG-03",
+      "requirement": "Check boot strap conflicts and pulls",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DEBUG-04",
+      "requirement": "Budget trace loading and timing",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DEBUG-05",
+      "requirement": "Avoid powering target through probe unless intended",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

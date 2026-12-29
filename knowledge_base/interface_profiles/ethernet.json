@@ -1,0 +1,11 @@
+{
+  "id": "ethernet",
+  "status": "REFERENCE_ONLY",
+  "required_inputs": [
+    "PHY",
+    "MDI impedance",
+    "isolation"
+  ],
+  "limits": {},
+  "notes": "Use exact controller and endpoint documentation; no universal numeric rules."
+}

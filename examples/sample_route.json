@@ -1,0 +1,88 @@
+{
+  "schema": "kicad-routing-input-v2.6",
+  "board": {
+    "bounds": [
+      0,
+      0,
+      20,
+      15
+    ],
+    "layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "outline_kind": "RECTANGLE_VERIFIED",
+    "geometry_status": "REVIEWED_CONSERVATIVE",
+    "has_unmodeled_zones": false,
+    "has_unmodeled_keepouts": false,
+    "obstacles": [
+      {
+        "type": "polygon",
+        "points": [
+          [
+            7,
+            4
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "layers": [
+          "F.Cu"
+        ],
+        "source": "reviewed_sample_polygon"
+      }
+    ]
+  },
+  "rules": {
+    "grid": 0.5,
+    "track_width": 0.2,
+    "clearance": 0.2,
+    "via_diameter": 0.6,
+    "via_penalty_mm": 12,
+    "bend_penalty_mm": 0.4,
+    "max_expansions": 100000
+  },
+  "protected_nets": [
+    "RF_CRITICAL"
+  ],
+  "nets": [
+    {
+      "name": "LED_SIGNAL",
+      "start": {
+        "x": 2,
+        "y": 6,
+        "layer": "F.Cu"
+      },
+      "end": {
+        "x": 18,
+        "y": 6,
+        "layer": "F.Cu"
+      }
+    },
+    {
+      "name": "BUTTON",
+      "start": {
+        "x": 2,
+        "y": 13,
+        "layer": "F.Cu"
+      },
+      "end": {
+        "x": 18,
+        "y": 13,
+        "layer": "F.Cu"
+      }
+    }
+  ],
+  "target": "GENERIC_LOW_RISK",
+  "generic_risk_reviewed": true
+}

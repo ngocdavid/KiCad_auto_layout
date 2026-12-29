@@ -1,0 +1,13 @@
+{
+  "schema": "engineering-interface-checklist-3.4",
+  "interface": "can_fd",
+  "reviewed": false,
+  "required_research": [
+    "node location",
+    "termination topology",
+    "TVS and common-mode strategy",
+    "transceiver bitrate",
+    "cable impedance"
+  ],
+  "source": "adapted from supplied PCB Expert V4.2.0; no activated numerical limits"
+}

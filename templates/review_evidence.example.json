@@ -1,0 +1,7 @@
+{
+ "schema": "pinmux-review-1",
+ "status": "REVIEWED",
+ "reviewer": "engineer-approved",
+ "source": "design/pinmux_matrix.csv",
+ "items": [{"id":"MCU_BOOT0", "decision":"ACCEPTED", "evidence":"datasheet section and reviewed pin assignment"}]
+}

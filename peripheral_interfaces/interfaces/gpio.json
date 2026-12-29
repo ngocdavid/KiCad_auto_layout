@@ -1,0 +1,85 @@
+{
+  "family": "gpio",
+  "variants": [
+    "GPIO input",
+    "GPIO output",
+    "open drain",
+    "interrupt",
+    "PWM",
+    "input capture",
+    "output compare",
+    "pulse counter",
+    "quadrature encoder",
+    "PPM",
+    "wake",
+    "PIO",
+    "level translator"
+  ],
+  "rules": [
+    {
+      "id": "IF-GPIO-01",
+      "requirement": "Check bank voltage and aggregate current",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-GPIO-02",
+      "requirement": "Define reset and unpowered state",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-GPIO-03",
+      "requirement": "Size pull resistors from leakage and timing",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-GPIO-04",
+      "requirement": "Protect external inputs and inductive loads",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-GPIO-05",
+      "requirement": "Keep switching return away from analog reference",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

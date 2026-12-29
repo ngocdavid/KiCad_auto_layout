@@ -1,0 +1,6 @@
+{
+  "nets":[
+    {"name":"GPIO1","trace_length_mm":23.0,"minimum_mm":19.0,"bends":2,"vias":0},
+    {"name":"GPIO2","trace_length_mm":42.0,"minimum_mm":20.0,"bends":7,"vias":3}
+  ]
+}

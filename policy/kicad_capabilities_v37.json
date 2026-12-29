@@ -1,0 +1,79 @@
+{
+  "schema": "v37-capability-matrix-1",
+  "compiler_targets": [
+    8,
+    9,
+    10
+  ],
+  "native_qualification": "RC4_EXTERNAL_REPORT_26_OF_26_MATCH_KICAD_10_0_8_STABLE_RETEST_PENDING",
+  "features": {
+    "annular_width": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "clearance": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "diff_pair_gap": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "diff_pair_uncoupled": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "edge_clearance": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "hole_size": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "layer_scope": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "length": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "netclass_scope": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "skew": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "track_width": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "via_count": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    },
+    "via_diameter": {
+      "8_9": "LEGACY_COMPILER_CANDIDATE",
+      "10": "CANDIDATE_ENABLED_RC4_REPORTED_NATIVE_MATCH",
+      "fixture": "GENERATED_PAIR"
+    }
+  },
+  "ipc": "NOT_IMPLEMENTED",
+  "headless_geometry": "INVENTORY_ONLY",
+  "note": "Candidate generation enabled for 10 based on supplied RC4 native report and identical target 9/10 DRU syntax; native project verification mandatory. Other 10.x versions require local qualification."
+}

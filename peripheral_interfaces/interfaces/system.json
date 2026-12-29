@@ -1,0 +1,105 @@
+{
+  "family": "system",
+  "variants": [
+    "PMIC",
+    "enable",
+    "power good",
+    "reset",
+    "boot strap",
+    "boot select",
+    "power sequence",
+    "SPMI",
+    "AVSBus",
+    "SVID",
+    "smart battery",
+    "watchdog",
+    "charger",
+    "thermal alert",
+    "fan PWM",
+    "tach",
+    "sleep wake",
+    "eSPI",
+    "LPC",
+    "sideband IRQ"
+  ],
+  "rules": [
+    {
+      "id": "IF-SYSTEM-01",
+      "requirement": "Verify power sequence and rail dependencies",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SYSTEM-02",
+      "requirement": "Check reset supervisor threshold and timing",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SYSTEM-03",
+      "requirement": "Check strap defaults and sampling windows",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SYSTEM-04",
+      "requirement": "Verify unpowered IO injection and leakage",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SYSTEM-05",
+      "requirement": "Check watchdog and recovery behavior",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SYSTEM-06",
+      "requirement": "Verify shared clocks and always-on domain",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

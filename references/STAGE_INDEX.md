@@ -1,0 +1,13 @@
+# Current stage index
+
+Read `policy/CURRENT_POLICY.md`. Technical guides are references, not independent approval policy.
+
+| Stage | Playbook | Agent |
+|---|---|---|
+| 1 schematic | `playbooks/STAGE_01_SCHEMATIC.md` | `agents/embedded_schematic_agent.md` |
+| 2 footprint_mechanical | `playbooks/STAGE_02_PLACEMENT.md` | `agents/functional_placement_agent.md` |
+| 3 routing | `playbooks/STAGE_03_ROUTING.md` | `agents/routing_agent.md` |
+| 4 optimization | `playbooks/STAGE_04_OPTIMIZATION.md` | `agents/review_agent.md` |
+| 5 pcba_release | `playbooks/STAGE_05_RELEASE.md` | `agents/manufacturing_agent.md` |
+
+REVIEW: `playbooks/DESIGN_REVIEW.md`. REPAIR: `playbooks/DESIGN_REPAIR.md`. Legacy: `LEGACY_SCHEMAS.md`.

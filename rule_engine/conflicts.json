@@ -1,0 +1,260 @@
+{
+  "schema": "conflict-registry-3.5",
+  "groups": [
+    {
+      "id": "CF-01",
+      "topic": "Width / escape",
+      "rules": [
+        "RQ-06",
+        "RQ-09"
+      ],
+      "policy": "Local reviewed neck-down; native and external checks must agree",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-02",
+      "topic": "Width / current",
+      "rules": [
+        "RQ-06",
+        "POWER_04",
+        "POWER_07"
+      ],
+      "policy": "Electrical floor first; revise profile",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-03",
+      "topic": "Width / impedance",
+      "rules": [
+        "RQ-06",
+        "EA-RTG-03"
+      ],
+      "policy": "Per-layer impedance",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-04",
+      "topic": "Angle / bend count",
+      "rules": [
+        "RQ-02",
+        "RQ-18",
+        "ROUTE_02"
+      ],
+      "policy": "Legal geometry first",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-05",
+      "topic": "Angle / RF",
+      "rules": [
+        "RQ-01",
+        "RQ-02"
+      ],
+      "policy": "Reviewed RF exception",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-06",
+      "topic": "Chamfer / fanout",
+      "rules": [
+        "RQ-03",
+        "ROUTE_04"
+      ],
+      "policy": "Local reviewed geometry",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-07",
+      "topic": "Zigzag / timing",
+      "rules": [
+        "RQ-04",
+        "RQ-33",
+        "ROUTE_07"
+      ],
+      "policy": "Preserve tuning",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-08",
+      "topic": "Length / timing",
+      "rules": [
+        "RQ-17",
+        "RQ-32",
+        "ROUTE_07"
+      ],
+      "policy": "Timing budget",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-09",
+      "topic": "Length / noise",
+      "rules": [
+        "RQ-17",
+        "EMI_08"
+      ],
+      "policy": "Noise isolation",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-10",
+      "topic": "Via count / return",
+      "rules": [
+        "RQ-15",
+        "EMI_03",
+        "ROUTE_03"
+      ],
+      "policy": "Preserve return vias",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-11",
+      "topic": "Via alignment / wall",
+      "rules": [
+        "RQ-14",
+        "EA-RTG-05"
+      ],
+      "policy": "Plane continuity",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-12",
+      "topic": "Via palette / current",
+      "rules": [
+        "RQ-13",
+        "POWER_04"
+      ],
+      "policy": "Current capacity",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-13",
+      "topic": "Bus spacing / crosstalk",
+      "rules": [
+        "RQ-10",
+        "RQ-11"
+      ],
+      "policy": "Electrical spacing",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-14",
+      "topic": "Layer direction / return",
+      "rules": [
+        "RQ-24",
+        "EMI_01"
+      ],
+      "policy": "Return path",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-15",
+      "topic": "Ground / isolation",
+      "rules": [
+        "DECOUPLE_07",
+        "EMI_02"
+      ],
+      "policy": "Isolation architecture",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-16",
+      "topic": "Stitching / antenna",
+      "rules": [
+        "EMI_03",
+        "EMI_07"
+      ],
+      "policy": "Antenna keepout",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-17",
+      "topic": "Copper balance / RF SMPS",
+      "rules": [
+        "POWER_02",
+        "EMI_07"
+      ],
+      "policy": "Electrical keepout",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-18",
+      "topic": "Test point / stub",
+      "rules": [
+        "DFM_04",
+        "ROUTE_05"
+      ],
+      "policy": "Timing and test access",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-19",
+      "topic": "Loop / mesh",
+      "rules": [
+        "RQ-21",
+        "POWER_04"
+      ],
+      "policy": "Intentional power mesh",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-20",
+      "topic": "Thermal relief / current",
+      "rules": [
+        "POWER_04",
+        "POWER_06"
+      ],
+      "policy": "Thermal/current/assembly",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-21",
+      "topic": "ESD / mechanics",
+      "rules": [
+        "FUNCTION_07",
+        "FUNCTION_03"
+      ],
+      "policy": "Both mandatory",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-22",
+      "topic": "Grouping / isolation",
+      "rules": [
+        "FUNCTION_01",
+        "FUNCTION_08"
+      ],
+      "policy": "Isolation",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-23",
+      "topic": "Style / decoupling",
+      "rules": [
+        "RQ-16",
+        "DECOUPLE_02"
+      ],
+      "policy": "Loop geometry",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-24",
+      "topic": "Legacy style / electrical",
+      "rules": [
+        "RQ-35",
+        "RQ-38"
+      ],
+      "policy": "Approved ECO",
+      "type": "conditional_interaction"
+    },
+    {
+      "id": "CF-25",
+      "topic": "ECO / external fix",
+      "rules": [
+        "RQ-37",
+        "RQ-44"
+      ],
+      "policy": "Expand scope and reapprove",
+      "type": "conditional_interaction"
+    }
+  ]
+}

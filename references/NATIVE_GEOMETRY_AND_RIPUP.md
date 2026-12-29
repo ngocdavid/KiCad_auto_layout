@@ -1,0 +1,2 @@
+# Geometry and candidate rip-up
+`extract_board.py` reads pads/tracks/vias as approximate obstacles; `geometry_review.py` requires independent review. `router.py` is an octilinear A* *candidate* solver. `ripup.py` discards only newly generated candidate routes and retries net order; never removes existing copper. `apply_routes.py` imports trace-only routes into complete project copy with source hash and KiCad DRC gating. Via candidates cannot be imported. For unsupported zones, irregular edge cuts, arcs, or sensitive nets, stop and use professional native routing/review.

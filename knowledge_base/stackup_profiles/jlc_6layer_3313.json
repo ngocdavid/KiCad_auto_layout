@@ -1,0 +1,32 @@
+{
+  "id": "jlc_6layer_3313",
+  "status": "REFERENCE_ONLY",
+  "source_rule": "PLC-02/03",
+  "layers": [
+    {
+      "name": "F.Cu",
+      "role": "SIG"
+    },
+    {
+      "name": "In1.Cu",
+      "role": "GND"
+    },
+    {
+      "name": "In2.Cu",
+      "role": "SIG"
+    },
+    {
+      "name": "In3.Cu",
+      "role": "GND"
+    },
+    {
+      "name": "In4.Cu",
+      "role": "GND"
+    },
+    {
+      "name": "B.Cu",
+      "role": "SIG_PWR"
+    }
+  ],
+  "notes": "Candidate topology only; actual thickness, material, reference and impedance require confirmation. No production limits activated."
+}

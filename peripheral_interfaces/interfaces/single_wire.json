@@ -1,0 +1,83 @@
+{
+  "family": "single_wire",
+  "variants": [
+    "1-Wire",
+    "DHT",
+    "single wire UART",
+    "UNIO",
+    "SENT",
+    "SDI12",
+    "single wire EEPROM",
+    "WS2812",
+    "SWIM",
+    "trigger echo",
+    "frequency sensor"
+  ],
+  "rules": [
+    {
+      "id": "IF-SINGLE_WIRE-01",
+      "requirement": "Verify open drain versus push pull",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SINGLE_WIRE-02",
+      "requirement": "Check pullup and parasite power if applicable",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SINGLE_WIRE-03",
+      "requirement": "Budget pulse width and cable capacitance",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SINGLE_WIRE-04",
+      "requirement": "Verify level and protection",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SINGLE_WIRE-05",
+      "requirement": "Check bus turnaround",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

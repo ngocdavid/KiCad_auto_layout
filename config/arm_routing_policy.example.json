@@ -1,0 +1,39 @@
+{
+  "target": "ARM_EMBEDDED",
+  "electrical": {
+    "status": "PENDING_REVIEW",
+    "device": {
+      "mpn": "FILL_EXACT_ORDERABLE_PART",
+      "datasheet": "FILL_DOCUMENT_REVISION_URL"
+    },
+    "stackup": {
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "fabricator_confirmed": false,
+      "reference_planes_reviewed": false,
+      "dielectric_document": ""
+    },
+    "checks": {
+      "power_integrity": "PENDING",
+      "decoupling_loops": "PENDING",
+      "clock_separation": "PENDING",
+      "emi_return_paths": "PENDING",
+      "connector_esd": "PENDING"
+    },
+    "nets": {
+      "EXAMPLE_GPIO": {
+        "kind": "gpio",
+        "return_path": "UNVERIFIED",
+        "width_clearance_source": ""
+      },
+      "EXAMPLE_HSE": {
+        "kind": "crystal",
+        "specialist_review": false
+      }
+    }
+  }
+}

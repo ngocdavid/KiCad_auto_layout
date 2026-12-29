@@ -1,0 +1,111 @@
+{
+  "schema": "v37-benchmark-1",
+  "boards": [
+    {
+      "board": "examples/routing_quality_demo/baseline.kicad_pcb",
+      "status": "MEASURED_READ_ONLY",
+      "median_seconds": 0.0002944130000059886,
+      "samples_seconds": [
+        0.000602125000000342,
+        0.0003668620000212286,
+        0.0002944130000059886,
+        0.0002578179999659369,
+        0.00029186900002287075
+      ],
+      "result": {
+        "source_sha256": "3853607c51e97b024b22ba9906dd0c8850d934c03556679e64670b25c0a7c27e",
+        "metrics": {
+          "board": "/tmp/v37/kicad-auto-layout/examples/routing_quality_demo/baseline.kicad_pcb",
+          "source_sha256": "3853607c51e97b024b22ba9906dd0c8850d934c03556679e64670b25c0a7c27e",
+          "backend": "sexpr",
+          "status": "READ_VALIDATED",
+          "track_length_mm": 22.0,
+          "track_segments": 3,
+          "straight_tracks": 3,
+          "arcs": 0,
+          "vias": 0,
+          "unknown_arcs": [],
+          "caveat": "Inventory and centerline length only; native parity and DRC required."
+        },
+        "inventory_status": "READ_VALIDATED",
+        "pads": 0,
+        "unsupported": []
+      },
+      "error": null
+    },
+    {
+      "board": "examples/routing_quality_demo/candidate.kicad_pcb",
+      "status": "MEASURED_READ_ONLY",
+      "median_seconds": 0.00029693599998381615,
+      "samples_seconds": [
+        0.00032173400001056507,
+        0.00029693599998381615,
+        0.0003157049999913397,
+        0.0002599209999516461,
+        0.0002551439999933791
+      ],
+      "result": {
+        "source_sha256": "48d356add88154bb69d333d970f206413196f333191138cd1ef5567b9512b334",
+        "metrics": {
+          "board": "/tmp/v37/kicad-auto-layout/examples/routing_quality_demo/candidate.kicad_pcb",
+          "source_sha256": "48d356add88154bb69d333d970f206413196f333191138cd1ef5567b9512b334",
+          "backend": "sexpr",
+          "status": "READ_VALIDATED",
+          "track_length_mm": 20.243,
+          "track_segments": 4,
+          "straight_tracks": 4,
+          "arcs": 0,
+          "vias": 0,
+          "unknown_arcs": [],
+          "caveat": "Inventory and centerline length only; native parity and DRC required."
+        },
+        "inventory_status": "READ_VALIDATED",
+        "pads": 0,
+        "unsupported": []
+      },
+      "error": null
+    }
+  ],
+  "contexts": [
+    {
+      "stage": 1,
+      "compact_utf8_bytes": 7495,
+      "expanded_utf8_bytes": 43691,
+      "compact_words": 892,
+      "expanded_words": 4749
+    },
+    {
+      "stage": 2,
+      "compact_utf8_bytes": 7885,
+      "expanded_utf8_bytes": 57662,
+      "compact_words": 924,
+      "expanded_words": 6198
+    },
+    {
+      "stage": 3,
+      "compact_utf8_bytes": 8906,
+      "expanded_utf8_bytes": 98989,
+      "compact_words": 1044,
+      "expanded_words": 10608
+    },
+    {
+      "stage": 4,
+      "compact_utf8_bytes": 8758,
+      "expanded_utf8_bytes": 112499,
+      "compact_words": 1037,
+      "expanded_words": 12089
+    },
+    {
+      "stage": 5,
+      "compact_utf8_bytes": 9948,
+      "expanded_utf8_bytes": 167835,
+      "compact_words": 1142,
+      "expanded_words": 17864
+    }
+  ],
+  "limitations": [
+    "Read-only performance on supplied boards, not native parity.",
+    "Words and UTF-8 bytes are not Codex tokens. Expanded and compact modes contain different detail; no design quality comparison.",
+    "Actual Agent token use, ledger labor and output quality require controlled external experiment."
+  ]
+}

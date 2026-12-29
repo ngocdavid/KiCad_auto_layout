@@ -1,0 +1,122 @@
+{
+  "status": "FAMILY_LEVEL_REVIEW_HINTS_NOT_EXHAUSTIVE",
+  "mapping": {
+    "gpio": [
+      "EA-SCH-01",
+      "EA-SCH-02",
+      "RS-03"
+    ],
+    "uart": [
+      "EA-SCH-05",
+      "EA-SCH-07",
+      "RS-05"
+    ],
+    "i2c": [
+      "EA-SCH-02",
+      "RS-05",
+      "RS-21"
+    ],
+    "spi": [
+      "EA-SCH-02",
+      "RS-21",
+      "RS-24"
+    ],
+    "can": [
+      "EA-SCH-13",
+      "EA-RTG-10"
+    ],
+    "ethernet": [
+      "EA-SCH-12",
+      "EA-PLC-10",
+      "EA-RTG-10"
+    ],
+    "usb": [
+      "EA-SCH-11",
+      "EA-PLC-10",
+      "EA-RTG-10"
+    ],
+    "ram": [
+      "EA-SCH-09",
+      "EA-PLC-08",
+      "EA-RTG-08",
+      "RS-20"
+    ],
+    "storage": [
+      "RS-21",
+      "RS-24"
+    ],
+    "parallel": [
+      "RS-21",
+      "RS-24"
+    ],
+    "pcie": [
+      "EA-RTG-03",
+      "RS-19",
+      "RS-24"
+    ],
+    "sata": [
+      "EA-RTG-03",
+      "RS-19"
+    ],
+    "camera": [
+      "EA-SCH-10",
+      "EA-PLC-08",
+      "EA-RTG-09"
+    ],
+    "display": [
+      "EA-RTG-03",
+      "RS-19",
+      "RS-24"
+    ],
+    "audio": [
+      "EA-PLC-04",
+      "RS-24"
+    ],
+    "analog": [
+      "EA-PLC-04",
+      "EA-SCH-03",
+      "EA-RTG-02"
+    ],
+    "debug": [
+      "EA-SCH-06",
+      "EA-SCH-08"
+    ],
+    "rf": [
+      "EA-PLC-12",
+      "EA-RTG-03",
+      "EA-RTG-05"
+    ],
+    "clock": [
+      "EA-SCH-02",
+      "RS-24"
+    ],
+    "motor": [
+      "EA-PLC-06",
+      "EA-RTG-06",
+      "RS-10"
+    ],
+    "fpga": [
+      "EA-SCH-08",
+      "EA-RTG-07",
+      "RS-19"
+    ],
+    "security": [
+      "EA-SCH-07",
+      "EA-SCH-01"
+    ],
+    "single_wire": [
+      "EA-SCH-02",
+      "RS-05"
+    ],
+    "isolation": [
+      "EA-PLC-12",
+      "EA-SCH-05"
+    ],
+    "system": [
+      "EA-SCH-03",
+      "EA-SCH-08",
+      "RS-03"
+    ]
+  },
+  "policy": "Keep all inherited mandatory requirements; overlapping checklist items reuse evidence when justified. Conflicting hard limits require design changes or verified scope; no precedence bypass."
+}

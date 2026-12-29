@@ -1,0 +1,21 @@
+KiCad Auto Layout V3.6.2 — VALIDATION
+Baseline: V3.6.1 original ZIP; source SHA-256: 40a1ecc1e6bba28c8cd363357be2fad087decdf5358df2951390932d86cfa0f9
+Python 3.13.5 / Linux; cryptography 46.0.4.
+Final suite: 414/414 PASS (24.268 s, one run); 397 inherited tests (one implementation-specific registry test adapted), 17 new tests.
+Static syntax compileall PASS; symtable unresolved-global screen: 115 Python files, 0 findings.
+Ruff: NOT RUN (package unavailable in local environment); CI step added.
+Doctor: core_ready=true, native_discovered=false. kicad-cli and pcbnew unavailable.
+Native operations: mock pcbnew over actual subprocess/JSON; no real native verification.
+Windows/macOS/PowerShell/CI: NOT TESTED. KiCad 8/9/10 real boards: NOT TESTED.
+Reviewer patch evidence (external): 4/4 EXECUTED on StickHub and video; not a test of this ZIP. RoyalBlue54L-Feather unresolved.
+32 catalog/interface/conflict JSON files byte-identical; 457 criteria and 25 conflict groups retained. No original files removed.
+FIX-11/12/13: net inventory, layer-aware via adapter, Path normalization (mock validated).
+FIX-14: opt-in diagnostic-only assert suppression rejects results, traceback/log tail, optional persistent diagnostic JSON; real wx behavior untested.
+FIX-15: internal registry lookup without deep-copy; fresh bytes/hash retained.
+FIX-16: PowerShell interpreter selection implemented, not run.
+FIX-17: static screen + CI Ruff; local Ruff not run.
+FIX-18: full mock subprocess success and failure paths.
+FIX-19: structured smoke test and cross-extractor checks; real board qualification pending.
+FIX-20: doctor probe-board implemented; native availability pending.
+No schema change, no new routing permissions, no KiCad 10 compiler support.
+Package: 277 files; 7 added; 14 modified; 0 removed.

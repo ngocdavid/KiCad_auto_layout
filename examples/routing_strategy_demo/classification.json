@@ -1,0 +1,22 @@
+{
+  "/BUS_A": {
+    "source": "SYNTHETIC FIXTURE ONLY",
+    "function": "Synthetic ordinary signal",
+    "topology": "point-to-point example",
+    "classes": [
+      "DIGITAL_STD"
+    ],
+    "effective_class": "DIGITAL_STD",
+    "generic_router_approved": true
+  },
+  "/KEEP": {
+    "source": "SYNTHETIC FIXTURE ONLY",
+    "function": "Synthetic ordinary signal",
+    "topology": "point-to-point example",
+    "classes": [
+      "DIGITAL_STD"
+    ],
+    "effective_class": "DIGITAL_STD",
+    "generic_router_approved": true
+  }
+}

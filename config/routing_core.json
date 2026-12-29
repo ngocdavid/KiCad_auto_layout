@@ -1,0 +1,11 @@
+{
+  "schema": "kicad-routing-constraints-v2.6",
+  "caveat": "This is a policy example; actual dimensions MUST come from project netclasses/stackup, not these defaults. Current grid router cannot validate real KiCad clearance, copper zones, complex keepouts or return-path geometry.",
+  "grid": 0.25,
+  "track_width": 0.2,
+  "clearance": 0.2,
+  "via_diameter": 0.6,
+  "max_expansions": 250000,
+  "via_penalty_mm": 12.0,
+  "bend_penalty_mm": 0.35
+}

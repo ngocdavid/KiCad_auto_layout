@@ -1,0 +1,105 @@
+{
+  "family": "display",
+  "variants": [
+    "SPI LCD",
+    "8080 LCD",
+    "6800 LCD",
+    "RGB TTL",
+    "LTDC",
+    "LVDS OpenLDI",
+    "DSI",
+    "DSI2",
+    "HDMI TMDS",
+    "HDMI FRL",
+    "DisplayPort",
+    "eDP",
+    "DP Alt Mode",
+    "DVI",
+    "VGA",
+    "V-by-One HS",
+    "FPD-Link",
+    "CVBS",
+    "SDI",
+    "e-paper"
+  ],
+  "rules": [
+    {
+      "id": "IF-DISPLAY-01",
+      "requirement": "Check panel power sequence and backlight",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DISPLAY-02",
+      "requirement": "Verify lane mapping and pixel clock",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DISPLAY-03",
+      "requirement": "Check HPD DDC AUX and sideband levels",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DISPLAY-04",
+      "requirement": "Budget video channel loss and skew",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DISPLAY-05",
+      "requirement": "Check connector ESD and return",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-DISPLAY-06",
+      "requirement": "Verify analog video termination where applicable",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

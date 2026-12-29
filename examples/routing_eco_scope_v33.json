@@ -1,0 +1,17 @@
+{
+  "schema": "routing-eco-scope-3.3",
+  "reviewed": false,
+  "reviewer": "",
+  "reason": "Replace with specific authorized ECO and evidence",
+  "baseline_sha256": "",
+  "profile_sha256": "",
+  "editable_ids": [],
+  "allowed_nets": [],
+  "allowed_layers": [],
+  "region_mm": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

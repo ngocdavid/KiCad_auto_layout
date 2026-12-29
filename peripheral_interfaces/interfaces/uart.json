@@ -1,0 +1,85 @@
+{
+  "family": "uart",
+  "variants": [
+    "UART",
+    "USART",
+    "LPUART",
+    "RTS CTS",
+    "single wire UART",
+    "RS232",
+    "RS422",
+    "RS485",
+    "RS423",
+    "LIN",
+    "IrDA",
+    "DMX512",
+    "MIDI"
+  ],
+  "rules": [
+    {
+      "id": "IF-UART-01",
+      "requirement": "Distinguish logic UART from cable PHY",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-UART-02",
+      "requirement": "Verify inversion and direction control",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-UART-03",
+      "requirement": "For differential multidrop verify end termination and stub budget",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-UART-04",
+      "requirement": "Check idle bias and receiver failsafe",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-UART-05",
+      "requirement": "Place cable protection near connector",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

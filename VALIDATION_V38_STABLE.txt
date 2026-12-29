@@ -1,0 +1,10 @@
+V3.8.0 Stable — qualification scope promotion, 2026-12-07
+Source RC4 SHA-256: 5760c71e2b9dfc35b6d5666bdaf814c9fc1244a2a92e2810622756d601d08d42 (verified against supplied report)
+Local regression: 552/552 PASS, 95.030 s, one run.
+Local static analysis: 152 Python files, 0 findings (symtable screen).
+External RC4 native qualification: as reported by user, Ubuntu 24.04, KiCad/pcbnew 10.0.8, 552 tests, 26/26 native controls, 8/8 runtime tests, 67/67 CLI help, signed quality and migration. Raw external evidence not supplied; no new local native run (kicad-cli unavailable).
+All 377 baseline files preserved, 152 Python and 100 JSON byte-identical. Five original files changed: four Markdown files and pyproject.toml version metadata. No executable changes. Production schema remains V3.7; candidate subsystem stays opt-in and permanently quarantined. MST/fanout preview only; no BGA or SES importer. No automatic promotion. No approval reset for otherwise valid RC4 approvals solely due to release promotion. Earlier validator identities require controlled migration.
+{
+  "policy_sha256": "c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd",
+  "validator_sha256": "7cc37fd4ba070ff0d126e37ac8ca06fbd00aeebbe5bceeb08329768e3ec8fb5c"
+}

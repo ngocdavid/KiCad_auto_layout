@@ -1,0 +1,90 @@
+{
+  "family": "clock",
+  "variants": [
+    "crystal",
+    "RTC crystal",
+    "oscillator",
+    "CMOS clock",
+    "TTL clock",
+    "LVDS clock",
+    "LVPECL",
+    "HCSL",
+    "CML",
+    "TCXO",
+    "OCXO",
+    "REFCLK",
+    "PPS",
+    "fanout",
+    "mux",
+    "SyncE",
+    "SYSREF",
+    "trigger"
+  ],
+  "rules": [
+    {
+      "id": "IF-CLOCK-01",
+      "requirement": "Check oscillator load ESR and startup margin",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CLOCK-02",
+      "requirement": "Verify clock input termination and common mode",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CLOCK-03",
+      "requirement": "Budget jitter at receiver",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CLOCK-04",
+      "requirement": "Place crystal loop close and isolated",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CLOCK-05",
+      "requirement": "Verify clock tree and shared resource conflicts",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

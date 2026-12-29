@@ -1,0 +1,14 @@
+{
+  "id": "mipi_csi2",
+  "status": "REFERENCE_ONLY",
+  "required_inputs": [
+    "PHY version",
+    "lane rate",
+    "lane mapping",
+    "channel budget",
+    "ESD",
+    "skew"
+  ],
+  "limits": {},
+  "notes": "Use exact controller and endpoint documentation; no universal numeric rules."
+}

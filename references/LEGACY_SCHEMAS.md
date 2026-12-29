@@ -1,0 +1,8 @@
+> Historical RC guidance below. V3.7.0 Stable current instructions: `references/V37_STABLE_RELEASE.md`. The Stable archive path is `.pcb-agent-evidence/pre-v37-stable-manifest.json`.
+
+# Historical schemas
+The signed V3.6.2 validator is retained as a separate mode in workflow.py. Default legacy `workflow.py init` still initializes V3.6 for API compatibility; choose `init --v37` explicitly. `engineering_gate.py template --v36` retains full IF coverage. V3.4/V3.5 and older schemas are historical only; do not silently downgrade. For migration on a project copy, verify historical approvals using the trusted legacy environment, archive the original manifest and run `upgrade-v37`. It creates a clean V3.7 manifest; no signature or accepted decision is transferred. Re-record and reapprove from Stage 1. Preserve original project and archive. The trusted operator enables PCB_AGENT_REQUIRE_V37 after migration; do not disable it in normal Agent execution.
+See archive/SKILL_V362.md, archive/STAGE_INDEX_V362.md and archive/agents_v362 for exact prior instructions; never use historical commands to bypass active policy.
+
+## V3.7 RC1 → RC2
+The schema name is retained but policy/validator fingerprints change. Old V3.7 RC1 evidence cannot silently be re-signed or reused as approved. Verify the historical manifest with the trusted RC1 package and key first. On a copy, the operator runs `workflow.py --project PROJECT reapprove-v37` to archive exact manifest bytes at `.pcb-agent-evidence/pre-v37-rc2-manifest.json` and create a fresh V3.7 manifest. Preserve the original project and snapshots; rebuild evidence and sign from Stage 1. Do not run for V3.6 projects.

@@ -1,0 +1,88 @@
+{
+  "family": "can",
+  "variants": [
+    "CAN classic",
+    "CAN FD",
+    "CAN XL",
+    "low speed CAN",
+    "single wire CAN",
+    "FlexRay",
+    "SENT",
+    "PSI5",
+    "IO-Link",
+    "PROFIBUS",
+    "Modbus RTU",
+    "HART",
+    "AS-interface",
+    "KNX",
+    "M-Bus",
+    "DALI"
+  ],
+  "rules": [
+    {
+      "id": "IF-CAN-01",
+      "requirement": "Select protocol-specific transceiver",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAN-02",
+      "requirement": "Check bus topology and propagation against bit timing",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAN-03",
+      "requirement": "Verify termination and common mode range",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAN-04",
+      "requirement": "Check fault and standby state",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-CAN-05",
+      "requirement": "Review surge ESD and cable shield",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "engineering-profile-3.4",
+  "source": "Illustrative only; replace with verified project data",
+  "rails": [
+    {
+      "id": "core-rail-example",
+      "allowable_droop_v": 0.036,
+      "step_a": 2.0,
+      "hold_s": 1e-07,
+      "branches": [
+        {
+          "r_ohm": 0.02,
+          "l_h": 1e-09
+        },
+        {
+          "r_ohm": 0.01,
+          "l_h": 5e-10,
+          "c_f": 1e-06
+        }
+      ],
+      "frequencies_hz": [
+        10000,
+        100000,
+        1000000,
+        10000000
+      ],
+      "source": "Synthetic model only"
+    }
+  ],
+  "paths": [
+    {
+      "id": "bus_a",
+      "source": "Synthetic fixture only",
+      "net": "/BUS_A",
+      "start": {
+        "x_mm": 2,
+        "y_mm": 2,
+        "layer": "F.Cu"
+      },
+      "end": {
+        "x_mm": 8,
+        "y_mm": 8,
+        "layer": "F.Cu"
+      },
+      "ps_per_mm": {
+        "F.Cu": 5.87
+      },
+      "package_delay_ps": 0
+    },
+    {
+      "id": "keep",
+      "source": "Synthetic fixture only",
+      "net": "/KEEP",
+      "start": {
+        "x_mm": 15,
+        "y_mm": 10,
+        "layer": "F.Cu"
+      },
+      "end": {
+        "x_mm": 25,
+        "y_mm": 10,
+        "layer": "F.Cu"
+      },
+      "ps_per_mm": {
+        "F.Cu": 5.87
+      },
+      "package_delay_ps": 0
+    }
+  ],
+  "timing_groups": [
+    {
+      "id": "demo_timing",
+      "source": "Synthetic example; these nets are not a real timing group",
+      "paths": [
+        "bus_a",
+        "keep"
+      ],
+      "max_skew_ps": 5,
+      "limit_kind": "screening"
+    }
+  ],
+  "topology": [],
+  "bga": [],
+  "reviewed": false,
+  "reviewer": "",
+  "notes": [
+    "Synthetic example: use with examples/routing_quality_demo/candidate.kicad_pcb only. Never mark reviewed for a real board."
+  ],
+  "edge": [
+    {
+      "id": "demo_edge",
+      "source": "Synthetic example",
+      "signal_nets": [
+        "/BUS_A",
+        "/KEEP"
+      ],
+      "target_mm": 1.5
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "kicad-routing-style-v2.6",
+  "priorities": [
+    "connectivity",
+    "DRC",
+    "electrical_constraints",
+    "unrouted_count",
+    "vias",
+    "trace_length",
+    "bends",
+    "visual_alignment"
+  ],
+  "hard_rules": {
+    "preserve_netlist": true,
+    "preserve_stackup": true,
+    "preserve_locked_tracks": true,
+    "preserve_board_outline": true,
+    "no_rule_relaxation": true,
+    "require_drc_for_apply": true
+  },
+  "route_review": {
+    "merge_exact_collinear": true,
+    "protect_pad_centers": true,
+    "protect_vias": true,
+    "protect_junctions": true
+  },
+  "freerouting": {
+    "max_passes": 10,
+    "timeout_seconds": 3600
+  },
+  "weights_for_comparison_only": {
+    "unrouted": 1000.0,
+    "vias": 12.0,
+    "trace_length_mm": 1.0,
+    "bends": 2.0
+  },
+  "warning": "These are preferences, not permission to weaken electrical/manufacturing constraints. Quality comparisons are valid only between board variants satisfying the same netlist and constraints."
+}

@@ -1,0 +1,2 @@
+# ARM schematic design checkpoints
+Record exact MPN, package, datasheet revision, pin/alternate-function table and supported voltage range. Verify all supply domains, VCAP/bypass caps, boot/reset pull networks, oscillators/crystal load, SWD/JTAG and recovery, unused pins, analog references, connector ESD and level translation. Check peripheral pinmux against exact package, memory/PMIC sequencing and PHY/DDR when present. Compare BOM and KiCad netlist, run ERC, do not auto-pass unresolved warnings. Device-specific reference design overrides templates.

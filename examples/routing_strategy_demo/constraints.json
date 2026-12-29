@@ -1,0 +1,28 @@
+{
+  "nets": {
+    "/BUS_A": [
+      "DIGITAL_STD"
+    ],
+    "/KEEP": [
+      "DIGITAL_STD"
+    ]
+  },
+  "layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "regions": [
+    "NORMAL"
+  ],
+  "rules": [
+    {
+      "id": "FAB_WIDTH",
+      "field": "track_width_mm",
+      "limits": {
+        "min": 0.15
+      },
+      "reviewed": true,
+      "source": "fixture"
+    }
+  ]
+}

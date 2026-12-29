@@ -1,0 +1,33 @@
+KiCad Auto Layout V3.7 RC1 — Unified Architecture & Agent Efficiency
+Baseline: kicad-auto-layout-v3.6.2.zip
+Baseline SHA256: 8165b005c592702e5d30f815b30cb269f6230a3d29ca8070334617a6e6e1d775
+Release candidate, not native PCB production qualification.
+
+LOCAL VALIDATION
+Baseline test suite: 414 tests, 25.537 s, OK.
+After V3.7 changes: 438 tests (414 inherited + 24 new), 26.768 s, OK.
+Static screen: 124 Python files, zero reported unresolved global names; PASS_SCREEN.
+Ruff, Windows/macOS matrix, native KiCad and real hardware: NOT RUN.
+Synthetic signed V3.7 5-stage fixture: PASS, including Stage 1 -> Stage 5 carry-forward.
+Tampered origin hash, missing authenticated origin, changed schematic/intent/policy, missing rule, wrong phase, schema downgrade: rejected in synthetic tests.
+Explicit migration archives original V3.6 bytes and creates empty V3.7 approvals: PASS fixture.
+CLI init --v37/status/context/inspect: smoke executed on synthetic fixtures.
+Headless metrics fixture: 4 straight tracks, 20.243 mm, 0 via, source unchanged; READ_VALIDATED. Native DRC NOT_TESTED; smoke exit 2 as designed.
+Headless test: rotated front pad, no-net pad, back pad UNKNOWN, 4-layer span, major/minor/degenerate arc, output not router schema.
+Compiler 10 probe: NOT_TESTED (kicad-cli unavailable), compiler remains blocked. Width-only positive/negative fixture provided, not all compiler rule types.
+32 original catalog/conflict/interface JSON files byte-identical; all 277 original file paths preserved. 25 interface families, 450 entries, 136 IF rules, 321 inherited IDs, 25 conflicts.
+Lifecycle overlay rule definitions by stage (all 136 once each, not actual project counts): 136/58/94/86/136 = 510 vs 680 old (25% fewer stage rows). All actual instances + declared constraints still apply, 12 static rule IDs eligible for signed Stage 1 carry-forward at Stage 5. This is a policy count, not measured human labor.
+Core instructions comparison (SKILL, STAGE_INDEX, 7 Agent role files; V3.7 includes CURRENT_POLICY): 3408 -> 1167 whitespace-delimited words, 28647 -> 8967 bytes. Excludes new playbooks/context and technical references; not token benchmark or equivalent full task context.
+
+WORK PACKAGE / 44 ITEM STATUS
+WP01 V37-01..04: baseline/test/catalog inventory and stage policy cross-check done; full dependency and functional coverage map partial.
+WP02 V37-05..11: shared parse and headless inventory/metrics implemented, partial board geometry (backside/custom pads, exact padstack, courtyard, complex outline, zone freshness/connectivity unresolved). Legacy routing geometry native remains default; headless separate schema. Native parity NOT RUN; optional comparison command provided.
+WP03 V37-12..16: current policy, stage policy, 5 stage + 2 task playbooks, 7 Agent roles and archived core/VI guidance implemented. Runtime workflow remains authoritative; stage JSON drift checked, not a new source that replaces workflow. Detailed historical technical references still remain for compatibility.
+WP04 V37-17..22: explicit overlay for all 136 rules and signed stage-phase validator implemented; existing intent lock retained, plan is existing V3.5 stage2 lock, stage evidence contains measured results. No new automatic applicability/N/A or complete semantic dependency model; policy review needed for actual interface variants.
+WP05 V37-23..28: IF ledger draft, limited signed carry-forward (12 allowlisted static rule IDs only), hash-bound policy/local validators/intent/origin/tree, conservative impact screen, opt-in schema and migration implemented. Full automatic rule-to-evidence mapping for 321 inherited rules, fine-grained dependency graph, and external document/toolchain change detection not implemented. Human review still required, no automatic ACCEPTED.
+WP06 V37-29..33: context generator including optional signed group focus, CLI, status and 3 modes' playbooks, Vietnamese quick guide and 15 short prompts implemented. Review CLI only inventory, repair/plan only impact screen, not full orchestration or automatic design. No token usage measurement.
+WP07 V37-34..38: cross-platform bootstrap.py and width probe provided; Windows execution NOT RUN; KiCad 10 full capability matrix/fixtures/compiler not qualified; compiler blocks 10; IPC remains feasibility/out of scope (no functioning adapter).
+WP08 V37-39..44: synthetic regression, static screen, catalog byte integrity, signed 5-stage fixture, release packaging and guide completed. Windows/Linux/macOS CI configured from V3.6.2, not executed; three real KiCad boards, native parity and token/ledger workload benchmark remain pending.
+
+ACCEPTANCE REQUIREMENTS
+Run tests, native smoke and headless/native comparison on StickHub, video and RoyalBlue54L-Feather under Windows + KiCad 10.0.8. Verify exact arc length, via count and layer ordering on actual boards, examine unsupported pad/courtyard data. A successful read/DRC execution is not DRC pass. RoyalBlue's native courtyard may still time out; do not promise 2-second completion or no violations. Validate all compiler rule types using positive and negative native fixtures before unlocking KiCad 10. Run CI and measured task/context benchmark. Review overlay assignments and carry allowlist with engineering reviewer. Use V3.7 schema on project copies until acceptance; legacy V3.6.2 schema supported and default for API compatibility. New signed V3.7 schema is opt-in. No new autorouter, fanout, Freerouting or via import. Never use headless inventory as router input. No new production approval granted by this build.

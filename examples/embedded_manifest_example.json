@@ -1,0 +1,89 @@
+{
+  "project": "abstract-mcu-review-example-not-production-ready",
+  "processor": {
+    "family": "arm-mcu",
+    "mpn": "DEMO-MCU-NOT-REAL",
+    "package": "DEMO",
+    "datasheet_revision": "example-only"
+  },
+  "blocks": {
+    "power_input": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "power_regulation": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "power_domains": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "processor": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "clock": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "reset_boot": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "program_debug": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "decoupling": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "external_interfaces": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    },
+    "protection": {
+      "status": "pending",
+      "refs": [],
+      "evidence": "",
+      "notes": "Demo data only: obtain actual datasheet"
+    }
+  },
+  "power_domains": [
+    {
+      "name": "VDD",
+      "nominal_v": 3.3,
+      "max_current_ma": 100,
+      "source": "demo",
+      "evidence": "EXAMPLE ONLY - NOT VERIFIED"
+    }
+  ],
+  "critical_pin_assignments": [],
+  "placement_relations": [],
+  "mechanically_locked_refs": [],
+  "open_decisions": [
+    {
+      "id": "replace-demo-with-real-datasheet",
+      "blocking": true
+    }
+  ]
+}

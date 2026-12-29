@@ -1,0 +1,576 @@
+{
+  "schema": "engineering-catalog-3.4",
+  "rules": [
+    {
+      "id": "EA-SCH-01",
+      "source": "PCB Expert V4.2.0 / SCH-01",
+      "stages": [
+        1
+      ],
+      "requirement": "Classify nets from actual pin function, topology and confirmed device requirements; semantic names are hints.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-02",
+      "source": "PCB Expert V4.2.0 / SCH-02",
+      "stages": [
+        1
+      ],
+      "requirement": "Obtain fastest relevant edge rate from device data or model; distinguish clock frequency from edge rate.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-03",
+      "source": "PCB Expert V4.2.0 / SCH-03",
+      "stages": [
+        1
+      ],
+      "requirement": "Derive rail-specific droop budget and load step; evaluate PDN model and anti-resonance using real effective C/ESR/ESL.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-04",
+      "source": "PCB Expert V4.2.0 / SCH-04",
+      "stages": [
+        1
+      ],
+      "requirement": "Check ferrite impedance, current rating, bias and damping; do not prohibit or add beads universally.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-05",
+      "source": "PCB Expert V4.2.0 / SCH-05",
+      "stages": [
+        1
+      ],
+      "requirement": "Assess source slew, external common-mode paths, cable shield and chassis strategy against interface/EMC requirements.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-06",
+      "source": "PCB Expert V4.2.0 / SCH-06",
+      "stages": [
+        1
+      ],
+      "requirement": "Confirm MPN, footprint, DNP, test access and fiducials against assembly needs; avoid high-speed test stubs.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-07",
+      "source": "PCB Expert V4.2.0 / SCH-07",
+      "stages": [
+        1
+      ],
+      "requirement": "Check exact ESD device pin connectivity, clamp voltage, capacitance and discharge path for the protected interface.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-08",
+      "source": "PCB Expert V4.2.0 / SCH-08",
+      "stages": [
+        1
+      ],
+      "requirement": "Confirm BGA package, power-pin groups, NC and permitted pin swaps from device documentation.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-09",
+      "source": "PCB Expert V4.2.0 / SCH-09",
+      "stages": [
+        1
+      ],
+      "requirement": "Check DDR generation-specific termination, VREF, ZQ and controller pin-swap restrictions.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-10",
+      "source": "PCB Expert V4.2.0 / SCH-10",
+      "stages": [
+        1
+      ],
+      "requirement": "Check MIPI PHY, lane mapping, sensor rails and suitable ESD device from actual parts.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-11",
+      "source": "PCB Expert V4.2.0 / SCH-11",
+      "stages": [
+        1
+      ],
+      "requirement": "Check USB-C port role and CC/PD controller pin topology; no universal 5.1k requirement.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-12",
+      "source": "PCB Expert V4.2.0 / SCH-12",
+      "stages": [
+        1
+      ],
+      "requirement": "Check Ethernet PHY, magnetics, MDI/RGMII pin groups, timing and isolation requirements.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-13",
+      "source": "PCB Expert V4.2.0 / SCH-13",
+      "stages": [
+        1
+      ],
+      "requirement": "Check CAN transceiver, endpoint termination, bias, TVS and topology; split termination is conditional.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-14",
+      "source": "PCB Expert V4.2.0 / SCH-14",
+      "stages": [
+        1,
+        5
+      ],
+      "requirement": "Run native ERC with exact schematic and retain evidence; skipped or stale ERC cannot sign off.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-SCH-15",
+      "source": "PCB Expert V4.2.0 / SCH-15",
+      "stages": [
+        1
+      ],
+      "requirement": "Select stack thickness and layer count using mechanical, manufacturing and signal requirements; no fixed threshold.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-01",
+      "source": "PCB Expert V4.2.0 / PLC-01",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Confirm outline, datum, fabrication stackup and board settings before routing; do not overwrite approved project rules.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-02",
+      "source": "PCB Expert V4.2.0 / PLC-02",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Choose actual verified stackup and reference planes; candidate 2/4/6/8-layer profiles are not fabrication data.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-03",
+      "source": "PCB Expert V4.2.0 / PLC-03",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Fix mechanical anchors, connector and fiducial placement using assembly/mechanical requirements.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-04",
+      "source": "PCB Expert V4.2.0 / PLC-04",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Separate noisy and sensitive functional blocks based on coupling and return paths; spacing ratios are heuristics.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-05",
+      "source": "PCB Expert V4.2.0 / PLC-05",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Inspect decoupling power and return loops, pin-to-cap path and layer transitions; proximity alone is not proof.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-06",
+      "source": "PCB Expert V4.2.0 / PLC-06",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Place SMPS hot loops, switch node, feedback and input/output components per topology and device guidance.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-07",
+      "source": "PCB Expert V4.2.0 / PLC-07",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Confirm BGA land pattern, solder mask, bottom-side decoupling access and escape corridors.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-08",
+      "source": "PCB Expert V4.2.0 / PLC-08",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Arrange DDR and MIPI components by actual lane/topology constraints, reserve timing and fanout space.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-09",
+      "source": "PCB Expert V4.2.0 / PLC-09",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Place ESD at cable entry and evaluate unprotected/protected routing separation and discharge path.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-10",
+      "source": "PCB Expert V4.2.0 / PLC-10",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Plan USB-C and Ethernet connector, magnetics, isolation and high-current routing placement.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-11",
+      "source": "PCB Expert V4.2.0 / PLC-11",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Assess heatsink, chassis connection, shields and return-current paths; avoid blanket bonding rules.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-12",
+      "source": "PCB Expert V4.2.0 / PLC-12",
+      "stages": [
+        2,
+        4
+      ],
+      "requirement": "Define keepouts for antenna, isolation, mechanical and vendor constraints on correct layers.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-PLC-13",
+      "source": "PCB Expert V4.2.0 / PLC-13",
+      "stages": [
+        2,
+        4,
+        5
+      ],
+      "requirement": "Review placement evidence, BGA escape feasibility, mechanical clearance and verified stackup before routing.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-01",
+      "source": "PCB Expert V4.2.0 / RTG-01",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Plan routing order by actual critical loops, interfaces and reserved corridors; no universal order.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-02",
+      "source": "PCB Expert V4.2.0 / RTG-02",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Inspect filled reference copper, slots, plane transitions and return continuity; centerline sampling is only a screen.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-03",
+      "source": "PCB Expert V4.2.0 / RTG-03",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Calculate impedance geometry using verified stackup and manufacturer; spacing ratios are heuristic.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-04",
+      "source": "PCB Expert V4.2.0 / RTG-04",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Check via dimensions, annular ring definition, plating/current/thermal capacity and supplier process.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-05",
+      "source": "PCB Expert V4.2.0 / RTG-05",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Inspect via clusters, return transitions, ground stitching and anti-pad continuity; proximity is not proof.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-06",
+      "source": "PCB Expert V4.2.0 / RTG-06",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Check PDN current distribution, switch node size, feedback routing and hot-loop geometry against topology.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-07",
+      "source": "PCB Expert V4.2.0 / RTG-07",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Use datasheet-confirmed BGA fanout, supported via fill and HDI reliability; do not require via for every pad.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-08",
+      "source": "PCB Expert V4.2.0 / RTG-08",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Check DDR per-endpoint delay groups, package delays, topology and controller-specific timing budget.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-09",
+      "source": "PCB Expert V4.2.0 / RTG-09",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Check MIPI per-lane timing, coupling, transitions, and channel budget including cables.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-10",
+      "source": "PCB Expert V4.2.0 / RTG-10",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Check USB, Ethernet and CAN routing against specific interface topology and timing/impedance requirements.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-11",
+      "source": "PCB Expert V4.2.0 / RTG-11",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Inspect ESD flow-through geometry and discharge return; avoid coupling to unprotected routes.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-12",
+      "source": "PCB Expert V4.2.0 / RTG-12",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Assess edge pullback, guard ring and edge plating against actual EMI strategy and mechanical constraints.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-13",
+      "source": "PCB Expert V4.2.0 / RTG-13",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Assess broadside coupling, copper balance and outer pour interaction; orthogonal routing is a preference.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-14",
+      "source": "PCB Expert V4.2.0 / RTG-14",
+      "stages": [
+        3,
+        4
+      ],
+      "requirement": "Refill zones and review unused pads/assembly marks only where justified; rerun all affected checks.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-RTG-15",
+      "source": "PCB Expert V4.2.0 / RTG-15",
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "requirement": "Require exact-board native DRC and independent review before release; no force bypass.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-K10-01",
+      "source": "PCB Expert V4.2.0 / K10-01",
+      "stages": [
+        4
+      ],
+      "requirement": "Probe time-domain tuning support; verify layer propagation and package models before use.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-K10-02",
+      "source": "PCB Expert V4.2.0 / K10-02",
+      "stages": [
+        4,
+        5
+      ],
+      "requirement": "Probe variant support and verify DNP/BOM/PnP consistency for selected assembly variant.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-K10-03",
+      "source": "PCB Expert V4.2.0 / K10-03",
+      "stages": [
+        4
+      ],
+      "requirement": "Use only authorized pin/gate swaps and back-annotate; reapprove affected schematic.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-K10-04",
+      "source": "PCB Expert V4.2.0 / K10-04",
+      "stages": [
+        4
+      ],
+      "requirement": "Validate reused design blocks, zone ordering and dependencies on exact KiCad version.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-K10-05",
+      "source": "PCB Expert V4.2.0 / K10-05",
+      "stages": [
+        4
+      ],
+      "requirement": "Probe component-class/custom rule syntax on installed version; do not assume compatibility.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    },
+    {
+      "id": "EA-K10-06",
+      "source": "PCB Expert V4.2.0 / K10-06",
+      "stages": [
+        4
+      ],
+      "requirement": "Probe native CLI and IPC/SWIG availability; no backend compatibility claim without native tests.",
+      "verification": "explicit engineering evidence and human review; machine screens where available",
+      "missing_evidence": "UNKNOWN",
+      "enforcement": "conditional_review"
+    }
+  ]
+}

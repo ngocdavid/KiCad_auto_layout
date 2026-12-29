@@ -1,0 +1,22 @@
+{
+  "board_margin_mm": 0.8,
+  "component_gap_mm": 0.5,
+  "seed": 42,
+  "weights": {
+    "wirelength": 1.0,
+    "group_spread": 0.25,
+    "alignment": 0.12,
+    "congestion": 0.35,
+    "edge": 0.5
+  },
+  "locked_refs": [],
+  "groups": {},
+  "proximity_pairs": [],
+  "max_move_mm": 15.0,
+  "allow_rotation": true,
+  "routing": {
+    "recommended_external_router": "Freerouting",
+    "max_vias_per_net": null
+  },
+  "note": "Set locked_refs and groups for real boards. Proximity_pairs format: [\"C1\", \"U1\", 3.0] (maximum separation in mm; currently a candidate score penalty only, not a DRC rule)."
+}

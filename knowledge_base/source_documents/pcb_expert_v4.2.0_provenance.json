@@ -1,0 +1,12 @@
+{
+  "source_archive": "kicad-pcb-expert-v4.2.0.zip",
+  "archive_sha256": "76d574ba22e9ca81438382e03e531440cd4a747db3d762efaddf6f70cddce21b",
+  "source_member": "kicad-pcb-expert/references/KICAD_PCB_DESIGN_RULES.md",
+  "member_sha256": "24ed8ea07c3519469671feb742a8bc4b92f785e9e36b440334b473556db96bbf",
+  "status": "REFERENCE_ONLY",
+  "notes": [
+    "User-supplied source; no independent verification of source videos or fab numeric values.",
+    "Original text retained for traceability; not activated as hard rules.",
+    "No original expert scripts or raw custom DRC templates executed or copied into the runtime."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "family": "ram",
+  "variants": [
+    "SRAM",
+    "sync SRAM",
+    "PSRAM",
+    "SDRAM",
+    "DDR",
+    "DDR2",
+    "DDR3",
+    "DDR3L",
+    "DDR4",
+    "DDR5",
+    "LPDDR",
+    "LPDDR2",
+    "LPDDR3",
+    "LPDDR4",
+    "LPDDR4X",
+    "LPDDR5",
+    "LPDDR5X",
+    "LPDDR6",
+    "GDDR5",
+    "GDDR6",
+    "GDDR7",
+    "RLDRAM",
+    "QDR",
+    "HBM",
+    "HyperRAM"
+  ],
+  "rules": [
+    {
+      "id": "IF-RAM-01",
+      "requirement": "Confirm controller memory compatibility and rank geometry",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RAM-02",
+      "requirement": "Map byte lanes and permitted swaps",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RAM-03",
+      "requirement": "Choose CA CK topology from vendor",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RAM-04",
+      "requirement": "Budget DQ DQS and CA CK skew including package",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RAM-05",
+      "requirement": "Verify VREF VTT ODT ZQ and training",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RAM-06",
+      "requirement": "Plan BGA escape and continuous reference",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-RAM-07",
+      "requirement": "Require SI/PI evidence as applicable",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

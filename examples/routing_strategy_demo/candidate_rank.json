@@ -1,0 +1,19 @@
+[
+  {
+    "id": "legal",
+    "hard_checks": {
+      "native_drc": "PASS",
+      "connectivity": "PASS",
+      "routing_quality": "PASS",
+      "engineering": "PASS",
+      "scope": "PASS"
+    },
+    "metrics": {
+      "engineering_cost": 1,
+      "congestion_cost": 1,
+      "geometry_cost": 1,
+      "length_mm": 1,
+      "signal_vias": 1
+    }
+  }
+]

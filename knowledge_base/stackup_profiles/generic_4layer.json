@@ -1,0 +1,24 @@
+{
+  "id": "generic_4layer",
+  "status": "REFERENCE_ONLY",
+  "source_rule": "PLC-02/03",
+  "layers": [
+    {
+      "name": "F.Cu",
+      "role": "SIG_PWR"
+    },
+    {
+      "name": "In1.Cu",
+      "role": "GND"
+    },
+    {
+      "name": "In2.Cu",
+      "role": "GND"
+    },
+    {
+      "name": "B.Cu",
+      "role": "SIG_PWR"
+    }
+  ],
+  "notes": "Candidate topology only; actual thickness, material, reference and impedance require confirmation. No production limits activated."
+}

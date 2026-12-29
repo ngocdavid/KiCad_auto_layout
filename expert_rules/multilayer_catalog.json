@@ -1,0 +1,2978 @@
+{
+  "schema": "multilayer-3.2",
+  "source": "knowledge_base/source_documents/kicad_multi_layer_pcb_design_rules_for_ai_agent_v2.md",
+  "groups": [
+    {
+      "id": "SCH-01",
+      "title": "Đặt tên Net ngữ nghĩa & Phân loại Net Classes",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        22,
+        32
+      ]
+    },
+    {
+      "id": "SCH-02",
+      "title": "Kiến trúc Mass thống nhất (Cấm chia đôi AGND/DGND)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        33,
+        36
+      ]
+    },
+    {
+      "id": "SCH-03",
+      "title": "Phân bổ tụ lọc nguồn (Decoupling & Bulk)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        37,
+        40
+      ]
+    },
+    {
+      "id": "SCH-04",
+      "title": "Cấu trúc chân hồi tiếp trên Connector & Header mở rộng",
+      "source_severity": "HIGH",
+      "source_lines": [
+        41,
+        45
+      ]
+    },
+    {
+      "id": "SCH-05",
+      "title": "Thiết kế cho Kiểm thử & Dự phòng (DFT & DNP)",
+      "source_severity": "HIGH",
+      "source_lines": [
+        46,
+        50
+      ]
+    },
+    {
+      "id": "SCH-06",
+      "title": "Quy tắc Nguyên lý cho RAM DDR (DDR3/3L, DDR4, LPDDR4)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        51,
+        60
+      ]
+    },
+    {
+      "id": "SCH-07",
+      "title": "Quy tắc Nguyên lý cho Camera MIPI CSI-2 (D-PHY)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        61,
+        65
+      ]
+    },
+    {
+      "id": "SCH-08",
+      "title": "Hoàn thiện Footprint, BOM & Cổng kiểm định ERC",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        66,
+        76
+      ]
+    },
+    {
+      "id": "PLC-01",
+      "title": "Khóa Board Setup & Physical Stackup trước khi xếp linh kiện",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        77,
+        84
+      ]
+    },
+    {
+      "id": "PLC-02",
+      "title": "Ma trận chọn Stackup đa lớp (2L / 4L / 6L / 8L)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        85,
+        98
+      ]
+    },
+    {
+      "id": "PLC-03",
+      "title": "Bảng Physical Stackup tiêu chuẩn JLCPCB 6L & 8L (`3313`, $1.6\\text{ mm}$)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        99,
+        149
+      ]
+    },
+    {
+      "id": "PLC-04",
+      "title": "Hệ tọa độ, Đường viền, Neo cơ khí, Fiducials & Phân vùng",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        150,
+        156
+      ]
+    },
+    {
+      "id": "PLC-05",
+      "title": "Quy tắc đặt tụ lọc nguồn (Decoupling Placement)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        157,
+        160
+      ]
+    },
+    {
+      "id": "PLC-06",
+      "title": "Bố trí khối Switching Power Supply (Buck & Boost)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        161,
+        168
+      ]
+    },
+    {
+      "id": "PLC-07",
+      "title": "Bố trí RAM DDR & Vùng quạt chân `BGA_FANOUT`",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        169,
+        174
+      ]
+    },
+    {
+      "id": "PLC-08",
+      "title": "Bố trí Camera MIPI CSI-2",
+      "source_severity": "HIGH",
+      "source_lines": [
+        175,
+        179
+      ]
+    },
+    {
+      "id": "PLC-09",
+      "title": "Vùng cấm (Rule Areas / Keepouts) & Khoảng cách mép mạch",
+      "source_severity": "HIGH",
+      "source_lines": [
+        180,
+        187
+      ]
+    },
+    {
+      "id": "RTG-01",
+      "title": "Thứ tự ưu tiên định tuyến bắt buộc",
+      "source_severity": "HIGH",
+      "source_lines": [
+        188,
+        193
+      ]
+    },
+    {
+      "id": "RTG-02",
+      "title": "Toàn vẹn mặt phẳng tham chiếu & Đường hồi tiếp",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        194,
+        198
+      ]
+    },
+    {
+      "id": "RTG-03",
+      "title": "Chống xuyên âm (Quy tắc $3H$ & Trực giao lớp)",
+      "source_severity": "HIGH",
+      "source_lines": [
+        199,
+        203
+      ]
+    },
+    {
+      "id": "RTG-04",
+      "title": "Bảng độ rộng dây & Trở kháng kiểm soát (`JLC06161H-3313` & `JLC08161H-3313`)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        204,
+        214
+      ]
+    },
+    {
+      "id": "RTG-05",
+      "title": "Quy chuẩn kỹ thuật Via (Inductance, OAR, Anti-Via-Wall & Via Stub)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        215,
+        237
+      ]
+    },
+    {
+      "id": "RTG-06",
+      "title": "Quy tắc định tuyến khối SMPS (Buck & Boost)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        238,
+        243
+      ]
+    },
+    {
+      "id": "RTG-07",
+      "title": "Quy tắc định tuyến RAM DDR (Fly-by, Byte Lane & Length Matching)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        244,
+        264
+      ]
+    },
+    {
+      "id": "RTG-08",
+      "title": "Quy tắc định tuyến Camera MIPI CSI-2 (D-PHY v1.2 / v2.1)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        265,
+        282
+      ]
+    },
+    {
+      "id": "RTG-09",
+      "title": "Đổ đồng mặt phẳng & Cân bằng đồng (Zone Properties)",
+      "source_severity": "STANDARD",
+      "source_lines": [
+        283,
+        286
+      ]
+    },
+    {
+      "id": "RTG-10",
+      "title": "Bảng Net Classes & Bộ File Custom DRC (`.kicad_dru`) KiCad 8/9",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        287,
+        626
+      ]
+    },
+    {
+      "id": "RTG-11",
+      "title": "Cổng kiểm định cuối cùng (Sign-Off Gate)",
+      "source_severity": "CRITICAL",
+      "source_lines": [
+        627,
+        636
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ML-SCH-01-01",
+      "source_rule": "SCH-01",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        22,
+        32
+      ],
+      "requirement": "semantic net names",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-01-02",
+      "source_rule": "SCH-01",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        22,
+        32
+      ],
+      "requirement": "pin-function-based classification",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-01-03",
+      "source_rule": "SCH-01",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        22,
+        32
+      ],
+      "requirement": "netclass assignment",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-01-04",
+      "source_rule": "SCH-01",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        22,
+        32
+      ],
+      "requirement": "differential pair naming",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-01-05",
+      "source_rule": "SCH-01",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        22,
+        32
+      ],
+      "requirement": "DDR byte grouping",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-01-06",
+      "source_rule": "SCH-01",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        22,
+        32
+      ],
+      "requirement": "display colors advisory",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-02-01",
+      "source_rule": "SCH-02",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        33,
+        36
+      ],
+      "requirement": "continuous reference ground by default",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-02-02",
+      "source_rule": "SCH-02",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        33,
+        36
+      ],
+      "requirement": "device-specific ground architecture",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-02-03",
+      "source_rule": "SCH-02",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        33,
+        36
+      ],
+      "requirement": "isolation boundary verification",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-03-01",
+      "source_rule": "SCH-03",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        37,
+        40
+      ],
+      "requirement": "device-specific decoupling values and counts",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-03-02",
+      "source_rule": "SCH-03",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        37,
+        40
+      ],
+      "requirement": "bulk capacitance per rail",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-03-03",
+      "source_rule": "SCH-03",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        37,
+        40
+      ],
+      "requirement": "capacitor package and bias derating",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-04-01",
+      "source_rule": "SCH-04",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        41,
+        45
+      ],
+      "requirement": "connector return pin distribution",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-04-02",
+      "source_rule": "SCH-04",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        41,
+        45
+      ],
+      "requirement": "connector pinout validation",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-04-03",
+      "source_rule": "SCH-04",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        41,
+        45
+      ],
+      "requirement": "AC return path review",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-05-01",
+      "source_rule": "SCH-05",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        46,
+        50
+      ],
+      "requirement": "power and debug test access",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-05-02",
+      "source_rule": "SCH-05",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        46,
+        50
+      ],
+      "requirement": "high-speed test stub review",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-05-03",
+      "source_rule": "SCH-05",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        46,
+        50
+      ],
+      "requirement": "source termination provisioning",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-05-04",
+      "source_rule": "SCH-05",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        46,
+        50
+      ],
+      "requirement": "DNP options",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-06-01",
+      "source_rule": "SCH-06",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        51,
+        60
+      ],
+      "requirement": "controller-supported DQ swaps",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-06-02",
+      "source_rule": "SCH-06",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        51,
+        60
+      ],
+      "requirement": "byte lane swap validation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-06-03",
+      "source_rule": "SCH-06",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        51,
+        60
+      ],
+      "requirement": "ZQ resistor per device",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-06-04",
+      "source_rule": "SCH-06",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        51,
+        60
+      ],
+      "requirement": "VREF architecture",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-06-05",
+      "source_rule": "SCH-06",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        51,
+        60
+      ],
+      "requirement": "termination topology",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-06-06",
+      "source_rule": "SCH-06",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        51,
+        60
+      ],
+      "requirement": "package delay extraction",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-07-01",
+      "source_rule": "SCH-07",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        61,
+        65
+      ],
+      "requirement": "MIPI lane mapping",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-07-02",
+      "source_rule": "SCH-07",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        61,
+        65
+      ],
+      "requirement": "ESD capacitance and topology",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-07-03",
+      "source_rule": "SCH-07",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        61,
+        65
+      ],
+      "requirement": "sensor rail voltage",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-07-04",
+      "source_rule": "SCH-07",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        61,
+        65
+      ],
+      "requirement": "sensor supply noise",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-08-01",
+      "source_rule": "SCH-08",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        66,
+        76
+      ],
+      "requirement": "footprint drawing comparison",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-08-02",
+      "source_rule": "SCH-08",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        66,
+        76
+      ],
+      "requirement": "MPN validation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-08-03",
+      "source_rule": "SCH-08",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        66,
+        76
+      ],
+      "requirement": "mechanical model coverage",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-08-04",
+      "source_rule": "SCH-08",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        66,
+        76
+      ],
+      "requirement": "BOM exclusions",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-SCH-08-05",
+      "source_rule": "SCH-08",
+      "stage": 1,
+      "review_stages": [],
+      "source_lines": [
+        66,
+        76
+      ],
+      "requirement": "native ERC",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "native_erc",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-01-01",
+      "source_rule": "PLC-01",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        77,
+        84
+      ],
+      "requirement": "fabricator stackup confirmation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-01-02",
+      "source_rule": "PLC-01",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        77,
+        84
+      ],
+      "requirement": "dielectric and copper thickness",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-01-03",
+      "source_rule": "PLC-01",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        77,
+        84
+      ],
+      "requirement": "Dk and loss tangent",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-01-04",
+      "source_rule": "PLC-01",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        77,
+        84
+      ],
+      "requirement": "mask settings",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-01-05",
+      "source_rule": "PLC-01",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        77,
+        84
+      ],
+      "requirement": "via treatment",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-01-06",
+      "source_rule": "PLC-01",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        77,
+        84
+      ],
+      "requirement": "length calculation settings",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-02-01",
+      "source_rule": "PLC-02",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        85,
+        98
+      ],
+      "requirement": "layer role assignment",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-02-02",
+      "source_rule": "PLC-02",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        85,
+        98
+      ],
+      "requirement": "reference plane selection",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-02-03",
+      "source_rule": "PLC-02",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        85,
+        98
+      ],
+      "requirement": "adjacent signal coupling review",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-02-04",
+      "source_rule": "PLC-02",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        85,
+        98
+      ],
+      "requirement": "mechanical and copper balance",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-03-01",
+      "source_rule": "PLC-03",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        99,
+        149
+      ],
+      "requirement": "fabricator capability verification",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-03-02",
+      "source_rule": "PLC-03",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        99,
+        149
+      ],
+      "requirement": "6L build-up validation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-03-03",
+      "source_rule": "PLC-03",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        99,
+        149
+      ],
+      "requirement": "8L build-up validation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-03-04",
+      "source_rule": "PLC-03",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        99,
+        149
+      ],
+      "requirement": "POFV process confirmation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-03-05",
+      "source_rule": "PLC-03",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        99,
+        149
+      ],
+      "requirement": "impedance confirmation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-03-06",
+      "source_rule": "PLC-03",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        99,
+        149
+      ],
+      "requirement": "reference plane choice",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-04-01",
+      "source_rule": "PLC-04",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        150,
+        156
+      ],
+      "requirement": "coordinate origin convention",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-04-02",
+      "source_rule": "PLC-04",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        150,
+        156
+      ],
+      "requirement": "closed board outline",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-04-03",
+      "source_rule": "PLC-04",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        150,
+        156
+      ],
+      "requirement": "mechanical anchor locks",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-04-04",
+      "source_rule": "PLC-04",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        150,
+        156
+      ],
+      "requirement": "fiducials",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-04-05",
+      "source_rule": "PLC-04",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        150,
+        156
+      ],
+      "requirement": "functional partitioning",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-05-01",
+      "source_rule": "PLC-05",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        157,
+        160
+      ],
+      "requirement": "decoupling loop geometry",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "geometry_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-05-02",
+      "source_rule": "PLC-05",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        157,
+        160
+      ],
+      "requirement": "power and ground via proximity",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-05-03",
+      "source_rule": "PLC-05",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        157,
+        160
+      ],
+      "requirement": "bulk capacitor placement",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-06-01",
+      "source_rule": "PLC-06",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        161,
+        168
+      ],
+      "requirement": "SMPS topology identification",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-06-02",
+      "source_rule": "PLC-06",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        161,
+        168
+      ],
+      "requirement": "hot loop component grouping",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-06-03",
+      "source_rule": "PLC-06",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        161,
+        168
+      ],
+      "requirement": "switch node area",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-06-04",
+      "source_rule": "PLC-06",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        161,
+        168
+      ],
+      "requirement": "feedback placement",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-06-05",
+      "source_rule": "PLC-06",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        161,
+        168
+      ],
+      "requirement": "inductor coupling review",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-07-01",
+      "source_rule": "PLC-07",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        169,
+        174
+      ],
+      "requirement": "DRAM orientation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-07-02",
+      "source_rule": "PLC-07",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        169,
+        174
+      ],
+      "requirement": "fly-by placement when required",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-07-03",
+      "source_rule": "PLC-07",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        169,
+        174
+      ],
+      "requirement": "BGA decoupling",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-07-04",
+      "source_rule": "PLC-07",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        169,
+        174
+      ],
+      "requirement": "BGA fanout area scope",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-08-01",
+      "source_rule": "PLC-08",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        175,
+        179
+      ],
+      "requirement": "camera connector orientation",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-08-02",
+      "source_rule": "PLC-08",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        175,
+        179
+      ],
+      "requirement": "flow-through ESD placement",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-08-03",
+      "source_rule": "PLC-08",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        175,
+        179
+      ],
+      "requirement": "aggressor separation",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-09-01",
+      "source_rule": "PLC-09",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        180,
+        187
+      ],
+      "requirement": "antenna keepout",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-09-02",
+      "source_rule": "PLC-09",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        180,
+        187
+      ],
+      "requirement": "inductor keepout per device",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-09-03",
+      "source_rule": "PLC-09",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        180,
+        187
+      ],
+      "requirement": "isolation keepout",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-PLC-09-04",
+      "source_rule": "PLC-09",
+      "stage": 2,
+      "review_stages": [],
+      "source_lines": [
+        180,
+        187
+      ],
+      "requirement": "fabricator edge clearance",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "native_drc",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-01-01",
+      "source_rule": "RTG-01",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        188,
+        193
+      ],
+      "requirement": "critical routing order",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-01-02",
+      "source_rule": "RTG-01",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        188,
+        193
+      ],
+      "requirement": "reserve SMPS and power corridors early",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-01-03",
+      "source_rule": "RTG-01",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        188,
+        193
+      ],
+      "requirement": "low-speed routing last",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-02-01",
+      "source_rule": "RTG-02",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        194,
+        198
+      ],
+      "requirement": "reference plane continuity",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "geometry_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-02-02",
+      "source_rule": "RTG-02",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        194,
+        198
+      ],
+      "requirement": "ground return connectivity",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-02-03",
+      "source_rule": "RTG-02",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        194,
+        198
+      ],
+      "requirement": "floating copper review",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-03-01",
+      "source_rule": "RTG-03",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        199,
+        203
+      ],
+      "requirement": "parallel coupled length",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-03-02",
+      "source_rule": "RTG-03",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        199,
+        203
+      ],
+      "requirement": "spacing based on stackup",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-03-03",
+      "source_rule": "RTG-03",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        199,
+        203
+      ],
+      "requirement": "adjacent layer coupling",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-03-04",
+      "source_rule": "RTG-03",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        199,
+        203
+      ],
+      "requirement": "fanout spacing transition",
+      "source_severity": "HIGH",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-04-01",
+      "source_rule": "RTG-04",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        204,
+        214
+      ],
+      "requirement": "verified impedance width and gap",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "engineering_calculation",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-04-02",
+      "source_rule": "RTG-04",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        204,
+        214
+      ],
+      "requirement": "layer-specific geometry",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-04-03",
+      "source_rule": "RTG-04",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        204,
+        214
+      ],
+      "requirement": "power current and thermal sizing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-01",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "annular ring and hole definition",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-02",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "via current capacity",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-03",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "decoupling return vias",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-04",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "anti-pad wall",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "geometry_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-05",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "reference transfer vias",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-06",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "via stub resonance screening",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "engineering_calculation",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-07",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "via-in-pad process",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-08",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "thermal pad solder wicking",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-09",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "stitching interval",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-05-10",
+      "source_rule": "RTG-05",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        215,
+        237
+      ],
+      "requirement": "unused pad removal review",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-06-01",
+      "source_rule": "RTG-06",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        238,
+        243
+      ],
+      "requirement": "switch node geometry",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-06-02",
+      "source_rule": "RTG-06",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        238,
+        243
+      ],
+      "requirement": "input and output current loops",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-06-03",
+      "source_rule": "RTG-06",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        238,
+        243
+      ],
+      "requirement": "feedback routing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-06-04",
+      "source_rule": "RTG-06",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        238,
+        243
+      ],
+      "requirement": "ground via sizing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-06-05",
+      "source_rule": "RTG-06",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        238,
+        243
+      ],
+      "requirement": "thermal relief review",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-01",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "byte lane layer and via consistency",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-02",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "controller-specific topology",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-03",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "branch stub",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-04",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "clock shielding",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-05",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "intergroup spacing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-06",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "VREF protection",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-07",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "meander coupling",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-08",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "intra-pair timing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "engineering_calculation",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-09",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "DQ to DQS timing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "engineering_calculation",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-10",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "command to clock timing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-07-11",
+      "source_rule": "RTG-07",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        244,
+        264
+      ],
+      "requirement": "write leveling budget",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-01",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "MIPI reference layer selection",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-02",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "via symmetry",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-03",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "via stub",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-04",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "interlane spacing",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-05",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "aggressor clearance",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-06",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "uncoupled length",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-07",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "intra-pair skew",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-08",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "interlane skew",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-08-09",
+      "source_rule": "RTG-08",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        265,
+        282
+      ],
+      "requirement": "channel length budget",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-09-01",
+      "source_rule": "RTG-09",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        283,
+        286
+      ],
+      "requirement": "zone clearance and minimum width",
+      "source_severity": "STANDARD",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-09-02",
+      "source_rule": "RTG-09",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        283,
+        286
+      ],
+      "requirement": "thermal relief",
+      "source_severity": "STANDARD",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-09-03",
+      "source_rule": "RTG-09",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        283,
+        286
+      ],
+      "requirement": "outer copper coupling",
+      "source_severity": "STANDARD",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-09-04",
+      "source_rule": "RTG-09",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        283,
+        286
+      ],
+      "requirement": "copper balancing",
+      "source_severity": "STANDARD",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-10-01",
+      "source_rule": "RTG-10",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        287,
+        626
+      ],
+      "requirement": "netclass assignment verification",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-10-02",
+      "source_rule": "RTG-10",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        287,
+        626
+      ],
+      "requirement": "version-specific rule compilation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-10-03",
+      "source_rule": "RTG-10",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        287,
+        626
+      ],
+      "requirement": "manufacturing limits",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-10-04",
+      "source_rule": "RTG-10",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        287,
+        626
+      ],
+      "requirement": "local exception scope",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-10-05",
+      "source_rule": "RTG-10",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        287,
+        626
+      ],
+      "requirement": "native rule parser and DRC",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "native_drc",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-10-06",
+      "source_rule": "RTG-10",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        287,
+        626
+      ],
+      "requirement": "timing group separation",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-01",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "refill zones and inspect planes",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-02",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "native DRC and connectivity",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "native_drc",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-03",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "high-speed audit",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-04",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "SMPS and via wall audit",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-05",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "silkscreen polarity",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-06",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "mechanical STEP inspection",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-07",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "footprint dimensional verification",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    },
+    {
+      "id": "ML-RTG-11-08",
+      "source_rule": "RTG-11",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "source_lines": [
+        627,
+        636
+      ],
+      "requirement": "production package and impedance report",
+      "source_severity": "CRITICAL",
+      "enforcement": "conditional_review",
+      "method": "expert_review",
+      "status_without_evidence": "UNKNOWN",
+      "applicability": "Determine from actual circuit, device documentation, stackup and fabrication profile; record rationale for N/A.",
+      "action": "Obtain source-specific evidence; propose correction on a copy; rerun native checks and request human review.",
+      "numeric_policy": "No source example value is an active limit without project-specific confirmation."
+    }
+  ]
+}

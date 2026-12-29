@@ -1,0 +1,427 @@
+{
+  "schema": "v38-order-optimization-preview-1",
+  "status": "OPTIMIZED_PREVIEW",
+  "attempts": [
+    {
+      "order": [
+        "GPIO_A",
+        "GPIO_B"
+      ],
+      "metrics": {
+        "complete_nets": 2,
+        "length_mm": 21.147372,
+        "vias": 1,
+        "bends": 6,
+        "short_segments": 0,
+        "nonuniform_nets": [],
+        "peak_bin_samples": 4
+      },
+      "screen_pass": true,
+      "seconds": 0.016868329999851994
+    },
+    {
+      "order": [
+        "GPIO_A",
+        "GPIO_B"
+      ],
+      "metrics": {
+        "complete_nets": 2,
+        "length_mm": 21.147372,
+        "vias": 1,
+        "bends": 6,
+        "short_segments": 0,
+        "nonuniform_nets": [],
+        "peak_bin_samples": 4
+      },
+      "screen_pass": true,
+      "seconds": 0.017304559999956837
+    },
+    {
+      "order": [
+        "GPIO_B",
+        "GPIO_A"
+      ],
+      "metrics": {
+        "complete_nets": 2,
+        "length_mm": 21.147372,
+        "vias": 1,
+        "bends": 6,
+        "short_segments": 0,
+        "nonuniform_nets": [],
+        "peak_bin_samples": 4
+      },
+      "screen_pass": true,
+      "seconds": 0.01229930899989995
+    },
+    {
+      "order": [
+        "GPIO_B",
+        "GPIO_A"
+      ],
+      "metrics": {
+        "complete_nets": 2,
+        "length_mm": 21.147372,
+        "vias": 1,
+        "bends": 6,
+        "short_segments": 0,
+        "nonuniform_nets": [],
+        "peak_bin_samples": 4
+      },
+      "screen_pass": true,
+      "seconds": 0.012859163000030094
+    }
+  ],
+  "best": {
+    "model": {
+      "schema": "kicad-v38-reviewed-geometry-1",
+      "mode": "SYNTHETIC_FIXTURE",
+      "review": {
+        "reviewer": "SYNTHETIC ONLY",
+        "rationale": "Test integer lattice, off-grid stubs and complete physical via span; no production limits"
+      },
+      "board": {
+        "bounds": [
+          0.03,
+          0.04,
+          15.03,
+          10.04
+        ],
+        "physical_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "routing_layers": [
+          "F.Cu",
+          "B.Cu"
+        ],
+        "via_allowed_layers": [
+          "F.Cu",
+          "B.Cu"
+        ],
+        "thickness_mm": 1.6,
+        "outline_kind": "RECTANGLE_VERIFIED",
+        "geometry_status": "REVIEWED_CONSERVATIVE",
+        "has_unmodeled_geometry": false,
+        "has_unmodeled_zones": false,
+        "has_unmodeled_keepouts": false,
+        "obstacles": [
+          {
+            "type": "rect",
+            "x1": 1.88,
+            "y1": 3.02,
+            "x2": 2.38,
+            "y2": 3.52,
+            "layers": [
+              "F.Cu"
+            ],
+            "source": "pad_bbox",
+            "ref": "U1",
+            "pin": "1",
+            "net": "GPIO_A",
+            "center_mm": [
+              2.13,
+              3.27
+            ]
+          },
+          {
+            "type": "rect",
+            "x1": 11.92,
+            "y1": 3.17,
+            "x2": 12.42,
+            "y2": 3.67,
+            "layers": [
+              "B.Cu"
+            ],
+            "source": "pad_bbox",
+            "ref": "J1",
+            "pin": "1",
+            "net": "GPIO_A",
+            "center_mm": [
+              12.17,
+              3.42
+            ]
+          },
+          {
+            "type": "rect",
+            "x1": 1.87,
+            "y1": 6.98,
+            "x2": 2.37,
+            "y2": 7.48,
+            "layers": [
+              "F.Cu"
+            ],
+            "source": "pad_bbox",
+            "ref": "U2",
+            "pin": "1",
+            "net": "GPIO_B",
+            "center_mm": [
+              2.12,
+              7.23
+            ]
+          },
+          {
+            "type": "rect",
+            "x1": 11.83,
+            "y1": 7.06,
+            "x2": 12.33,
+            "y2": 7.56,
+            "layers": [
+              "F.Cu"
+            ],
+            "source": "pad_bbox",
+            "ref": "J2",
+            "pin": "1",
+            "net": "GPIO_B",
+            "center_mm": [
+              12.08,
+              7.31
+            ]
+          },
+          {
+            "type": "rect",
+            "x1": 5,
+            "y1": 2,
+            "x2": 8,
+            "y2": 5,
+            "layers": [
+              "In1.Cu"
+            ],
+            "source": "synthetic_inner_obstacle"
+          },
+          {
+            "type": "rect",
+            "x1": 6,
+            "y1": 6.5,
+            "x2": 8,
+            "y2": 8,
+            "layers": [
+              "F.Cu"
+            ],
+            "source": "synthetic_obstacle"
+          }
+        ]
+      },
+      "rules": {
+        "grid_mm": 0.5,
+        "track_width_mm": 0.2,
+        "clearance_mm": 0.2,
+        "edge_clearance_mm": 0.3,
+        "via_diameter_mm": 0.6,
+        "via_drill_mm": 0.3,
+        "min_annular_mm": 0.15,
+        "min_drill_mm": 0.25,
+        "max_via_aspect_ratio": 8,
+        "approved_via_palette_mm": [
+          [
+            0.6,
+            0.3
+          ]
+        ],
+        "via_penalty_mm": 4,
+        "bend_penalty_mm": 0.35,
+        "max_expansions": 50000
+      },
+      "nets": [
+        {
+          "name": "GPIO_A",
+          "pins": [
+            {
+              "ref": "U1",
+              "pin": "1"
+            },
+            {
+              "ref": "J1",
+              "pin": "1"
+            }
+          ],
+          "start": {
+            "x": 2.13,
+            "y": 3.27,
+            "layer": "F.Cu"
+          },
+          "end": {
+            "x": 12.17,
+            "y": 3.42,
+            "layer": "B.Cu"
+          }
+        },
+        {
+          "name": "GPIO_B",
+          "pins": [
+            {
+              "ref": "U2",
+              "pin": "1"
+            },
+            {
+              "ref": "J2",
+              "pin": "1"
+            }
+          ],
+          "start": {
+            "x": 2.12,
+            "y": 7.23,
+            "layer": "F.Cu"
+          },
+          "end": {
+            "x": 12.08,
+            "y": 7.31,
+            "layer": "F.Cu"
+          }
+        }
+      ],
+      "allowed_nets": [
+        "GPIO_A",
+        "GPIO_B"
+      ],
+      "protected_nets": [
+        "KEEP"
+      ],
+      "net_reviews": {
+        "GPIO_A": {
+          "classification": "LOW_SPEED",
+          "reviewer": "SYNTHETIC ONLY",
+          "rationale": "Test only"
+        },
+        "GPIO_B": {
+          "classification": "LOW_SPEED",
+          "reviewer": "SYNTHETIC ONLY",
+          "rationale": "Test only"
+        }
+      }
+    },
+    "candidate": {
+      "schema": "kicad-v38-routing-candidates-1",
+      "input_sha256": "f7602d498da41695ff39ea0582629355969c95e7163fafcbe72b950425dcae74",
+      "source_sha256": null,
+      "status": "CANDIDATE_ONLY",
+      "routes": [
+        {
+          "net": "GPIO_A",
+          "status": "CANDIDATE_ONLY",
+          "segments": [
+            {
+              "x1": 2.13,
+              "y1": 3.27,
+              "x2": 2.36,
+              "y2": 3.5,
+              "layer": "F.Cu",
+              "width": 0.2
+            },
+            {
+              "x1": 2.36,
+              "y1": 3.5,
+              "x2": 3.0,
+              "y2": 3.5,
+              "layer": "F.Cu",
+              "width": 0.2
+            },
+            {
+              "x1": 3.0,
+              "y1": 3.5,
+              "x2": 12.09,
+              "y2": 3.5,
+              "layer": "B.Cu",
+              "width": 0.2
+            },
+            {
+              "x1": 12.09,
+              "y1": 3.5,
+              "x2": 12.17,
+              "y2": 3.42,
+              "layer": "B.Cu",
+              "width": 0.2
+            }
+          ],
+          "vias": [
+            {
+              "x": 3.0,
+              "y": 3.5,
+              "from_layer": "F.Cu",
+              "to_layer": "B.Cu",
+              "span_layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ],
+              "diameter_mm": 0.6,
+              "drill_mm": 0.3,
+              "type": "through"
+            }
+          ],
+          "metrics": {
+            "length_mm": 10.168406,
+            "vias": 1,
+            "expanded": 67
+          }
+        },
+        {
+          "net": "GPIO_B",
+          "status": "CANDIDATE_ONLY",
+          "segments": [
+            {
+              "x1": 2.12,
+              "y1": 7.23,
+              "x2": 2.23,
+              "y2": 7.23,
+              "layer": "F.Cu",
+              "width": 0.2
+            },
+            {
+              "x1": 2.23,
+              "y1": 7.23,
+              "x2": 3.5,
+              "y2": 8.5,
+              "layer": "F.Cu",
+              "width": 0.2
+            },
+            {
+              "x1": 3.5,
+              "y1": 8.5,
+              "x2": 10.5,
+              "y2": 8.5,
+              "layer": "F.Cu",
+              "width": 0.2
+            },
+            {
+              "x1": 10.5,
+              "y1": 8.5,
+              "x2": 11.69,
+              "y2": 7.31,
+              "layer": "F.Cu",
+              "width": 0.2
+            },
+            {
+              "x1": 11.69,
+              "y1": 7.31,
+              "x2": 12.08,
+              "y2": 7.31,
+              "layer": "F.Cu",
+              "width": 0.2
+            }
+          ],
+          "vias": [],
+          "metrics": {
+            "length_mm": 10.978965,
+            "vias": 0,
+            "expanded": 242
+          }
+        }
+      ],
+      "routing_input_allowed": false,
+      "acceptance": "QUARANTINE_STAGING_ONLY_NATIVE_DRC_REQUIRED"
+    },
+    "screen": {
+      "status": "CANDIDATE_GEOMETRY_SCREEN_PASS",
+      "net_count": 2,
+      "length_mm": 21.147372,
+      "via_count": 1,
+      "native_connectivity_verified": false,
+      "approval": false
+    }
+  },
+  "approval": false,
+  "import_allowed": false
+}

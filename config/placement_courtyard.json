@@ -1,0 +1,22 @@
+{
+  "board_margin_mm": 0.8,
+  "component_gap_mm": 0.35,
+  "placement_keepout_rects": [],
+  "seed": 42,
+  "weights": {
+    "wirelength": 1.0,
+    "group_spread": 0.25,
+    "alignment": 0.12,
+    "congestion": 0.35,
+    "edge": 0.5
+  },
+  "pad_hpwl_weight": 2.0,
+  "locked_refs": [],
+  "groups": {},
+  "proximity_pairs": [],
+  "max_move_mm": 10.0,
+  "allow_rotation": false,
+  "routing": {
+    "external_router": "Freerouting"
+  }
+}

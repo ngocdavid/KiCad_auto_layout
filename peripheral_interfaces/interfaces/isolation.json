@@ -1,0 +1,85 @@
+{
+  "family": "isolation",
+  "variants": [
+    "isolated UART",
+    "isolated SPI",
+    "isolated I2C",
+    "isolated CAN",
+    "isolated RS485",
+    "isolated ADC",
+    "isolated input",
+    "isolated output",
+    "optocoupler",
+    "transformer",
+    "fiber",
+    "24V PLC",
+    "current loop"
+  ],
+  "rules": [
+    {
+      "id": "IF-ISOLATION-01",
+      "requirement": "Determine insulation class and working voltage",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ISOLATION-02",
+      "requirement": "Derive creepage clearance from applicable standard and environment",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ISOLATION-03",
+      "requirement": "Check CMTI and propagation delay",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ISOLATION-04",
+      "requirement": "Verify isolated power and return separation",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-ISOLATION-05",
+      "requirement": "Inspect copper all layers across barrier",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

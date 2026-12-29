@@ -1,0 +1,95 @@
+{
+  "family": "audio",
+  "variants": [
+    "I2S",
+    "left justified",
+    "right justified",
+    "SAI",
+    "SSI",
+    "PCM",
+    "TDM",
+    "PDM",
+    "AC97",
+    "HDA",
+    "SPDIF",
+    "AES3",
+    "ADAT",
+    "SoundWire",
+    "SLIMbus",
+    "DSD",
+    "ARC",
+    "eARC",
+    "analog mic",
+    "diff mic",
+    "line",
+    "headphone",
+    "speaker"
+  ],
+  "rules": [
+    {
+      "id": "IF-AUDIO-01",
+      "requirement": "Verify master clock ownership and format",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-AUDIO-02",
+      "requirement": "Budget clock jitter and data timing",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-AUDIO-03",
+      "requirement": "Check microphone bias and codec references",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-AUDIO-04",
+      "requirement": "Separate high current speaker return from input",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-AUDIO-05",
+      "requirement": "Check analog filtering and output load",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

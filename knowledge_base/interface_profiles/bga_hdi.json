@@ -1,0 +1,13 @@
+{
+  "schema": "engineering-interface-checklist-3.4",
+  "interface": "bga_hdi",
+  "reviewed": false,
+  "required_research": [
+    "package pitch and land pattern",
+    "explicit required/NC pins",
+    "escape layer plan",
+    "via fill process",
+    "HDI reliability and supplier approval"
+  ],
+  "source": "adapted from supplied PCB Expert V4.2.0; no activated numerical limits"
+}

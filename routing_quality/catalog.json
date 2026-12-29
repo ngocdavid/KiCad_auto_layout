@@ -1,0 +1,710 @@
+{
+  "schema": "routing-quality-catalog-3.3",
+  "source": "44 RQ rules from requested Professional Routing Standard; conditional engineering requirements preserved.",
+  "rules": [
+    {
+      "id": "RQ-01",
+      "category": "Geometry",
+      "title": "Standard track directions",
+      "requirement": "Use H/V/45 degree straight segments; arbitrary angles only with documented local exception.",
+      "enforcement": "hard",
+      "verification": "segment angle",
+      "implementation": "automated_straight_segments",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-02",
+      "category": "Geometry",
+      "title": "No direct right-angle or sharp bend",
+      "requirement": "At ordinary degree-two same-net same-layer corners, direction change <=45 degrees; smooth arcs only after review. T-junctions/pads/vias are not ordinary corners.",
+      "enforcement": "hard",
+      "verification": "endpoint turn",
+      "implementation": "automated_ordinary_endpoint_corners",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-03",
+      "category": "Geometry",
+      "title": "Meaningful chamfer",
+      "requirement": "For short diagonal links between two orthogonal legs, target chamfer length >=1.5 times track width; review cramped fanout and impedance requirements.",
+      "enforcement": "review",
+      "verification": "chamfer heuristic",
+      "implementation": "heuristic",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-04",
+      "category": "Geometry",
+      "title": "Remove unnecessary zigzags",
+      "requirement": "Remove avoidable zigzags; preserve timing, RF and justified obstacle detours.",
+      "enforcement": "review",
+      "verification": "zigzag heuristic",
+      "implementation": "heuristic",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-05",
+      "category": "Geometry",
+      "title": "Merge exact collinear segments",
+      "requirement": "Merge redundant unlocked collinear segments only where topology and copper are preserved. Never merge through branches/pads/vias/arcs.",
+      "enforcement": "review",
+      "verification": "collinear heuristic",
+      "implementation": "heuristic",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-06",
+      "category": "Width",
+      "title": "Fixed class/layer width",
+      "requirement": "Each reviewed net belongs to one explicit routing class and each routed layer has exactly one target width. Local exception must be bound to object.",
+      "enforcement": "hard",
+      "verification": "exact width",
+      "implementation": "automated_exact_width",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-07",
+      "category": "Width",
+      "title": "Reviewed width palette",
+      "requirement": "Freeze width and clearance profile before routing; derive from actual constraints, not illustrative dimensions or majority width.",
+      "enforcement": "hard",
+      "verification": "profile coverage",
+      "implementation": "automated_profile_coverage_partial",
+      "stage": 2,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-08",
+      "category": "Width",
+      "title": "No arbitrary width changes",
+      "requirement": "Avoid unjustified width changes along a continuous route; transitions for fanout, current or impedance only with review.",
+      "enforcement": "hard",
+      "verification": "exact width plus transition review",
+      "implementation": "partial_width_and_transition",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-09",
+      "category": "Width",
+      "title": "Bounded neck-down",
+      "requirement": "Neck-down only in reviewed escape region, shortest justified length, return to nominal width.",
+      "enforcement": "hard",
+      "verification": "manual region/transition review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-10",
+      "category": "Bus",
+      "title": "Uniform parallel spacing",
+      "requirement": "Use reviewed edge-to-edge spacing within bus corridors, never reduce electrical clearance.",
+      "enforcement": "review",
+      "verification": "parallel spacing review",
+      "implementation": "partial_explicit_parallel_corridor_check",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-11",
+      "category": "Bus",
+      "title": "Group routing",
+      "requirement": "Route bus as group with coherent corridor, direction and escape patterns; match lengths only where required.",
+      "enforcement": "review",
+      "verification": "bus corridor review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-12",
+      "category": "Bus",
+      "title": "Coherent bends",
+      "requirement": "Use coordinated corner pattern for related parallel nets; preserve gap and timing.",
+      "enforcement": "review",
+      "verification": "bus corner review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-13",
+      "category": "Via",
+      "title": "Fixed via palette",
+      "requirement": "Use reviewed via diameter/drill/span/type by net class or documented purpose; no random sizes.",
+      "enforcement": "hard",
+      "verification": "exact via geometry",
+      "implementation": "automated_via_palette",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-14",
+      "category": "Via",
+      "title": "Organized via arrays",
+      "requirement": "Align or stagger related vias, without creating antipad wall or worsening return path.",
+      "enforcement": "review",
+      "verification": "via array review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-15",
+      "category": "Via",
+      "title": "Limit layer changes",
+      "requirement": "Minimize avoidable layer changes subject to return path, connectivity and congestion.",
+      "enforcement": "review",
+      "verification": "via count metric",
+      "implementation": "metric_only",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-16",
+      "category": "Via",
+      "title": "Consistent fanout",
+      "requirement": "Use coherent pad exit direction, escape length and width according to package and board rules.",
+      "enforcement": "review",
+      "verification": "fanout review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-17",
+      "category": "Path",
+      "title": "Direct paths",
+      "requirement": "Prefer direct paths unless obstacle, timing, thermal or electrical needs justify detours.",
+      "enforcement": "review",
+      "verification": "trace length metric",
+      "implementation": "metric_only",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-18",
+      "category": "Path",
+      "title": "Avoid excessive bends",
+      "requirement": "Minimize avoidable bends, not at expense of required geometry or timing.",
+      "enforcement": "review",
+      "verification": "bend count metric",
+      "implementation": "metric_only",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-19",
+      "category": "Path",
+      "title": "Avoid unused stubs",
+      "requirement": "Remove confirmed unintended dangling copper; do not remove test, tuning, antenna or intended branch structures.",
+      "enforcement": "review",
+      "verification": "native connectivity and visual review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-20",
+      "category": "Path",
+      "title": "Avoid redundant overlap",
+      "requirement": "Do not create duplicate/overlapping same-net tracks without design purpose; distinguish legitimate junctions.",
+      "enforcement": "review",
+      "verification": "duplicate segment detection",
+      "implementation": "partial_duplicate_detection",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-21",
+      "category": "Path",
+      "title": "Avoid unintended loops",
+      "requirement": "Identify and review unintended conductive loops; intentional ground/power mesh remains valid.",
+      "enforcement": "review",
+      "verification": "topology review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-22",
+      "category": "Path",
+      "title": "Clearance margin",
+      "requirement": "Use sufficient space beyond manufacturing minimum where feasible; no arbitrary squeezing.",
+      "enforcement": "review",
+      "verification": "native DRC plus margin review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-23",
+      "category": "Path",
+      "title": "Functional segregation",
+      "requirement": "Avoid irrelevant functional areas where feasible; respect critical zones and noise isolation.",
+      "enforcement": "review",
+      "verification": "functional area review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-24",
+      "category": "Path",
+      "title": "Layer direction strategy",
+      "requirement": "Set preferred layer direction where appropriate; not an absolute electrical constraint.",
+      "enforcement": "review",
+      "verification": "layer strategy review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-25",
+      "category": "Path",
+      "title": "Maintain corridors",
+      "requirement": "Reserve reviewed bus, power and critical-signal routing corridors.",
+      "enforcement": "review",
+      "verification": "corridor review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-26",
+      "category": "Path",
+      "title": "Avoid congestion",
+      "requirement": "Distribute routing to avoid unnecessary bottlenecks; keep reference planes intact.",
+      "enforcement": "review",
+      "verification": "congestion review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-27",
+      "category": "Differential",
+      "title": "Matched pair width",
+      "requirement": "P/N widths follow reviewed layer-specific impedance profile; transitions coordinated.",
+      "enforcement": "hard",
+      "verification": "width plus pair review",
+      "implementation": "partial_pair_width",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-28",
+      "category": "Differential",
+      "title": "Differential gap",
+      "requirement": "Maintain verified pair gap on coupled segments; use native DRC and channel constraints.",
+      "enforcement": "hard",
+      "verification": "native differential gap review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-29",
+      "category": "Differential",
+      "title": "Coherent pair bends",
+      "requirement": "Maintain coupling and coherent bends; local skew compensation where needed.",
+      "enforcement": "review",
+      "verification": "pair geometry review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-30",
+      "category": "Differential",
+      "title": "Symmetric layer transitions",
+      "requirement": "Use equivalent transition topology and appropriate return path for P/N.",
+      "enforcement": "hard",
+      "verification": "pair transition review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-31",
+      "category": "Differential",
+      "title": "Bound uncoupled length",
+      "requirement": "Limit uncoupled sections to verified interface limits.",
+      "enforcement": "hard",
+      "verification": "native DRC and endpoint review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-32",
+      "category": "Differential",
+      "title": "Verify skew",
+      "requirement": "Use actual device/interface timing budget; include package and layer delay where needed.",
+      "enforcement": "hard",
+      "verification": "timing review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-33",
+      "category": "Differential",
+      "title": "Controlled tuning geometry",
+      "requirement": "Meanders must respect spacing, coupling and timing; do not remove necessary tuning.",
+      "enforcement": "review",
+      "verification": "tuning review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-34",
+      "category": "Differential",
+      "title": "Treat pair atomically",
+      "requirement": "When editing either member, review both members, coupling, skew and channel requirements.",
+      "enforcement": "hard",
+      "verification": "pair scope review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-35",
+      "category": "Legacy",
+      "title": "Preserve existing good style",
+      "requirement": "Extract baseline style as observations; adopt only reviewed good geometry.",
+      "enforcement": "review",
+      "verification": "inventory and comparison",
+      "implementation": "inventory_only",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-36",
+      "category": "Legacy",
+      "title": "Local routing scope",
+      "requirement": "Modify only approved ECO net/layer/region and explicitly allowed baseline object IDs.",
+      "enforcement": "hard",
+      "verification": "scope comparison",
+      "implementation": "automated_scope_partial",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-37",
+      "category": "Legacy",
+      "title": "Protect tracks and objects",
+      "requirement": "Preserve locked and non-authorized baseline objects; compare full serialized routing items and fixed board content.",
+      "enforcement": "hard",
+      "verification": "object diff",
+      "implementation": "automated_object_diff_partial",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-38",
+      "category": "Legacy",
+      "title": "Inherit verified width",
+      "requirement": "Retain reviewed baseline widths, or document approved electrical change.",
+      "enforcement": "hard",
+      "verification": "same-profile width audit",
+      "implementation": "automated_same_profile_partial",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-39",
+      "category": "Legacy",
+      "title": "Inherit verified via palette",
+      "requirement": "Retain reviewed baseline via types and dimensions, or approved change.",
+      "enforcement": "hard",
+      "verification": "same-profile via audit",
+      "implementation": "automated_same_profile_partial",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-40",
+      "category": "Legacy",
+      "title": "Connection boundaries",
+      "requirement": "Verify connectivity, width transition and continuity at old/new routing interface.",
+      "enforcement": "hard",
+      "verification": "native DRC/parity and review",
+      "implementation": "manual_or_native_review",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-41",
+      "category": "Legacy",
+      "title": "No full board rip-up",
+      "requirement": "No wholesale removal or reroute of baseline unless separately authorized through formal redesign.",
+      "enforcement": "hard",
+      "verification": "scope comparison",
+      "implementation": "automated_scope_partial",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-42",
+      "category": "Legacy",
+      "title": "No geometry regression",
+      "requirement": "Compare baseline and candidate per finding identity and metrics, not just total error count.",
+      "enforcement": "hard",
+      "verification": "regression comparison",
+      "implementation": "automated_new_finding_comparison_partial",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-43",
+      "category": "Legacy",
+      "title": "Before/after evidence",
+      "requirement": "Keep immutable baseline, profile, board hashes, object diff, DRC and review evidence.",
+      "enforcement": "hard",
+      "verification": "hash-bound comparison",
+      "implementation": "automated_hash_comparison_partial",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    },
+    {
+      "id": "RQ-44",
+      "category": "Legacy",
+      "title": "Rollback on regression",
+      "requirement": "Reject failed candidate; retain baseline and use a new candidate copy. Never silently weaken constraints.",
+      "enforcement": "hard",
+      "verification": "candidate rejection protocol",
+      "implementation": "reject_only_not_rollback",
+      "stage": 3,
+      "review_stages": [
+        4,
+        5
+      ],
+      "missing_evidence": "UNKNOWN",
+      "failure_action": "Reject or review candidate; correct locally within authorized scope; never relax electrical constraints."
+    }
+  ]
+}

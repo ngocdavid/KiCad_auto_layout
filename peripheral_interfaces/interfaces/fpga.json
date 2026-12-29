@@ -1,0 +1,106 @@
+{
+  "family": "fpga",
+  "variants": [
+    "LVDS",
+    "subLVDS",
+    "CML",
+    "LVPECL",
+    "SSTL",
+    "HSTL",
+    "JESD204A",
+    "JESD204B",
+    "JESD204C",
+    "JESD204D",
+    "serial LVDS ADC",
+    "parallel LVDS ADC",
+    "parallel CMOS ADC",
+    "Aurora 8b10b",
+    "Aurora 64b66b",
+    "Interlaken",
+    "serial GPIO",
+    "SelectMAP",
+    "SerDes",
+    "FMC",
+    "FMC+"
+  ],
+  "rules": [
+    {
+      "id": "IF-FPGA-01",
+      "requirement": "Verify FPGA bank voltage and supported standards",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-FPGA-02",
+      "requirement": "Check transceiver quad and refclock allocation",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-FPGA-03",
+      "requirement": "Map lanes and allowed swaps",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-FPGA-04",
+      "requirement": "Budget SYSREF and deterministic latency if applicable",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-FPGA-05",
+      "requirement": "Validate channel loss and equalization",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-FPGA-06",
+      "requirement": "Verify configuration pin state",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

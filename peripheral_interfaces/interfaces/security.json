@@ -1,0 +1,69 @@
+{
+  "family": "security",
+  "variants": [
+    "ISO7816",
+    "SIM",
+    "UICC",
+    "eSIM",
+    "TPM SPI",
+    "TPM LPC",
+    "secure element I2C",
+    "secure element SPI",
+    "SWP",
+    "tamper"
+  ],
+  "rules": [
+    {
+      "id": "IF-SECURITY-01",
+      "requirement": "Verify card voltage class and clock reset order",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SECURITY-02",
+      "requirement": "Check connector protection and contact detection",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SECURITY-03",
+      "requirement": "Check power off isolation",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SECURITY-04",
+      "requirement": "Verify tamper pin states and access policy",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

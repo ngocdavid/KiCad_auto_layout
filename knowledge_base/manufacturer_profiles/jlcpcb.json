@@ -1,0 +1,14 @@
+{
+  "id": "jlcpcb",
+  "status": "REFERENCE_ONLY",
+  "source_rule": "PLC-03",
+  "required_inputs": [
+    "confirmed stackup",
+    "order-specific minimum width and clearance",
+    "finished hole and annular ring",
+    "via fill/cap process",
+    "impedance calculation",
+    "quote or capability revision"
+  ],
+  "limits": {}
+}

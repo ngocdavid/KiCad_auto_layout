@@ -1,0 +1,87 @@
+{
+  "family": "parallel",
+  "variants": [
+    "FSMC",
+    "FMC",
+    "EBI",
+    "EIM",
+    "SEMC",
+    "GPMC",
+    "FlexBus",
+    "local bus",
+    "8080",
+    "6800",
+    "ISA",
+    "PC104",
+    "mux address data",
+    "nonmux address data",
+    "FPGA parallel"
+  ],
+  "rules": [
+    {
+      "id": "IF-PARALLEL-01",
+      "requirement": "Verify address mapping and byte enables",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PARALLEL-02",
+      "requirement": "Check bus turnaround and contention",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PARALLEL-03",
+      "requirement": "Budget address data strobes setup hold",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PARALLEL-04",
+      "requirement": "Check WAIT polarity and pull state",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-PARALLEL-05",
+      "requirement": "Route groups by timing and return path",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}

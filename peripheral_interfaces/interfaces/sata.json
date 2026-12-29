@@ -1,0 +1,79 @@
+{
+  "family": "sata",
+  "variants": [
+    "SATA I",
+    "SATA II",
+    "SATA III",
+    "eSATA",
+    "SAS",
+    "PATA",
+    "SCSI"
+  ],
+  "rules": [
+    {
+      "id": "IF-SATA-01",
+      "requirement": "Verify PHY and connector compatibility",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SATA-02",
+      "requirement": "Check coupling and common mode",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SATA-03",
+      "requirement": "Budget channel loss and differential skew",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SATA-04",
+      "requirement": "Review hot plug power and grounding",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    },
+    {
+      "id": "IF-SATA-05",
+      "requirement": "Verify external cable ESD",
+      "stages": [
+        "schematic",
+        "placement",
+        "routing",
+        "optimize",
+        "release"
+      ],
+      "verification": "manual",
+      "source_status": "requires_device_and_standard_source"
+    }
+  ]
+}
