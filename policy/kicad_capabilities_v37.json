@@ -83,6 +83,12 @@
   },
   "ipc": "READ_ONLY_KIPY_ADAPTER_IMPLEMENTED_LIVE_QUALIFICATION_REQUIRED",
   "mcp_governance_bridge": "AUDIT_POST_EDIT_DIFF_SCOPE_DRC_VISUAL_AVAILABLE",
+  "external_autorouters": {
+    "freerouting_2_native": "SHA256_PINNED_SES_PREVIEW_ONLY",
+    "freerouting_jar": "SHA256_PINNED_SES_PREVIEW_ONLY",
+    "orthoroute_deeppcb_quilter": "QUARANTINE_AUDIT_DIFF_SCOPE_DRC_VISUAL_AVAILABLE"
+  },
+  "hardware_as_code_bridge": "ATOPILE_TSCIRCUIT_STAGE1_IMPORT_PLAYBOOK_AVAILABLE",
   "swig_pcbnew": "LEGACY_DEPRECATED_REMOVED_IN_KICAD_11",
   "headless_geometry": "INVENTORY_ONLY",
   "note": "Candidate generation enabled for 10 based on supplied RC4 native report and identical target 9/10 DRU syntax; native project verification mandatory. KiCad 10 visual render, jobset, design variant CLI wrappers, read-only kipy IPC adapter, and MCP post-edit governance audit are available via skillctl; other 10.x/11.x builds require local qualification."

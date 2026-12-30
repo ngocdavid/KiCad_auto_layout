@@ -1,8 +1,10 @@
-V3.10.0 — KiCad IPC API (kipy) Adapter & MCP Governance Bridge, 2026-12-30
-Local regression: 576/576 PASS (565 preserved + 11 new V3.10 IPC/MCP governance tests), 32.306 s, Ubuntu 24.04 / Python 3.12.3.
-Local static analysis: 151 Python files, 0 findings (scripts/static_quality_v362.py).
+V3.10.0 — KiCad IPC (kipy), MCP Governance Bridge, Freerouting 2.x & Hardware-as-Code, 2026-12-30
+Local regression: 582/582 PASS (565 preserved + 11 V3.10 IPC/MCP tests + 6 V3.10 external-autorouter/HaC tests), 29.578 s, Ubuntu 24.04 / Python 3.12.3.
+Local static analysis: 152 Python files, 0 findings (scripts/static_quality_v362.py).
 Local KiCad 10.0.9 probes: doctor.py core_ready=true, native_discovered=true (kicad-cli 10.0.9: drc_json, bom_variant, pcb_render, pcb_svg, jobset_run; pcbnew 10.0.9 with KiCad 11 SWIG deprecation note; kipy optional/not installed -> KIPY_NOT_INSTALLED fail-closed).
-Local KiCad 10.0.9 MCP governance smoke: skillctl ipc audit-mcp-edit --native-drc --visual-dir executed live DRC + 3D/SVG renders and blocked dirty candidate cleanly (BLOCKED_NATIVE_DRC, approval=false, zero sidecar).
+Local KiCad 10.0.9 live governance smokes:
+- skillctl ipc audit-mcp-edit --native-drc --visual-dir -> BLOCKED_NATIVE_DRC (approval=false, zero sidecar).
+- skillctl layout audit-external --engine orthoroute --native-drc --visual-dir -> BLOCKED_SCOPE (EXTERNAL_SCOPE_VIOLATION + NATIVE_DRC_NOT_CLEAN, approval=false, zero sidecar).
 Governance preserved: 457 rule IDs, 25 conflicts, V3.7 five-stage external Ed25519 approval schema, V3.8+ layout permanent quarantine.
 Policy and validator hashes unchanged from V3.9.0.
 {

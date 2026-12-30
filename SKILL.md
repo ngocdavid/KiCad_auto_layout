@@ -51,6 +51,9 @@ Use absolute script paths and new report paths outside `.pcb-agent-evidence/` an
   python scripts/skillctl.py --project PROJECT ipc audit-mcp-edit --baseline BEFORE.kicad_pcb --after AFTER.kicad_pcb --native-drc --visual-dir review/vis -o review/mcp-audit.json
   ```
   Prefer `kipy` IPC over deprecated SWIG `pcbnew` (removed in KiCad 11). See [playbooks/MCP_EXECUTION_BRIDGE.md](./playbooks/MCP_EXECUTION_BRIDGE.md).
+- **External Autorouters & Hardware-as-Code Bridges**:
+  - Freerouting 2.x native binary / legacy JAR + quarantine audit for OrthoRoute / DeepPCB / Quilter: `python scripts/skillctl.py layout freerouting ...` and `python scripts/skillctl.py layout audit-external ... --engine <name> --native-drc --visual-dir DIR`. See [playbooks/EXTERNAL_AUTOROUTERS.md](./playbooks/EXTERNAL_AUTOROUTERS.md).
+  - Code-first circuits (`atopile` / `tscircuit` → KiCad governed Stage 1–5): see [playbooks/HARDWARE_AS_CODE_BRIDGE.md](./playbooks/HARDWARE_AS_CODE_BRIDGE.md).
 - **Quarantined Candidate Layout**:
   ```bash
   python scripts/skillctl.py layout <geometry|review-template|prepare|plan|verify|fanout|stage|optimize|quality|signed-plan|signed-verify|signed-quality|signed-stage> ...

@@ -1,11 +1,15 @@
-# V3.10.0 — KiCad IPC API (`kipy`) Adapter & MCP Governance Bridge (Package 3)
+# V3.10.0 — KiCad IPC (`kipy`), MCP Bridge, Freerouting 2.x & Hardware-as-Code (Packages 3 + 4)
 
-- **KiCad 9/10/11 IPC API (`kicad-python` / `kipy`) adapter:**
+- **KiCad 9/10/11 IPC API (`kicad-python` / `kipy`) adapter (Package 3):**
   - Added read-only `board_model/ipc_adapter.py` (`probe_ipc`, `read_board_ipc`, `metrics_ipc`) with lazy optional `kipy` loading, strict open-board identity matching, unsaved-change detection vs. saved `.kicad_pcb`, and KiCad 11 SWIG deprecation readiness.
   - Extended `scripts/quality.py` and `scripts/extract_board.py` with `--backend ipc` / `--ipc-socket`; updated `scripts/kicad_capabilities.py` and `scripts/doctor.py` to probe live IPC status and report legacy SWIG deprecation guidance.
-- **MCP Execution Bridge Governance Layer:**
+- **MCP Execution Bridge Governance Layer (Package 3):**
   - Added `scripts/ipc_bridge.py` and unified `scripts/skillctl.py ipc <probe|inspect|audit-mcp-edit>` commands to audit post-MCP edits against baseline diff, locked copper, additive scope, native DRC, and visual renders (`kicad-mcp-governance-audit-v310-1`).
   - Added `playbooks/MCP_EXECUTION_BRIDGE.md`, updated `SKILL.md`, `rules/AGENTS.md`, `policy/kicad_capabilities_v37.json`, `mcp_config.example.json`, and `pyproject.toml` (`[project.optional-dependencies] ipc`).
+- **External Autorouters & Hardware-as-Code Bridges (Package 4):**
+  - Upgraded `layout_v38/external.py` and `scripts/layout_v38.py` to support **Freerouting 2.x native binaries** (no Java required, auto-detected via `--mode auto|native|jar`, pinned SHA-256, optional `--max-passes`) alongside legacy JARs.
+  - Added `audit_external_engine()` (`skillctl layout audit-external --engine freerouting|orthoroute|deeppcb|quilter|external --native-drc --visual-dir ...`) combining additive scope check, locked-copper diff, native KiCad DRC, and visual review under permanent quarantine (`kicad-v38-external-audit-v310-1`).
+  - Added `playbooks/EXTERNAL_AUTOROUTERS.md` and `playbooks/HARDWARE_AS_CODE_BRIDGE.md` (`atopile` / `tscircuit` → KiCad five-stage governance).
   - Preserved `policy_sha256` and `validator_sha256` unchanged from V3.9.0.
 
 # V3.9.0 — Skill/Plugin Packaging, Unified CLI & KiCad 10 Native Enhancements

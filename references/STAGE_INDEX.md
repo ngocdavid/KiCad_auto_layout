@@ -10,4 +10,4 @@ Read `policy/CURRENT_POLICY.md`. Technical guides are references, not independen
 | 4 optimization | `playbooks/STAGE_04_OPTIMIZATION.md` | `agents/review_agent.md` |
 | 5 pcba_release | `playbooks/STAGE_05_RELEASE.md` | `agents/manufacturing_agent.md` |
 
-REVIEW: `playbooks/DESIGN_REVIEW.md`. REPAIR: `playbooks/DESIGN_REPAIR.md`. MCP Execution Bridge: `playbooks/MCP_EXECUTION_BRIDGE.md`. Legacy: `LEGACY_SCHEMAS.md`.
+REVIEW: `playbooks/DESIGN_REVIEW.md`. REPAIR: `playbooks/DESIGN_REPAIR.md`. MCP Bridge: `playbooks/MCP_EXECUTION_BRIDGE.md`. External Autorouters: `playbooks/EXTERNAL_AUTOROUTERS.md`. Hardware-as-Code: `playbooks/HARDWARE_AS_CODE_BRIDGE.md`. Legacy: `LEGACY_SCHEMAS.md`.

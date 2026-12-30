@@ -35,14 +35,16 @@ python scripts/quality.py PROJECT/board.kicad_pcb --backend headless -o metrics.
 ```
 Headless inventory, live IPC snapshots, and visual renders never authorize routing or replace native ERC/DRC.
 
-## Unified V3.8+ quarantined layout & Stage 5 release
+## Unified V3.8+ quarantined layout, external autorouters & Stage 5 release
 ```bash
 python scripts/skillctl.py layout plan examples/layout_v38_demo/reviewed_model.json -o /tmp/v38-plan.json
 python scripts/skillctl.py layout optimize examples/layout_v38_demo/reviewed_model.json --attempts 4 -o /tmp/v38-opt.json
+python scripts/skillctl.py layout freerouting design.dsn /path/to/freerouting EXPECTED_SHA256 work/out.ses --max-passes 50 -o work/fr.json
+python scripts/skillctl.py layout audit-external baseline.kicad_pcb routed.kicad_pcb scope.json --engine orthoroute --native-drc --visual-dir work/vis -o work/ext-audit.json
 python scripts/skillctl.py --project PROJECT release --output release/pkg --variant DEFAULT --with-renders --execute
 ```
-Legacy `scripts/layout_v38.py` and `scripts/layout_rc3.py` remain supported. Candidate layout outputs remain opt-in and permanently quarantined (`REJECTED_CANDIDATE.txt`).
+Legacy `scripts/layout_v38.py` and `scripts/layout_rc3.py` remain supported. Candidate layout and external autorouter outputs remain opt-in and permanently quarantined (`REJECTED_CANDIDATE.txt`).
 
 ## Plugin & documentation
 - Antigravity plugin bundle: `plugin.json`, `rules/AGENTS.md`, `skills/kicad-auto-layout/SKILL.md`, and optional `mcp_config.example.json`.
-- Guides & workflow: `SKILL.md`, `policy/CURRENT_POLICY.md`, `playbooks/MCP_EXECUTION_BRIDGE.md`, `references/STAGE_INDEX.md`, `references/V38_STABLE_GUIDE.md`, `references/HUONG_DAN_V3.8_VI.md`, `references/HUONG_DAN_V3.7_VI.md`, `CHANGELOG.md`, and `VALIDATION_V310.txt`.
+- Playbooks & guides: `SKILL.md`, `policy/CURRENT_POLICY.md`, `playbooks/MCP_EXECUTION_BRIDGE.md`, `playbooks/EXTERNAL_AUTOROUTERS.md`, `playbooks/HARDWARE_AS_CODE_BRIDGE.md`, `references/STAGE_INDEX.md`, `references/V38_STABLE_GUIDE.md`, `references/HUONG_DAN_V3.8_VI.md`, `references/HUONG_DAN_V3.7_VI.md`, `CHANGELOG.md`, and `VALIDATION_V310.txt`.
