@@ -10,8 +10,8 @@ description: >-
 
 # KiCad Auto Layout (Plugin Skill Entrypoint)
 
-This Antigravity plugin entrypoint delegates directly to the root skill guide,
-policy, playbooks, and CLI scripts bundled in this plugin repository:
+This cross-platform plugin entrypoint (Antigravity & Claude Code) delegates directly to the root skill guide,
+policy, playbooks, and CLI scripts bundled in this repository:
 
 1. Read [../../SKILL.md](../../SKILL.md) for the command summary and safety invariants.
 2. Read [../../policy/CURRENT_POLICY.md](../../policy/CURRENT_POLICY.md) and the active stage playbook from [../../references/STAGE_INDEX.md](../../references/STAGE_INDEX.md).

@@ -119,8 +119,9 @@ def main():
     q=sub.add_parser('visual-review');q.add_argument('board');q.add_argument('--out-dir','-o',required=True);q.add_argument('--schematic');q.add_argument('--variant');q.add_argument('--width',type=int,default=1600);q.add_argument('--height',type=int,default=900);q.add_argument('--quality',choices=['basic','high'],default='basic');q.add_argument('--iso',action='store_true');q.add_argument('--skip-render',action='store_true');q.add_argument('--kicad-cli',default='kicad-cli');q.add_argument('--dry-run',action='store_true')
     q=sub.add_parser('layout',help='Unified proxy for quarantined V3.8 layout commands (layout_v38.py + layout_rc3.py)');q.add_argument('subcommand',choices=sorted(LAYOUT_V38_CMDS|LAYOUT_RC3_CMDS));q.add_argument('layout_args',nargs=argparse.REMAINDER)
     q=sub.add_parser('ipc',help='KiCad 9/10/11 IPC API (kipy) inspection and MCP post-edit governance audit');q.add_argument('ipc_subcommand',choices=sorted(IPC_CMDS));q.add_argument('ipc_args',nargs=argparse.REMAINDER)
+    q=sub.add_parser('install-skill',help='Install or uninstall this skill for Claude Code and OpenAI Codex');q.add_argument('--target',choices=['claude','codex','all'],default='all');q.add_argument('--scope',choices=['user','project'],default='user');q.add_argument('--project-dir');q.add_argument('--home');q.add_argument('--mode',choices=['auto','symlink','copy'],default='auto');q.add_argument('--force',action='store_true');q.add_argument('--uninstall',action='store_true');q.add_argument('--dry-run',action='store_true');q.add_argument('--print-rules',action='store_true')
     a=p.parse_args();root=resolve_path(a.project);cmd=a.cmd
-    if cmd in ('doctor','init','verify','release','visual-review','layout','ipc'):
+    if cmd in ('doctor','init','verify','release','visual-review','layout','ipc','install-skill'):
         if cmd=='doctor':script='doctor.py';args=[]
         elif cmd=='init':script='workflow.py';args=['--project',str(root),'init']+(['--v37'] if a.v37 else [])
         elif cmd=='verify':script='workflow.py';args=['--project',str(root),'check',a.stage]
@@ -139,6 +140,15 @@ def main():
             args=[a.ipc_subcommand,*a.ipc_args]
             if a.ipc_subcommand in ('inspect','audit-mcp-edit') and '--project' not in a.ipc_args and '-h' not in a.ipc_args and '--help' not in a.ipc_args:
                 args+=['--project',str(root)]
+        elif cmd=='install-skill':
+            script='install_agent_skill.py'
+            args=['--target',a.target,'--scope',a.scope,'--mode',a.mode]
+            if a.project_dir:args+=['--project-dir',a.project_dir]
+            if a.home:args+=['--home',a.home]
+            if a.force:args.append('--force')
+            if a.uninstall:args.append('--uninstall')
+            if a.dry_run:args.append('--dry-run')
+            if a.print_rules:args.append('--print-rules')
         else:
             script='pcba_release.py';args=['--project',str(root),'--output',a.output,'--kicad-cli',a.kicad_cli]+(['--execute'] if a.execute else [])
             if a.variant:args+=['--variant',a.variant]

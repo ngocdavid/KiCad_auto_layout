@@ -2,13 +2,14 @@
 
 # KiCad Auto Layout
 
-**Governed Five-Stage AI PCB Engineering Skill & Antigravity Plugin for KiCad 8 / 9 / 10 / 11**
+**Governed Five-Stage AI PCB Engineering Skill & Multi-Agent Plugin (Antigravity · Claude Code · Codex) for KiCad 8 / 9 / 10 / 11**
 
 [![Python Regression CI](https://github.com/ngocdavid/KiCad_auto_layout/actions/workflows/python-regression.yml/badge.svg)](https://github.com/ngocdavid/KiCad_auto_layout/actions/workflows/python-regression.yml)
 ![Release](https://img.shields.io/badge/release-v3.10.0-1f6feb?style=flat)
 ![KiCad](https://img.shields.io/badge/KiCad-8%20%7C%209%20%7C%2010%20%7C%2011%20IPC-2ea043?style=flat)
+![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-0969da?style=flat)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat)
-![Tests](https://img.shields.io/badge/tests-582%20passing-238636?style=flat)
+![Tests](https://img.shields.io/badge/tests-592%20passing-238636?style=flat)
 ![Rules](https://img.shields.io/badge/criteria-457%20rules%20%C2%B7%2025%20conflicts-8957e5?style=flat)
 
 *Fail-closed PCB design governance for AI agents: 457 embedded engineering criteria, KiCad 10 native 3D/SVG visual review, KiCad 9/10/11 IPC (`kipy`) & MCP edit auditing, quarantined multi-layer routing, Design Variants & Jobsets, and external Ed25519 human approval gates.*
@@ -18,6 +19,7 @@
 [5-Stage Governance](#five-stage-governance-pipeline) ·
 [Quarantined Routing](#quarantined-multi-layer-routing--fanout-engine) ·
 [Quick Start](#quick-start--cli-recipes) ·
+[Multi-Agent Setup](#multi-agent-setup-antigravity--claude-code--openai-codex) ·
 [Documentation](#documentation--playbooks)
 
 </div>
@@ -117,7 +119,7 @@ When evaluating placement or routing strategies before touching production coppe
 | **External Autorouter Quarantine** | Supports **Freerouting 2.x** native CLI binaries and legacy JARs with SHA-256 pinning, plus standardized quarantine & scope/DRC auditing for **OrthoRoute**, **DeepPCB**, and **Quilter** (`layout_v38/external.py`). |
 | **Hardware-as-Code Bridge** | Governed intake workflow for code-first hardware tools (**atopile**, **tscircuit**) feeding generated KiCad schematics/PCBs into Stage 1–5 verification (`playbooks/HARDWARE_AS_CODE_BRIDGE.md`). |
 | **Stage 5 PCBA Release & BOM Audit** | KiCad 10 **Design Variants** (`--variant`), native **`.kicad_jobset`** orchestration (`--jobset`), BOM DNP/duplicate/variant audit (`scripts/bom_audit.py`), Gerbers, Excellon drill, STEP, and optional 3D review renders (`scripts/pcba_release.py`). |
-| **Antigravity Plugin Ready** | Packaged with [`plugin.json`](plugin.json), always-on [`rules/AGENTS.md`](rules/AGENTS.md), progressive-disclosure [`skills/kicad-auto-layout/SKILL.md`](skills/kicad-auto-layout/SKILL.md), and [`mcp_config.example.json`](mcp_config.example.json). |
+| **Cross-Agent Plugin & Skill** | Ready for **Antigravity** ([`plugin.json`](plugin.json)), **Claude Code** ([`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), [`CLAUDE.md`](CLAUDE.md)), and **OpenAI Codex** ([`AGENTS.md`](AGENTS.md), `.agents/skills`), with one-command installer `skillctl install-skill` and optional [`mcp_config.example.json`](mcp_config.example.json). |
 
 ---
 
@@ -209,16 +211,41 @@ python scripts/skillctl.py --project /path/to/project release \
 
 ---
 
-## Antigravity Plugin & Optional MCP Pairing
+## Multi-Agent Setup (Antigravity · Claude Code · OpenAI Codex)
 
-This repository ships as a ready-to-install **Antigravity Plugin** bundle:
+Because the core engine runs via standard Python CLI + `kicad-cli` and follows the open **Agent Skills** (`SKILL.md`) format, this repository works seamlessly across **Antigravity**, **Claude Code**, and **OpenAI Codex (CLI / App)**:
 
-- [`plugin.json`](plugin.json) — Plugin manifest (`kicad-auto-layout`, `v3.10.0`).
-- [`rules/AGENTS.md`](rules/AGENTS.md) — Always-on fail-closed safety invariants for AI agents.
-- [`skills/kicad-auto-layout/SKILL.md`](skills/kicad-auto-layout/SKILL.md) — Progressive-disclosure skill entrypoint (synchronized with root [`SKILL.md`](SKILL.md)).
-- [`mcp_config.example.json`](mcp_config.example.json) — Example pairing with external KiCad execution MCP servers (`Konnect-EDA`, `kicad-mcp-kipy`, etc.) governed underneath `skillctl ipc audit-mcp-edit`.
+| Platform | Manifest / Discovery Path | Quick Installation |
+|---|---|---|
+| **Antigravity** | [`plugin.json`](plugin.json), [`rules/AGENTS.md`](rules/AGENTS.md), [`skills/kicad-auto-layout/SKILL.md`](skills/kicad-auto-layout/SKILL.md) | Install/enable repository directly as an Antigravity plugin bundle. |
+| **Claude Code** | [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), `~/.claude/skills/kicad-auto-layout`, [`CLAUDE.md`](CLAUDE.md) | `python scripts/skillctl.py install-skill --target claude` (or install as a local Claude Code plugin). Invoke with `/kicad-auto-layout`. |
+| **OpenAI Codex** | `~/.agents/skills/kicad-auto-layout`, `.agents/skills/kicad-auto-layout`, [`AGENTS.md`](AGENTS.md) | `python scripts/skillctl.py install-skill --target codex` |
 
-> **Design Philosophy:** External MCP tools provide fast GUI/board mutations; **KiCad Auto Layout** provides the deterministic engineering criteria, native ERC/DRC verification, visual inspection, and cryptographic human gates that make AI-driven hardware trustworthy.
+### One-Command Installer (`skillctl install-skill`)
+
+```bash
+# Preview installation paths without touching disk
+python scripts/skillctl.py install-skill --target all --dry-run
+
+# Install globally for both Claude Code (~/.claude/skills) and OpenAI Codex (~/.agents/skills)
+# Uses directory symlinks by default (automatically falls back to clean copy if symlinks are restricted)
+python scripts/skillctl.py install-skill --target all
+
+# Or install scoped to a single PCB project (.claude/skills & .agents/skills inside that project)
+python scripts/skillctl.py install-skill --target all --scope project --project-dir /path/to/my-pcb-project
+
+# Print the always-on governance snippet to paste into your PCB project's CLAUDE.md or AGENTS.md
+python scripts/skillctl.py install-skill --print-rules
+
+# Safely uninstall managed links/copies later
+python scripts/skillctl.py install-skill --target all --uninstall
+```
+
+### Optional External MCP Pairing
+
+- [`mcp_config.example.json`](mcp_config.example.json) — Template for pairing external KiCad execution MCP servers (`Konnect-EDA`, `kicad-mcp-kipy`, etc.) governed underneath `skillctl ipc audit-mcp-edit`.
+
+> **Design Philosophy:** External MCP tools provide fast GUI/board mutations; **KiCad Auto Layout** provides the deterministic engineering criteria, native ERC/DRC verification, visual inspection, and cryptographic human gates that make AI-driven hardware trustworthy across Antigravity, Claude Code, and Codex.
 
 ---
 
@@ -226,10 +253,12 @@ This repository ships as a ready-to-install **Antigravity Plugin** bundle:
 
 ```text
 KiCad_auto_layout/
-├── SKILL.md & plugin.json      # Skill entrypoint & Antigravity plugin manifest
-├── rules/ & skills/            # Always-on agent guardrails & packaged skill definition
+├── SKILL.md & plugin.json      # Open Agent Skill entrypoint & Antigravity plugin manifest
+├── .claude-plugin/plugin.json  # Claude Code plugin manifest
+├── AGENTS.md & CLAUDE.md       # Standing instructions for Codex & Claude Code
+├── rules/ & skills/            # Always-on agent guardrails & packaged plugin skill entrypoint
 ├── policy/                     # Normative policy & SHA-256 governance stamps
-├── scripts/                    # Unified CLI (skillctl.py), workflow, visual_review, ipc_bridge, pcba_release
+├── scripts/                    # Unified CLI (skillctl.py), install_agent_skill, workflow, visual_review, ipc_bridge, pcba_release
 ├── board_model/                # Native, headless, and KiCad 9/10/11 kipy IPC board adapters + diff engine
 ├── layout_v38/                 # Integer-nm geometry, bounded multi-layer A*, fanout & external autorouter quarantine
 ├── rule_engine/ & expert_rules/# 457 embedded engineering criteria, 25 conflict groups & evaluation engine
@@ -238,7 +267,7 @@ KiCad_auto_layout/
 ├── references/                 # Deep engineering standards, command reference & EN/VI guides
 ├── examples/                   # Verified demo boards, routing models & review fixtures
 ├── docs/assets/                # Real KiCad 10 renders & solver visualizations used in documentation
-└── tests/                      # 582 cross-platform regression tests (Linux, macOS, Windows)
+└── tests/                      # 592 cross-platform regression tests (Linux, macOS, Windows)
 ```
 
 ---
@@ -259,7 +288,7 @@ KiCad_auto_layout/
 ## Verification & Hard Safety Invariants
 
 - **Cross-Platform CI Matrix:** Verified on `ubuntu-latest`, `windows-latest`, and `macos-latest` across Python `3.10`, `3.12`, and `3.13` ([`.github/workflows/python-regression.yml`](.github/workflows/python-regression.yml)).
-- **Regression & Static Quality:** `582/582` unit tests passing; `152` Python files checked with `0` findings (`scripts/static_quality_v362.py` + `ruff`).
+- **Regression & Static Quality:** `592/592` unit tests passing; `154` Python files checked with `0` findings (`scripts/static_quality_v362.py` + `ruff`).
 - **Governance Immutability:** `policy_sha256` and `validator_sha256` verified and recorded in [`VALIDATION_V310.txt`](VALIDATION_V310.txt).
 
 **Four Non-Negotiable Safety Rules:**
