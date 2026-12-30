@@ -1,17 +1,36 @@
 #!/usr/bin/env python3
 """Probe installed tools; availability is not a compatibility certification."""
-import argparse, importlib.util, json, shutil, subprocess
+import argparse, importlib.util, json, shutil, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
-def probe(cli='kicad-cli'):
+def probe(cli='kicad-cli', check_ipc=True):
     p = shutil.which(cli)
+    kipy_present = importlib.util.find_spec('kipy') is not None
+    pcbnew_present = importlib.util.find_spec('pcbnew') is not None
+    ipc_status = 'KIPY_NOT_INSTALLED' if not kipy_present else 'NOT_TESTED'
+    ipc_detail = None
+    if kipy_present and check_ipc:
+        try:
+            from board_model.ipc_adapter import probe_ipc
+            ipc_detail = probe_ipc(timeout_ms=1500)
+            ipc_status = ipc_detail['status']
+        except Exception as exc:
+            ipc_status = 'ERROR'
+            ipc_detail = {'status': 'ERROR', 'reason': str(exc)}
     result = {
         'sexpr': 'AVAILABLE',
-        'pcbnew_module': importlib.util.find_spec('pcbnew') is not None,
-        'kipy_module': importlib.util.find_spec('kipy') is not None,
+        'pcbnew_module': pcbnew_present,
+        'kipy_module': kipy_present,
         'native_cli': 'NOT_FOUND',
         'native_validation': 'NOT_RUN',
-        'ipc_connection': 'NOT_TESTED',
+        'ipc_connection': ipc_status,
+        'ipc': ipc_detail,
+        'swig_deprecation_note': 'Legacy SWIG pcbnew bindings are deprecated in KiCad 9/10 and removed in KiCad 11; prefer kicad-python (kipy) IPC API when live KiCad is running.' if (pcbnew_present and not kipy_present) else None,
         'features': {},
     }
     if p:

@@ -1,3 +1,13 @@
+# V3.10.0 — KiCad IPC API (`kipy`) Adapter & MCP Governance Bridge (Package 3)
+
+- **KiCad 9/10/11 IPC API (`kicad-python` / `kipy`) adapter:**
+  - Added read-only `board_model/ipc_adapter.py` (`probe_ipc`, `read_board_ipc`, `metrics_ipc`) with lazy optional `kipy` loading, strict open-board identity matching, unsaved-change detection vs. saved `.kicad_pcb`, and KiCad 11 SWIG deprecation readiness.
+  - Extended `scripts/quality.py` and `scripts/extract_board.py` with `--backend ipc` / `--ipc-socket`; updated `scripts/kicad_capabilities.py` and `scripts/doctor.py` to probe live IPC status and report legacy SWIG deprecation guidance.
+- **MCP Execution Bridge Governance Layer:**
+  - Added `scripts/ipc_bridge.py` and unified `scripts/skillctl.py ipc <probe|inspect|audit-mcp-edit>` commands to audit post-MCP edits against baseline diff, locked copper, additive scope, native DRC, and visual renders (`kicad-mcp-governance-audit-v310-1`).
+  - Added `playbooks/MCP_EXECUTION_BRIDGE.md`, updated `SKILL.md`, `rules/AGENTS.md`, `policy/kicad_capabilities_v37.json`, `mcp_config.example.json`, and `pyproject.toml` (`[project.optional-dependencies] ipc`).
+  - Preserved `policy_sha256` and `validator_sha256` unchanged from V3.9.0.
+
 # V3.9.0 — Skill/Plugin Packaging, Unified CLI & KiCad 10 Native Enhancements
 
 - **Skill & Antigravity Plugin packaging (Package 1):**

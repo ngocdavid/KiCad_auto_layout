@@ -8,10 +8,11 @@ description: >-
   human Ed25519 approval gates.
 ---
 
-# KiCad Auto Layout (V3.9.0)
+# KiCad Auto Layout (V3.10.0)
 
-Governed five-stage KiCad engineering workflow with native KiCad 10 automation
-(`kicad-cli` ERC/DRC, 3D/SVG visual review, Jobsets, Design Variants) and
+Governed five-stage KiCad engineering workflow with KiCad 9/10/11 IPC API (`kipy`),
+external MCP post-edit governance auditing, KiCad 10 native automation
+(`kicad-cli` ERC/DRC, 3D/SVG visual review, Jobsets, Design Variants), and
 external Ed25519 human approval gates.
 
 ## 1. Mandatory Startup Sequence
@@ -29,6 +30,7 @@ external Ed25519 human approval gates.
 | **DESIGN** (Stages 1–5) | New/copy project initialized with `--v37` | `python scripts/skillctl.py --project PROJECT context --stage N` |
 | **REVIEW** (Read-only) | Audit board/schematic without source edits | `python scripts/skillctl.py --project PROJECT review BOARD` |
 | **REPAIR** (Scoped ECO) | Approved ECO scope on a project copy | `python scripts/skillctl.py --project PROJECT repair --inventory INV` |
+| **MCP BRIDGE** (Live Edits) | Govern external KiCad MCP edits against baseline/DRC | `python scripts/skillctl.py --project PROJECT ipc audit-mcp-edit ...` |
 | **QUARANTINE LAYOUT** | Opt-in V3.8 bounded candidate experiments | `python scripts/skillctl.py layout <subcommand> ...` |
 
 ## 2. Unified CLI (`scripts/skillctl.py`)
@@ -42,6 +44,13 @@ Use absolute script paths and new report paths outside `.pcb-agent-evidence/` an
   python scripts/skillctl.py --project PROJECT visual-review BOARD --out-dir review/visual [--schematic SCH] [--variant VAR] [--iso]
   ```
   Generates Top/Bottom 3D PNG renders (`kicad-cli pcb render`) and 2D copper/silk/courtyard SVGs for visual AI + human inspection.
+- **KiCad 9/10/11 IPC & MCP Governance**:
+  ```bash
+  python scripts/skillctl.py ipc probe
+  python scripts/skillctl.py --project PROJECT ipc inspect --board PROJECT/board.kicad_pcb -o review/ipc.json
+  python scripts/skillctl.py --project PROJECT ipc audit-mcp-edit --baseline BEFORE.kicad_pcb --after AFTER.kicad_pcb --native-drc --visual-dir review/vis -o review/mcp-audit.json
+  ```
+  Prefer `kipy` IPC over deprecated SWIG `pcbnew` (removed in KiCad 11). See [playbooks/MCP_EXECUTION_BRIDGE.md](./playbooks/MCP_EXECUTION_BRIDGE.md).
 - **Quarantined Candidate Layout**:
   ```bash
   python scripts/skillctl.py layout <geometry|review-template|prepare|plan|verify|fanout|stage|optimize|quality|signed-plan|signed-verify|signed-quality|signed-stage> ...

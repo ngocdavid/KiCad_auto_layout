@@ -96,7 +96,7 @@ def inspect(path):
     return invoke('extract_board','_inspect_native',(path,))
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('board');pa.add_argument('-o','--output',required=True);pa.add_argument('--backend',choices=['native','headless'],default='native')
+    pa.add_argument('board');pa.add_argument('-o','--output',required=True);pa.add_argument('--backend',choices=['native','headless','ipc'],default='native');pa.add_argument('--ipc-socket',help='Optional KiCad IPC socket URI for --backend ipc')
     args=pa.parse_args()
     board=Path(args.board).resolve()
     if not board.is_file() or board.suffix!='.kicad_pcb':pa.error('Need existing .kicad_pcb')
@@ -105,6 +105,10 @@ def main():
             sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
             from board_model import read,geometry
             report=geometry(read(board))
+        elif args.backend=='ipc':
+            sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+            from board_model.ipc_adapter import read_board_ipc
+            report=read_board_ipc(expected_board=board,socket_path=args.ipc_socket)
         else:report=inspect(board)
     except Exception as e:pa.error(str(e))
     dest=Path(args.output)
@@ -112,8 +116,8 @@ def main():
     dest.parent.mkdir(parents=True,exist_ok=True)
     if dest.suffix.lower()!='.json':pa.error('Output must be a new JSON report')
     with dest.open('x',encoding='utf-8') as f:json.dump(report,f,indent=2);f.write('\n')
-    if args.backend=='headless':
-        print(json.dumps({'status':report['status'],'report':str(dest),'routing_input_allowed':False}));return
+    if args.backend in ('headless','ipc'):
+        print(json.dumps({'status':report['status'],'backend':report.get('backend',args.backend),'report':str(dest),'routing_input_allowed':False}));return
     print(json.dumps({'status':'EXTRACTED_UNVERIFIED','pads':report['pad_count'],
                       'candidate_nets':len(report['nets']),'report':str(dest)}))
 if __name__=='__main__':main()

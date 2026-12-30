@@ -1,12 +1,13 @@
 {
-  "_comment": "Optional template. Copy to mcp_config.json only after installing a trusted KiCad MCP server (e.g., kicad-mcp-kipy or Konnect-EDA). External MCP tools act as an execution layer only and NEVER bypass this plugin's five-stage Ed25519 governance gates.",
+  "_comment": "Optional template. Copy to mcp_config.json only after installing a trusted KiCad MCP server (e.g., kicad-mcp-kipy or Konnect-EDA). Follow playbooks/MCP_EXECUTION_BRIDGE.md: external MCP tools act as an execution layer only and MUST be verified via `scripts/skillctl.py ipc audit-mcp-edit` before recording five-stage Ed25519 evidence.",
   "mcpServers": {
-    "kicad-ipc-example": {
+    "kicad-ipc-kipy": {
       "disabled": true,
       "command": "python3",
       "args": ["-m", "kicad_mcp_kipy"],
       "env": {
-        "KICAD_API_SOCKET": ""
+        "KICAD_API_SOCKET": "",
+        "KICAD_API_TOKEN": ""
       }
     }
   }

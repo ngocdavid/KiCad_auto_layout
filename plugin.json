@@ -1,6 +1,6 @@
 {
   "name": "kicad-auto-layout",
-  "version": "3.9.0",
-  "description": "Governed five-stage KiCad 8/9/10 PCB design, multimodal visual review, repair, and PCBA release toolkit with 457 criteria, native ERC/DRC, and external Ed25519 approval gates.",
+  "version": "3.10.0",
+  "description": "Governed five-stage KiCad 8/9/10/11 PCB design, kipy IPC & MCP governance bridge, multimodal visual review, repair, and PCBA release toolkit with 457 criteria, native ERC/DRC, and external Ed25519 approval gates.",
   "repository": "https://github.com/ngocdavid/KiCad_auto_layout"
 }

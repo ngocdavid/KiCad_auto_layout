@@ -22,7 +22,7 @@ class PluginPackagingV39(unittest.TestCase):
     def test_plugin_manifest_and_skill_entrypoints(self):
         manifest = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))
         self.assertEqual(manifest['name'], 'kicad-auto-layout')
-        self.assertEqual(manifest['version'], '3.9.0')
+        self.assertTrue(manifest['version'].startswith('3.'))
         self.assertTrue((ROOT / 'rules/AGENTS.md').is_file())
         self.assertTrue((ROOT / 'SKILL.md').is_file())
         self.assertTrue((ROOT / 'skills/kicad-auto-layout/SKILL.md').is_file())

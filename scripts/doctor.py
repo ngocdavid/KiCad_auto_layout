@@ -2,11 +2,13 @@
 """Environment diagnostic. Discovery is not qualification; no signing or board changes."""
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 import argparse,importlib.metadata,json,os,platform,sys
 from pathlib import Path
 from native_worker import invoke,timeout_seconds
 from kicad_capabilities import probe
+from board_model.ipc_adapter import probe_ipc
 
 def _pcbnew_probe_native():
     import pcbnew as p
@@ -32,8 +34,9 @@ def diagnose(cli='kicad-cli',interpreter=None):
         except (RuntimeError,OSError,ValueError):pass
     if info['pcbnew']['status']!='AVAILABLE' and 'native_interpreter_suggestion' not in info:
         info['native_interpreter_hint']='Set PCB_AGENT_KICAD_PYTHON to the verified KiCad Python interpreter (on Windows/macOS locate the bundled interpreter if available). Explicit selection is required.'
+    info['ipc']=probe_ipc(timeout_ms=1500)
     info['core_ready']=info['core_python_supported'] and crypto['status']=='AVAILABLE'
-    info['native_discovered']=info['kicad']['native_cli']=='AVAILABLE' and info['pcbnew']['status']=='AVAILABLE' and info['pcbnew'].get('load_board_api',False)
+    info['native_discovered']=info['kicad']['native_cli']=='AVAILABLE' and ((info['pcbnew']['status']=='AVAILABLE' and info['pcbnew'].get('load_board_api',False)) or info['ipc']['status'] in ('CONNECTED','NO_OPEN_BOARD'))
     return info
 
 def main():

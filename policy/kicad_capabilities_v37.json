@@ -81,7 +81,9 @@
     "time_domain_delay_tuning": "GUI_NATIVE_MANUAL_REVIEW",
     "design_blocks": "GUI_NATIVE_MANUAL_REVIEW"
   },
-  "ipc": "NOT_IMPLEMENTED",
+  "ipc": "READ_ONLY_KIPY_ADAPTER_IMPLEMENTED_LIVE_QUALIFICATION_REQUIRED",
+  "mcp_governance_bridge": "AUDIT_POST_EDIT_DIFF_SCOPE_DRC_VISUAL_AVAILABLE",
+  "swig_pcbnew": "LEGACY_DEPRECATED_REMOVED_IN_KICAD_11",
   "headless_geometry": "INVENTORY_ONLY",
-  "note": "Candidate generation enabled for 10 based on supplied RC4 native report and identical target 9/10 DRU syntax; native project verification mandatory. KiCad 10 visual render, jobset, and design variant CLI wrappers are available via skillctl/visual_review/pcba_release; other 10.x versions require local qualification."
+  "note": "Candidate generation enabled for 10 based on supplied RC4 native report and identical target 9/10 DRU syntax; native project verification mandatory. KiCad 10 visual render, jobset, design variant CLI wrappers, read-only kipy IPC adapter, and MCP post-edit governance audit are available via skillctl; other 10.x/11.x builds require local qualification."
 }

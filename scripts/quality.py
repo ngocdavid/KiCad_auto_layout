@@ -13,12 +13,16 @@ def _metrics_native(board):
             length+=pcb.ToMM(item.GetLength());segments+=1
     return {'board':str(board),'track_length_mm':round(length,3),'track_segments':segments,'vias':vias,'caveat':'Metrics only; native DRC required.'}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('board');p.add_argument('-o','--output',required=True);p.add_argument('--backend',choices=['headless','native'],default='headless');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('board');p.add_argument('-o','--output',required=True);p.add_argument('--backend',choices=['headless','native','ipc'],default='headless');p.add_argument('--ipc-socket',help='Optional KiCad IPC socket URI for --backend ipc');a=p.parse_args()
     if Path(a.board).resolve()==Path(a.output).resolve():p.error('Refusing to overwrite source board')
     if a.backend=='headless':
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
         from board_model import read,metrics
         res=metrics(read(a.board))
+    elif a.backend=='ipc':
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from board_model.ipc_adapter import metrics_ipc
+        res=metrics_ipc(expected_board=a.board,socket_path=a.ipc_socket)
     else:
         sys.path.insert(0,str(Path(__file__).resolve().parent))
         from native_worker import invoke

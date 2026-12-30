@@ -14,6 +14,7 @@ from common.path_utils import resolve_path
 
 LAYOUT_V38_CMDS={'geometry','review-template','prepare','plan','verify','fanout','stage','audit-external','freerouting','benchmark'}
 LAYOUT_RC3_CMDS={'optimize','quality','tree','native-tree','auto-fanout','prefix-template','signed-plan','signed-verify','signed-quality','signed-optimize','signed-stage'}
+IPC_CMDS={'probe','inspect','audit-mcp-edit'}
 
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 def stage_policy():
@@ -117,8 +118,9 @@ def main():
     q=sub.add_parser('release');q.add_argument('--output',required=True);q.add_argument('--execute',action='store_true');q.add_argument('--variant');q.add_argument('--jobset');q.add_argument('--jobset-output');q.add_argument('--with-renders',action='store_true');q.add_argument('--kicad-cli',default='kicad-cli')
     q=sub.add_parser('visual-review');q.add_argument('board');q.add_argument('--out-dir','-o',required=True);q.add_argument('--schematic');q.add_argument('--variant');q.add_argument('--width',type=int,default=1600);q.add_argument('--height',type=int,default=900);q.add_argument('--quality',choices=['basic','high'],default='basic');q.add_argument('--iso',action='store_true');q.add_argument('--skip-render',action='store_true');q.add_argument('--kicad-cli',default='kicad-cli');q.add_argument('--dry-run',action='store_true')
     q=sub.add_parser('layout',help='Unified proxy for quarantined V3.8 layout commands (layout_v38.py + layout_rc3.py)');q.add_argument('subcommand',choices=sorted(LAYOUT_V38_CMDS|LAYOUT_RC3_CMDS));q.add_argument('layout_args',nargs=argparse.REMAINDER)
+    q=sub.add_parser('ipc',help='KiCad 9/10/11 IPC API (kipy) inspection and MCP post-edit governance audit');q.add_argument('ipc_subcommand',choices=sorted(IPC_CMDS));q.add_argument('ipc_args',nargs=argparse.REMAINDER)
     a=p.parse_args();root=resolve_path(a.project);cmd=a.cmd
-    if cmd in ('doctor','init','verify','release','visual-review','layout'):
+    if cmd in ('doctor','init','verify','release','visual-review','layout','ipc'):
         if cmd=='doctor':script='doctor.py';args=[]
         elif cmd=='init':script='workflow.py';args=['--project',str(root),'init']+(['--v37'] if a.v37 else [])
         elif cmd=='verify':script='workflow.py';args=['--project',str(root),'check',a.stage]
@@ -132,6 +134,11 @@ def main():
         elif cmd=='layout':
             script='layout_v38.py' if a.subcommand in LAYOUT_V38_CMDS else 'layout_rc3.py'
             args=[a.subcommand,*a.layout_args]
+        elif cmd=='ipc':
+            script='ipc_bridge.py'
+            args=[a.ipc_subcommand,*a.ipc_args]
+            if a.ipc_subcommand in ('inspect','audit-mcp-edit') and '--project' not in a.ipc_args and '-h' not in a.ipc_args and '--help' not in a.ipc_args:
+                args+=['--project',str(root)]
         else:
             script='pcba_release.py';args=['--project',str(root),'--output',a.output,'--kicad-cli',a.kicad_cli]+(['--execute'] if a.execute else [])
             if a.variant:args+=['--variant',a.variant]
