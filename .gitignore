@@ -10,6 +10,7 @@ __pycache__/
 venv/
 
 # Local / OS / Editor
+*.kicad_prl
 .DS_Store
 Thumbs.db
 *.swp

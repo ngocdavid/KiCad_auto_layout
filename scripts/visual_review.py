@@ -147,28 +147,38 @@ def run_visual_review(board, out_dir, *, project=None, schematic=None, cli='kica
     if out.exists() and any(out.iterdir()):
         raise ValueError('Output directory must be empty; refusing to overwrite existing visual artifacts')
     out.mkdir(parents=True, exist_ok=True)
+    prl = board.with_suffix('.kicad_prl')
+    had_prl = prl.exists()
     artifacts = []
     errors = []
-    for job in jobs:
-        cmd = [exe, *job['command'][1:]]
-        if job.get('is_dir'):
-            job['path'].mkdir(parents=True, exist_ok=True)
-        proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=240)
-        if proc.returncode != 0:
-            errors.append({'kind': job['kind'], 'exit_code': proc.returncode, 'stderr': (proc.stderr or proc.stdout)[-1000:]})
-            continue
-        if job.get('is_dir'):
-            svgs = sorted(p for p in job['path'].glob('*.svg') if p.is_file())
-            if not svgs:
-                errors.append({'kind': job['kind'], 'exit_code': proc.returncode, 'stderr': 'No schematic SVG files generated'})
-            for s in svgs:
-                artifacts.append({'kind': job['kind'], 'path': s.relative_to(out).as_posix(), 'bytes': s.stat().st_size, 'sha256': sha(s)})
-        else:
-            target = job['path']
-            if not target.is_file() or not target.stat().st_size:
-                errors.append({'kind': job['kind'], 'exit_code': proc.returncode, 'stderr': 'Artifact missing or empty'})
+    try:
+        for job in jobs:
+            cmd = [exe, *job['command'][1:]]
+            if job.get('is_dir'):
+                job['path'].mkdir(parents=True, exist_ok=True)
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=240)
+            if proc.returncode != 0:
+                errors.append({'kind': job['kind'], 'exit_code': proc.returncode, 'stderr': (proc.stderr or proc.stdout)[-1000:]})
+                continue
+            if job.get('is_dir'):
+                svgs = sorted(p for p in job['path'].glob('*.svg') if p.is_file())
+                if not svgs:
+                    errors.append({'kind': job['kind'], 'exit_code': proc.returncode, 'stderr': 'No schematic SVG files generated'})
+                for s in svgs:
+                    artifacts.append({'kind': job['kind'], 'path': s.relative_to(out).as_posix(), 'bytes': s.stat().st_size, 'sha256': sha(s)})
             else:
-                artifacts.append({'kind': job['kind'], 'path': target.relative_to(out).as_posix(), 'bytes': target.stat().st_size, 'sha256': sha(target)})
+                target = job['path']
+                if not target.is_file() or not target.stat().st_size:
+                    errors.append({'kind': job['kind'], 'exit_code': proc.returncode, 'stderr': 'Artifact missing or empty'})
+                else:
+                    artifacts.append({'kind': job['kind'], 'path': target.relative_to(out).as_posix(), 'bytes': target.stat().st_size, 'sha256': sha(target)})
+    finally:
+        # KiCad 10 CLI may auto-create a .kicad_prl sidecar next to the source board; keep source tree clean.
+        if not had_prl and prl.exists():
+            try:
+                prl.unlink()
+            except OSError:
+                pass
     if sha(board) != board_sha_before or (sch and sha(sch) != sch_sha_before):
         raise RuntimeError('Source design changed during read-only visual review')
     status = 'VISUAL_ARTIFACTS_READY_REVIEW_REQUIRED' if artifacts and not errors else 'PARTIAL_VISUAL_ARTIFACTS_REVIEW_REQUIRED' if artifacts else 'FAILED'
