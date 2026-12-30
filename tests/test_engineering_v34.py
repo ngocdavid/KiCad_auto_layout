@@ -114,7 +114,8 @@ class EngineeringV34(unittest.TestCase):
 class GateV34(unittest.TestCase):
     def setUp(self):
         self.t=tempfile.TemporaryDirectory();self.addCleanup(self.t.cleanup);self.root=Path(self.t.name)/'project';self.root.mkdir();self.trust=Path(self.t.name)/'trust';self.trust.mkdir();self.priv=self.trust/'private.pem';self.pub=self.trust/'public.pem';workflow.generate_keypair(self.priv,self.pub)
-        self.env=patch.dict(os.environ,{'PCB_AGENT_PUBLIC_KEY_FILE':str(self.pub)},clear=True);self.env.start();self.addCleanup(self.env.stop)
+        keep={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','PATH','TEMP','TMP','COMSPEC')}
+        self.env=patch.dict(os.environ,{**keep,'PCB_AGENT_PUBLIC_KEY_FILE':str(self.pub)},clear=True);self.env.start();self.addCleanup(self.env.stop)
         self.sch=self.root/'project.kicad_sch';self.sch.write_text('(kicad_sch)', encoding='utf-8');self.board=self.root/'project.kicad_pcb';shutil.copyfile(DEMO/'candidate.kicad_pcb',self.board);(self.root/'project.kicad_pro').write_text('{}', encoding='utf-8');self.data=workflow.new_manifest('test',v34=True);workflow.write(self.root,self.data)
     def make_bundle(self,n,design=None,bad_geometry=False):
         n=str(n);design=design or (self.sch if n=='1' else self.board); folder=self.root/('gate'+n);folder.mkdir(exist_ok=True)

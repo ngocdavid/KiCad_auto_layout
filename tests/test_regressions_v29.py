@@ -15,7 +15,8 @@ class V29(unittest.TestCase):
   self.external=Path(self.t.name)/'trust';self.external.mkdir()
   self.private=self.external/'private.pem';self.public=self.external/'public.pem'
   workflow.generate_keypair(self.private,self.public)
-  self.env=patch.dict(os.environ,{'PCB_AGENT_PUBLIC_KEY_FILE':str(self.public)},clear=True)
+  keep={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','PATH','TEMP','TMP','COMSPEC')}
+  self.env=patch.dict(os.environ,{**keep,'PCB_AGENT_PUBLIC_KEY_FILE':str(self.public)},clear=True)
   self.env.start();self.addCleanup(self.env.stop)
   (self.root/'project.kicad_sch').write_text('(kicad_sch)', encoding='utf-8')
   (self.root/'project.kicad_pcb').write_text('(kicad_pcb)', encoding='utf-8')
