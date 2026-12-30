@@ -1,6 +1,7 @@
 """Cross-agent packaging & installer regressions (Antigravity, Claude Code, OpenAI Codex)."""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -191,6 +192,24 @@ class CrossAgentPackaging(unittest.TestCase):
             self.assertEqual(len(payload['results']), 1)
             self.assertEqual(payload['results'][0]['target'], 'codex')
             self.assertEqual(payload['results'][0]['action'], 'would_install')
+
+    def test_v310_bilingual_guides_and_prompts_present_and_linked(self):
+        docs = (
+            'references/USER_GUIDE_V3.10_EN.md',
+            'references/HUONG_DAN_V3.10_VI.md',
+            'references/PROMPTS_V3.10_EN.md',
+            'references/PROMPTS_V3.10_VI.md',
+        )
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        skill = (ROOT / 'SKILL.md').read_text(encoding='utf-8')
+        for rel in docs:
+            self.assertTrue((ROOT / rel).is_file(), rel)
+            self.assertIn(rel, readme)
+            self.assertIn(rel, skill)
+        en_ids = re.findall(r'^### ([A-Z]\d{2})\s+—', (ROOT / 'references/PROMPTS_V3.10_EN.md').read_text(encoding='utf-8'), re.M)
+        vi_ids = re.findall(r'^### ([A-Z]\d{2})\s+—', (ROOT / 'references/PROMPTS_V3.10_VI.md').read_text(encoding='utf-8'), re.M)
+        self.assertEqual(len(en_ids), 25)
+        self.assertEqual(en_ids, vi_ids)
 
 
 if __name__ == '__main__':

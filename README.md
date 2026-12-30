@@ -9,7 +9,7 @@
 ![KiCad](https://img.shields.io/badge/KiCad-8%20%7C%209%20%7C%2010%20%7C%2011%20IPC-2ea043?style=flat)
 ![Agents](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-0969da?style=flat)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat)
-![Tests](https://img.shields.io/badge/tests-592%20passing-238636?style=flat)
+![Tests](https://img.shields.io/badge/tests-593%20passing-238636?style=flat)
 ![Rules](https://img.shields.io/badge/criteria-457%20rules%20%C2%B7%2025%20conflicts-8957e5?style=flat)
 
 *Fail-closed PCB design governance for AI agents: 457 embedded engineering criteria, KiCad 10 native 3D/SVG visual review, KiCad 9/10/11 IPC (`kipy`) & MCP edit auditing, quarantined multi-layer routing, Design Variants & Jobsets, and external Ed25519 human approval gates.*
@@ -267,7 +267,7 @@ KiCad_auto_layout/
 ├── references/                 # Deep engineering standards, command reference & EN/VI guides
 ├── examples/                   # Verified demo boards, routing models & review fixtures
 ├── docs/assets/                # Real KiCad 10 renders & solver visualizations used in documentation
-└── tests/                      # 592 cross-platform regression tests (Linux, macOS, Windows)
+└── tests/                      # 593 cross-platform regression tests (Linux, macOS, Windows)
 ```
 
 ---
@@ -279,8 +279,9 @@ KiCad_auto_layout/
 | **Start Here** | [SKILL.md](SKILL.md) · [policy/CURRENT_POLICY.md](policy/CURRENT_POLICY.md) · [references/STAGE_INDEX.md](references/STAGE_INDEX.md) · [references/COMMAND_REFERENCE.md](references/COMMAND_REFERENCE.md) |
 | **Stage Playbooks** | [Stage 1 Schematic](playbooks/STAGE_01_SCHEMATIC.md) · [Stage 2 Placement](playbooks/STAGE_02_PLACEMENT.md) · [Stage 3 Routing](playbooks/STAGE_03_ROUTING.md) · [Stage 4 Optimization](playbooks/STAGE_04_OPTIMIZATION.md) · [Stage 5 Release](playbooks/STAGE_05_RELEASE.md) |
 | **Audit & Bridge Playbooks** | [MCP & kipy IPC Bridge](playbooks/MCP_EXECUTION_BRIDGE.md) · [External Autorouters](playbooks/EXTERNAL_AUTOROUTERS.md) · [Hardware-as-Code Bridge](playbooks/HARDWARE_AS_CODE_BRIDGE.md) · [Design Review](playbooks/DESIGN_REVIEW.md) · [Design Repair](playbooks/DESIGN_REPAIR.md) |
-| **Technical Guides (EN)** | [V3.8+ Candidate Layout Guide](references/V38_STABLE_GUIDE.md) · [V3.7 KiCad 10 Qualification](references/V37_STABLE_RELEASE.md) · [Technical Index](references/TECHNICAL_INDEX.md) · [Approval & Evidence](references/APPROVAL_AND_EVIDENCE.md) |
-| **Hướng dẫn Tiếng Việt (VI)** | [Hướng dẫn V3.8 (VI)](references/HUONG_DAN_V3.8_VI.md) · [Hướng dẫn V3.7 (VI)](references/HUONG_DAN_V3.7_VI.md) · [Mẫu Prompt V3.8 (VI)](references/PROMPTS_V3.8_VI.md) · [Mẫu Prompt V3.7 (VI)](references/PROMPTS_V3.7_VI.md) |
+| **V3.10.0 Guides & Prompts (EN)** | **[V3.10.0 User Guide (EN)](references/USER_GUIDE_V3.10_EN.md)** · **[V3.10.0 Prompt Library — 25 Prompts (EN)](references/PROMPTS_V3.10_EN.md)** · [Technical Index](references/TECHNICAL_INDEX.md) · [Approval & Evidence](references/APPROVAL_AND_EVIDENCE.md) |
+| **Hướng dẫn & Prompt V3.10.0 (VI)** | **[Hướng dẫn V3.10.0 (VI)](references/HUONG_DAN_V3.10_VI.md)** · **[Bộ 25 Prompt Mẫu V3.10.0 (VI)](references/PROMPTS_V3.10_VI.md)** |
+| **Historical V3.7 / V3.8 Reference** | [V3.8 Candidate Layout Guide (EN)](references/V38_STABLE_GUIDE.md) · [V3.7 Qualification (EN)](references/V37_STABLE_RELEASE.md) · [Hướng dẫn V3.8 (VI)](references/HUONG_DAN_V3.8_VI.md) · [Hướng dẫn V3.7 (VI)](references/HUONG_DAN_V3.7_VI.md) · [Prompt V3.8 (VI)](references/PROMPTS_V3.8_VI.md) · [Prompt V3.7 (VI)](references/PROMPTS_V3.7_VI.md) |
 | **Release & Validation** | [CHANGELOG.md](CHANGELOG.md) · [VALIDATION_V310.txt](VALIDATION_V310.txt) |
 
 ---
@@ -288,7 +289,7 @@ KiCad_auto_layout/
 ## Verification & Hard Safety Invariants
 
 - **Cross-Platform CI Matrix:** Verified on `ubuntu-latest`, `windows-latest`, and `macos-latest` across Python `3.10`, `3.12`, and `3.13` ([`.github/workflows/python-regression.yml`](.github/workflows/python-regression.yml)).
-- **Regression & Static Quality:** `592/592` unit tests passing; `154` Python files checked with `0` findings (`scripts/static_quality_v362.py` + `ruff`).
+- **Regression & Static Quality:** `593/593` unit tests passing; `154` Python files checked with `0` findings (`scripts/static_quality_v362.py` + `ruff`).
 - **Governance Immutability:** `policy_sha256` and `validator_sha256` verified and recorded in [`VALIDATION_V310.txt`](VALIDATION_V310.txt).
 
 **Four Non-Negotiable Safety Rules:**

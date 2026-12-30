@@ -11,3 +11,5 @@ Read `policy/CURRENT_POLICY.md`. Technical guides are references, not independen
 | 5 pcba_release | `playbooks/STAGE_05_RELEASE.md` | `agents/manufacturing_agent.md` |
 
 REVIEW: `playbooks/DESIGN_REVIEW.md`. REPAIR: `playbooks/DESIGN_REPAIR.md`. MCP Bridge: `playbooks/MCP_EXECUTION_BRIDGE.md`. External Autorouters: `playbooks/EXTERNAL_AUTOROUTERS.md`. Hardware-as-Code: `playbooks/HARDWARE_AS_CODE_BRIDGE.md`. Legacy: `LEGACY_SCHEMAS.md`.
+
+V3.10.0 User Guides & Prompt Libraries: `references/USER_GUIDE_V3.10_EN.md`, `references/HUONG_DAN_V3.10_VI.md`, `references/PROMPTS_V3.10_EN.md`, `references/PROMPTS_V3.10_VI.md`.

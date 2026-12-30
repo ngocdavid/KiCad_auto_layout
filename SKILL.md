@@ -73,6 +73,8 @@ Use absolute script paths and new report paths outside `.pcb-agent-evidence/` an
 
 ## 4. Deep References (Load On Demand)
 
+- V3.10.0 User Guide: [references/USER_GUIDE_V3.10_EN.md](./references/USER_GUIDE_V3.10_EN.md) ([Tiếng Việt](./references/HUONG_DAN_V3.10_VI.md))
+- V3.10.0 Prompt Library (25 prompts): [references/PROMPTS_V3.10_EN.md](./references/PROMPTS_V3.10_EN.md) ([Tiếng Việt](./references/PROMPTS_V3.10_VI.md))
 - Current stage playbooks & agents: [references/STAGE_INDEX.md](./references/STAGE_INDEX.md)
 - Technical guides & rule catalogs: [references/TECHNICAL_INDEX.md](./references/TECHNICAL_INDEX.md)
 - V3.8+ candidate layout & quarantine guide: [references/V38_STABLE_GUIDE.md](./references/V38_STABLE_GUIDE.md) ([Vietnamese](./references/HUONG_DAN_V3.8_VI.md))
