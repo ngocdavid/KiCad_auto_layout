@@ -90,4 +90,4 @@ def LoadBoard(path):return Board()
                 with self.assertRaises(ValueError):append_copper(p,q,d,plan(d))
                 self.assertFalse(q.exists())
     def test_production_stamp(self):
-        self.assertEqual(policy_stamp(),{'policy_sha256':'c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd','validator_sha256':'76a44550ac2b72c14675e04b51a89b54ca3f5ac001487ca49ba52307290c2ee9'})
+        self.assertEqual(policy_stamp(),{'policy_sha256':'c1cf9237bedfcc7f011d188b6a82bce7abe5de4c791ba796d17fa19cfe8d6bdd','validator_sha256':'5d195730a64be2b5ef1808225f275395b9fb0af97e05a096133742cd9cd00d52'})

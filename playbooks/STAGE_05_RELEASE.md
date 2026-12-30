@@ -9,7 +9,7 @@ Read `policy/CURRENT_POLICY.md`; roles: `agents/manufacturing_agent.md`.
 `release_manifest`, `fab_package`, `assembly_package`, `engineering_gate`
 
 ## Tools and technical references
-`scripts/pcba_release.py`, `scripts/native_check.py`, `scripts/routing_quality_check.py`, `scripts/engineering_audit.py`
+`scripts/pcba_release.py` (supports KiCad 10 `--variant`, `--jobset`, `--with-renders`), `scripts/bom_audit.py` (DNP/variant-aware), `scripts/native_check.py`, `scripts/routing_quality_check.py`, `scripts/engineering_audit.py`
 
 `references/APPROVAL_AND_EVIDENCE.md`, `references/REPORT_SCHEMAS.md`, `references/COMMAND_REFERENCE.md`
 

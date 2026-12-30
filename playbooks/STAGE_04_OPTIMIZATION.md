@@ -9,7 +9,7 @@ Read `policy/CURRENT_POLICY.md`; roles: `agents/review_agent.md`.
 `board`, `drc_report`, `comparison_report`, `return_path_review`, `engineering_gate`
 
 ## Tools and technical references
-`scripts/routing_quality_check.py`, `scripts/routing_compare.py`, `scripts/engineering_audit.py`, `scripts/engineering_pipeline.py`, `scripts/native_check.py`
+`scripts/routing_quality_check.py`, `scripts/routing_compare.py`, `scripts/engineering_audit.py`, `scripts/engineering_pipeline.py`, `scripts/native_check.py`, `scripts/visual_review.py` (`skillctl visual-review` for final visual sign-off renders)
 
 `references/LEGACY_ROUTING_REPAIR.md`, `references/PROFESSIONAL_ROUTING_GUIDE.md`, `references/ENGINEERING_V34_GUIDE.md`
 

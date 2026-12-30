@@ -1,3 +1,17 @@
+# V3.9.0 — Skill/Plugin Packaging, Unified CLI & KiCad 10 Native Enhancements
+
+- **Skill & Antigravity Plugin packaging (Package 1):**
+  - Rewrote `SKILL.md` for concise progressive disclosure; added `plugin.json`, `rules/AGENTS.md`, `skills/kicad-auto-layout/SKILL.md`, and `mcp_config.example.json`.
+  - Unified quarantined layout and visual inspection entrypoints under `scripts/skillctl.py` (`layout`, `visual-review`, and extended `release` flags); legacy `layout_v38.py` and `layout_rc3.py` preserved.
+- **KiCad 10 Native Automation (Package 2):**
+  - Added `scripts/visual_review.py` (`skillctl visual-review`) using `kicad-cli pcb render` (Top/Bottom/Iso PNG) and `kicad-cli pcb/sch export svg` with source SHA-256 immutability verification and multimodal review checklist.
+  - Extended `scripts/pcba_release.py` with KiCad 10 `--variant`, `--jobset` / `--jobset-output`, `--with-renders`, `--kicad-cli`, and Safe-Path imports while keeping mandatory ERC/DRC gates fail-closed.
+  - Upgraded `scripts/bom_audit.py` for DNP/Design Variant awareness, duplicate reference detection, and supplier PN column discovery.
+  - Extended `scripts/kicad_capabilities.py` and `policy/kicad_capabilities_v37.json` to probe and document KiCad 10 `pcb render`, `pcb export svg`, `jobset run`, Design Variants, Graphical DRC, and Time-Domain Tuning.
+- **Cross-platform CI hardening:**
+  - Added `resolve_path()` in `common/path_utils.py` to resolve ancestor symlinks (macOS `/var -> /private/var`) and Windows 8.3 short paths (`RUNNER~1`) on Python 3.10 when output leaf paths do not yet exist.
+  - Updated `validator_sha256` intentionally (policy SHA-256 unchanged; all 457 rules and 25 conflicts preserved).
+
 # V3.8.0 Stable — qualified scope promotion
 
 - Documentation and distribution metadata only; no executable or JSON changes from RC4.

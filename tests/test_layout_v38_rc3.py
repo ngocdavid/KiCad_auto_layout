@@ -49,7 +49,7 @@ class RC3(unittest.TestCase):
     def test_cli_safe_path(self):
         r=subprocess.run([sys.executable,*(['-P'] if sys.version_info>=(3,11) else []),str(ROOT/'scripts/layout_rc3.py'),'--help'],capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr)
     def test_stamp(self):
-        self.assertEqual(policy_stamp()['validator_sha256'],'76a44550ac2b72c14675e04b51a89b54ca3f5ac001487ca49ba52307290c2ee9')
+        self.assertEqual(policy_stamp()['validator_sha256'],'5d195730a64be2b5ef1808225f275395b9fb0af97e05a096133742cd9cd00d52')
     def test_unsigned_project(self):
         with tempfile.TemporaryDirectory() as t,self.assertRaises(ValueError):scope(t,base.fixture(),'G')
 class SignedRC3(unittest.TestCase):

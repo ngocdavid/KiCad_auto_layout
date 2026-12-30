@@ -49,7 +49,8 @@
         "expert_rank.py",
         "routing_style_extract.py",
         "routing_strategy.py",
-        "constraint_compile.py"
+        "constraint_compile.py",
+        "visual_review.py"
       ],
       "required_evidence": [
         "board",
@@ -83,7 +84,8 @@
         "routing_quality_check.py",
         "engineering_audit.py",
         "native_check.py",
-        "project_rules.py"
+        "project_rules.py",
+        "visual_review.py"
       ],
       "required_evidence": [
         "board",
@@ -112,7 +114,8 @@
         "routing_compare.py",
         "engineering_audit.py",
         "engineering_pipeline.py",
-        "native_check.py"
+        "native_check.py",
+        "visual_review.py"
       ],
       "required_evidence": [
         "board",

@@ -8,6 +8,7 @@ from collections import Counter
 from routing_quality.board import parse,children,scalar,load_board,netname,Quoted
 from .router import verify,digest,nm
 from .review import prepare
+from common.path_utils import resolve_path
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -89,7 +90,7 @@ def issues(raw):
 
 
 def stage(project,destination,doc,candidate,cli='kicad-cli',execute=False,inspector=None,scope_check=None):
-    project=Path(project).resolve();dest=Path(destination).resolve();src=Path(doc['source_board']).resolve()
+    project=resolve_path(project);dest=resolve_path(destination);src=resolve_path(doc['source_board'])
     if doc.get('mode')!='NATIVE_EXPERIMENT' or not project.is_dir() or src.parent!=project or src.suffix!='.kicad_pcb' or src.is_symlink():raise ValueError('Native reviewed model and root board required')
     if dest.exists() or project==dest or project in dest.parents or dest in project.parents:raise ValueError('New independent destination required')
     if (project/'REJECTED_CANDIDATE.txt').exists():raise ValueError('Cannot stage from quarantine')

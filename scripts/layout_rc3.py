@@ -9,6 +9,7 @@ from layout_v38.router import plan,verify,digest
 from layout_v38.review import prepare
 from layout_v38.transaction import stage,sha
 from layout_native_v38 import inspect
+from common.path_utils import resolve_path
 
 
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8'))
@@ -40,10 +41,10 @@ def main():
         q.add_argument('-o','--output',required=True)
     a=p.parse_args()
     try:
-        out=Path(a.output).resolve()
+        out=resolve_path(a.output)
         if out.exists() or out.suffix.lower()!='.json' or any(x in out.parts for x in ('.pcb-agent-evidence','release')):raise ValueError('New external JSON report required')
         if a.cmd.startswith('signed-') or a.cmd=='prefix-template':
-            root=Path(a.project).resolve();d=model(a.model);receipt=load(a.receipt) if a.receipt else None
+            root=resolve_path(a.project);d=model(a.model);receipt=load(a.receipt) if a.receipt else None
             # Fresh actual extraction rather than trusting a user-edited reviewed model.
             if digest(prepare(inspect(Path(d['source_board'])),d['review_spec']))!=digest(d):raise ValueError('Model differs from current native extraction')
             if a.cmd=='prefix-template':r=scope(root,d,a.group,receipt,draft=True)
@@ -57,7 +58,7 @@ def main():
                 elif a.cmd=='signed-quality':r=quality_report(sd,load(a.candidate))
                 elif a.cmd=='signed-optimize':r=optimize(sd,a.attempts)
                 else:
-                    dest=Path(a.destination).resolve()
+                    dest=resolve_path(a.destination)
                     if out.is_relative_to(root) or out.is_relative_to(dest):raise ValueError('Transaction report must be external to project trees')
                     r=stage(root,dest,sd,load(a.candidate),a.kicad_cli,a.execute,inspect,check)
         elif a.cmd=='native-tree':

@@ -10,6 +10,10 @@ from rule_engine.registry import ids,conflicts,registry
 from board_model import read,metrics,geometry
 from board_model.compare import compare as board_compare
 from evidence_engine.review import draft as full_draft,dependency_manifest,dependency_status
+from common.path_utils import resolve_path
+
+LAYOUT_V38_CMDS={'geometry','review-template','prepare','plan','verify','fanout','stage','audit-external','freerouting','benchmark'}
+LAYOUT_RC3_CMDS={'optimize','quality','tree','native-tree','auto-fanout','prefix-template','signed-plan','signed-verify','signed-quality','signed-optimize','signed-stage'}
 
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 def stage_policy():
@@ -86,8 +90,8 @@ def impact(root,inventory):
 def emit(obj,out,root,inputs=()):
     text=obj if isinstance(obj,str) else json.dumps(obj,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
     if out:
-        path=Path(out).resolve()
-        if path in {Path(x).resolve() for x in inputs if x}:raise ValueError('Output aliases input')
+        root=resolve_path(root); path=resolve_path(out)
+        if path in {resolve_path(x) for x in inputs if x}:raise ValueError('Output aliases input')
         # Reports outside project, or dedicated review/evidence folder, new files only.
         if path.is_relative_to(root) and not any(path.is_relative_to(root/d) for d in ('review','evidence')):raise ValueError('Output must be outside project or within review/evidence; never overwrite snapshots')
         if path.is_relative_to(root/'.pcb-agent-evidence') or path.suffix.lower() not in ('.json','.md','.txt'):raise ValueError('Unsafe report path')
@@ -110,13 +114,30 @@ def main():
     q=sub.add_parser('compare');q.add_argument('before');q.add_argument('after');q.add_argument('-o','--output')
     q=sub.add_parser('dependencies');q.add_argument('mapping');q.add_argument('--check',action='store_true');q.add_argument('-o','--output')
     q=sub.add_parser('verify');q.add_argument('--stage',choices=list('12345'),required=True)
-    q=sub.add_parser('release');q.add_argument('--output',required=True);q.add_argument('--execute',action='store_true')
-    a=p.parse_args();root=Path(a.project).resolve();cmd=a.cmd
-    if cmd in ('doctor','init','verify','release'):
+    q=sub.add_parser('release');q.add_argument('--output',required=True);q.add_argument('--execute',action='store_true');q.add_argument('--variant');q.add_argument('--jobset');q.add_argument('--jobset-output');q.add_argument('--with-renders',action='store_true');q.add_argument('--kicad-cli',default='kicad-cli')
+    q=sub.add_parser('visual-review');q.add_argument('board');q.add_argument('--out-dir','-o',required=True);q.add_argument('--schematic');q.add_argument('--variant');q.add_argument('--width',type=int,default=1600);q.add_argument('--height',type=int,default=900);q.add_argument('--quality',choices=['basic','high'],default='basic');q.add_argument('--iso',action='store_true');q.add_argument('--skip-render',action='store_true');q.add_argument('--kicad-cli',default='kicad-cli');q.add_argument('--dry-run',action='store_true')
+    q=sub.add_parser('layout',help='Unified proxy for quarantined V3.8 layout commands (layout_v38.py + layout_rc3.py)');q.add_argument('subcommand',choices=sorted(LAYOUT_V38_CMDS|LAYOUT_RC3_CMDS));q.add_argument('layout_args',nargs=argparse.REMAINDER)
+    a=p.parse_args();root=resolve_path(a.project);cmd=a.cmd
+    if cmd in ('doctor','init','verify','release','visual-review','layout'):
         if cmd=='doctor':script='doctor.py';args=[]
         elif cmd=='init':script='workflow.py';args=['--project',str(root),'init']+(['--v37'] if a.v37 else [])
         elif cmd=='verify':script='workflow.py';args=['--project',str(root),'check',a.stage]
-        else:script='pcba_release.py';args=['--project',str(root),'--output',a.output]+(['--execute'] if a.execute else [])
+        elif cmd=='visual-review':
+            script='visual_review.py';args=[a.board,'--out-dir',a.out_dir,'--project',str(root),'--width',str(a.width),'--height',str(a.height),'--quality',a.quality,'--kicad-cli',a.kicad_cli]
+            if a.schematic:args+=['--schematic',a.schematic]
+            if a.variant:args+=['--variant',a.variant]
+            if a.iso:args.append('--iso')
+            if a.skip_render:args.append('--skip-render')
+            if a.dry_run:args.append('--dry-run')
+        elif cmd=='layout':
+            script='layout_v38.py' if a.subcommand in LAYOUT_V38_CMDS else 'layout_rc3.py'
+            args=[a.subcommand,*a.layout_args]
+        else:
+            script='pcba_release.py';args=['--project',str(root),'--output',a.output,'--kicad-cli',a.kicad_cli]+(['--execute'] if a.execute else [])
+            if a.variant:args+=['--variant',a.variant]
+            if a.jobset:args+=['--jobset',a.jobset]
+            if a.jobset_output:args+=['--jobset-output',a.jobset_output]
+            if a.with_renders:args.append('--with-renders')
         return subprocess.run([sys.executable,str(ROOT/'scripts'/script),*args],timeout=1800).returncode
     if cmd=='status':obj=status(root)
     elif cmd=='preflight':obj=preflight(root,a.stage)

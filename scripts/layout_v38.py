@@ -9,6 +9,7 @@ from layout_v38.fanout import fanout
 from layout_v38.transaction import stage,audit_external,sha
 from layout_v38.external import freerouting
 from layout_native_v38 import inspect
+from common.path_utils import resolve_path
 
 def load(path):return json.loads(Path(path).read_text(encoding='utf-8'))
 def emit(value,path):
@@ -37,7 +38,7 @@ def main():
     a=cmd('benchmark','model');a.add_argument('--repeats',type=int,default=3)
     args=p.parse_args();c=args.command
     try:
-        out=Path(args.output).resolve()
+        out=resolve_path(args.output)
         if out.exists() or out.suffix.lower()!='.json':raise ValueError('New .json output required')
         if any(part in ('.pcb-agent-evidence','release') for part in out.parts):raise ValueError('Do not write into signed evidence or manufacturing package')
         if c=='geometry':r=inspect(Path(args.board))
@@ -49,7 +50,7 @@ def main():
         elif c=='verify':r=verify(checked_doc(args.model),load(args.candidate))
         elif c=='fanout':r=fanout(checked_doc(args.model),load(args.request))
         elif c=='stage':
-            project=Path(args.project).resolve();destination=Path(args.destination).resolve()
+            project=resolve_path(args.project);destination=resolve_path(args.destination)
             if out.is_relative_to(project) or out.is_relative_to(destination):raise ValueError('Transaction report must be external to both project trees')
             r=stage(project,destination,checked_doc(args.model),load(args.candidate),args.kicad_cli,args.execute,inspect)
         elif c=='audit-external':

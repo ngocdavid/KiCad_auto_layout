@@ -12,10 +12,19 @@ def validate_relative(name):
         raise ValueError('Path is not portable to Windows: '+name)
     return PurePosixPath(name)
 
+def resolve_path(path):
+    """Resolve existing ancestor symlinks and Windows 8.3 short names even for new leaf paths."""
+    p=Path(path).absolute(); tail=[]
+    while not p.exists() and p.parent!=p:
+        tail.append(p.name); p=p.parent
+    base=p.resolve()
+    for part in reversed(tail): base=base/part
+    return base
+
 def relative_name(root, path):
-    root_abs=Path(root).absolute(); resolved_root=root_abs.resolve(); path=Path(path)
+    root_abs=Path(root).absolute(); resolved_root=resolve_path(root_abs); path=Path(path)
     # Lexical name preserves project membership; resolve separately to reject escape.
-    absolute=path.absolute(); resolved_path=absolute.resolve()
+    absolute=path.absolute(); resolved_path=resolve_path(absolute)
     if not resolved_path.is_relative_to(resolved_root):
         raise ValueError('Path escapes project: '+str(path))
     if absolute.is_relative_to(resolved_root):

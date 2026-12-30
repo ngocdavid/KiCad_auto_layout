@@ -1,30 +1,37 @@
-# KiCad Auto Layout V3.8.0 Stable
+# KiCad Auto Layout V3.9.0
 
-**V3.8.0 Stable — qualified scope only.** Based on the supplied RC4 native qualification report (Ubuntu 24.04, KiCad 10.0.8). All executable Python and JSON are unchanged from RC4. Production approval remains the V3.7 signed five-stage schema with the RC4 validator identity. V3.8 layout candidates remain opt-in and permanently quarantined; no automatic promotion. Read `references/V38_STABLE_GUIDE.md` for current commands, scope and migration. Historical RC guides are subordinate to current policy.
+Governed five-stage KiCad 8/9/10 PCB engineering skill & Antigravity plugin:
+457 design criteria, 25 conflict groups, multimodal visual review (`kicad-cli pcb render` / SVG),
+KiCad 10 Design Variants & Jobsets, quarantined layout experiments, and external Ed25519 human approval gates.
 
 ## Quick start
-```
+```bash
 python scripts/bootstrap.py
-python scripts/doctor.py
+python scripts/skillctl.py doctor
 python -m unittest discover -s tests -v
 python scripts/skillctl.py --project PROJECT init --v37
 python scripts/skillctl.py --project PROJECT status
 python scripts/skillctl.py --project PROJECT context --stage 1
 ```
-Use the virtual environment Python after bootstrap. Use absolute paths to scripts. `workflow.py init` without `--v37` retains V3.6. No signing by agent. Set the trusted `PCB_AGENT_REQUIRE_V37=1` after V3.7 initialization/migration. Do not change trust anchors from Agent. Read `references/HUONG_DAN_V3.7_VI.md` for exact evidence and CLI instructions.
+Use the virtual environment Python after bootstrap and absolute script paths. `workflow.py init` without `--v37` retains V3.6. Never sign from the agent; set `PCB_AGENT_REQUIRE_V37=1` in trusted launchers for V3.7+ projects.
 
-## Headless review
-```
+## Visual & headless review
+```bash
 python scripts/skillctl.py --project PROJECT inspect PROJECT/board.kicad_pcb
+python scripts/skillctl.py --project PROJECT review PROJECT/board.kicad_pcb --native-drc
+python scripts/skillctl.py --project PROJECT visual-review PROJECT/board.kicad_pcb --out-dir review/visual --schematic PROJECT/board.kicad_sch --iso
 python scripts/quality.py PROJECT/board.kicad_pcb -o metrics.json
-python scripts/extract_board.py PROJECT/board.kicad_pcb --backend headless -o inventory.json
-python scripts/native_smoke_v37.py PROJECT/board.kicad_pcb -o smoke.json
 ```
-Headless inventory never authorizes routing; exact courtyard and routing candidate extraction still require verified native geometry. Use `--backend native` for native comparison. Native ERC/DRC and final engineering evidence remain mandatory. Compiler 10 candidate generation is enabled; `native_release_v37.py` runs all 26 qualification candidates; `compiler_probe_v37.py` remains a width-only diagnostic.
+Headless inventory and visual renders never authorize routing or replace native ERC/DRC.
 
-## Workflow
-See references/STAGE_INDEX.md, five playbooks, current policy and the 15 prompts. See references/LEGACY_SCHEMAS.md for explicit migration. Prior detailed technical reference documents remain available; their historical flags do not override the current policy. See VALIDATION_V38_STABLE.txt and CHANGELOG.md for test scope, limitations and acceptance criteria. All 457 rule IDs and 25 conflicts preserved.
+## Unified V3.8+ quarantined layout & Stage 5 release
+```bash
+python scripts/skillctl.py layout plan examples/layout_v38_demo/reviewed_model.json -o /tmp/v38-plan.json
+python scripts/skillctl.py layout optimize examples/layout_v38_demo/reviewed_model.json --attempts 4 -o /tmp/v38-opt.json
+python scripts/skillctl.py --project PROJECT release --output release/pkg --variant DEFAULT --with-renders --execute
+```
+Legacy `scripts/layout_v38.py` and `scripts/layout_rc3.py` remain supported. Candidate layout outputs remain opt-in and permanently quarantined (`REJECTED_CANDIDATE.txt`).
 
-
-## V3.8 layout tools
-Use `scripts/layout_v38.py` and `scripts/layout_rc3.py` (legacy CLI name retained). See `references/V38_STABLE_GUIDE.md` and `references/HUONG_DAN_V3.8_VI.md`.
+## Plugin & documentation
+- Antigravity plugin bundle: `plugin.json`, `rules/AGENTS.md`, `skills/kicad-auto-layout/SKILL.md`, and optional `mcp_config.example.json`.
+- Guides & workflow: `SKILL.md`, `policy/CURRENT_POLICY.md`, `references/STAGE_INDEX.md`, `references/V38_STABLE_GUIDE.md`, `references/HUONG_DAN_V3.8_VI.md`, `references/HUONG_DAN_V3.7_VI.md`, `CHANGELOG.md`, and `VALIDATION_V39.txt`.

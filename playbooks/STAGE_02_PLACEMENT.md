@@ -9,7 +9,7 @@ Read `policy/CURRENT_POLICY.md`; roles: `agents/functional_placement_agent.md`.
 `board`, `footprint_review`, `mechanical_review`, `placement_report`, `engineering_gate`
 
 ## Tools and technical references
-`scripts/placement_geometry_export.py`, `scripts/placement_courtyard.py`, `scripts/expert_review.py`, `scripts/expert_rank.py`, `scripts/routing_style_extract.py`, `scripts/routing_strategy.py`, `scripts/constraint_compile.py`
+`scripts/placement_geometry_export.py`, `scripts/placement_courtyard.py`, `scripts/expert_review.py`, `scripts/expert_rank.py`, `scripts/routing_style_extract.py`, `scripts/routing_strategy.py`, `scripts/constraint_compile.py`, `scripts/visual_review.py` (`skillctl visual-review` for top/bottom PNG + SVG placement checks)
 
 `references/FUNCTIONAL_PLACEMENT.md`, `references/EXPERT_LAYOUT_GUIDE.md`, `references/ROUTING_STRATEGY_V35_GUIDE.md`, `references/PROFESSIONAL_ROUTING_GUIDE.md`
 

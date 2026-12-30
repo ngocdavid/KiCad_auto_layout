@@ -9,7 +9,7 @@ Read `policy/CURRENT_POLICY.md`; roles: `agents/routing_agent.md`.
 `board`, `drc_report`, `routing_report`, `electrical_review`, `project_rules`, `engineering_gate`
 
 ## Tools and technical references
-`scripts/extract_board.py`, `scripts/quality.py`, `scripts/geometry_review.py`, `scripts/routing_strategy.py`, `scripts/route.py`, `scripts/apply_routes.py`, `scripts/routing_quality_check.py`, `scripts/engineering_audit.py`, `scripts/native_check.py`, `scripts/project_rules.py`
+`scripts/extract_board.py`, `scripts/quality.py`, `scripts/geometry_review.py`, `scripts/routing_strategy.py`, `scripts/route.py`, `scripts/apply_routes.py`, `scripts/routing_quality_check.py`, `scripts/engineering_audit.py`, `scripts/native_check.py`, `scripts/project_rules.py`, `scripts/visual_review.py` (`skillctl visual-review` for copper/silk/courtyard inspection)
 
 `references/ARM_ROUTING_RULES.md`, `references/ROUTING_STRATEGY_V35_GUIDE.md`, `references/PROFESSIONAL_ROUTING_GUIDE.md`, `references/ENGINEERING_V34_GUIDE.md`, `references/PERIPHERAL_V36_GUIDE.md`
 

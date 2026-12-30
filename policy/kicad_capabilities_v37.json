@@ -73,7 +73,15 @@
       "fixture": "GENERATED_PAIR"
     }
   },
+  "kicad_10_native": {
+    "visual_render_cli": "AVAILABLE_IN_KICAD_10_CLI",
+    "jobset_run_cli": "AVAILABLE_IN_KICAD_10_CLI",
+    "design_variants_cli": "AVAILABLE_IN_KICAD_10_CLI",
+    "graphical_drc_editor": "GUI_NATIVE_MANUAL_REVIEW",
+    "time_domain_delay_tuning": "GUI_NATIVE_MANUAL_REVIEW",
+    "design_blocks": "GUI_NATIVE_MANUAL_REVIEW"
+  },
   "ipc": "NOT_IMPLEMENTED",
   "headless_geometry": "INVENTORY_ONLY",
-  "note": "Candidate generation enabled for 10 based on supplied RC4 native report and identical target 9/10 DRU syntax; native project verification mandatory. Other 10.x versions require local qualification."
+  "note": "Candidate generation enabled for 10 based on supplied RC4 native report and identical target 9/10 DRU syntax; native project verification mandatory. KiCad 10 visual render, jobset, and design variant CLI wrappers are available via skillctl/visual_review/pcba_release; other 10.x versions require local qualification."
 }
