@@ -1,6 +1,6 @@
 V3.9.0 — Skill/Plugin Packaging, Unified CLI & KiCad 10 Native Automation, 2026-12-30
 Local regression: 565/565 PASS (553 preserved + 12 new V3.9 tests), 32.632 s, Ubuntu 24.04 / Python 3.12.3.
-Local static analysis: 154 Python files, 0 findings (scripts/static_quality_v362.py).
+Local static analysis: 148 Python files, 0 findings (scripts/static_quality_v362.py).
 Local KiCad 10.0.9 probes: doctor.py core_ready=true, native_discovered=true (pcbnew 10.0.9, kicad-cli 10.0.9: drc_json, bom_variant, pcb_render, pcb_svg, jobset_run).
 Local KiCad 10.0.9 visual-review smoke: VISUAL_ARTIFACTS_READY_REVIEW_REQUIRED (pcb_top.png, pcb_bottom.png, pcb_iso.png, pcb_front.svg, pcb_back.svg, source_unchanged=true).
 Governance preserved: 457 rule IDs, 25 conflicts, V3.7 five-stage external Ed25519 approval schema, V3.8+ layout permanent quarantine.

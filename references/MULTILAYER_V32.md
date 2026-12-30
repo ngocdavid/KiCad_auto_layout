@@ -9,7 +9,7 @@ Read the original document in `knowledge_base/source_documents/` as a reference,
 - Raw source Custom DRC templates are quarantined inside the source document: do not copy them into a project. Unsupported `priority`, blanket exceptions, ambiguous skew groups and same-net clearance are not emitted by the compiler. It emits a deliberately limited candidate subset, no local exceptions or automatic netclass installation. KiCad 8/9 syntax and semantic behavior require native positive/negative tests on real projects; different netclasses in clearance rules can interact, so inspect precedence and verify both orientations. No native parser is bundled.
 
 ## Integration by stage
-1. Generate stage checklist using `multilayer_review.py --stage 1 -o <new report>`. Identify exact device/MPN, source revision and page, interfaces, rail and timing requirements. Use the classifier as a suggestion only. Record evidence for applicable checks; UNKNOWN is not PASS.
+1. Generate stage checklist using `skillctl.py ledger --stage 1 --inventory <project.json> --full`. Identify exact device/MPN, source revision and page, interfaces, rail and timing requirements. Use the classifier as a suggestion only. Record evidence for applicable checks; UNKNOWN is not PASS.
 2. Review layer role candidates, confirmed physical stackup and mechanical anchors. Generate stage 2 checklist. Populate the project constraint JSON from reviewed sources. Run compiler into a NEW isolated directory. Compare with existing project rules; human approves integration before routing. Do not replace `.kicad_dru` wholesale, alter approved rules or bypass prior approval. Record the actual project rules with the existing `project_rules.py` and workflow when applicable.
 3. Review all routing checks and verify actual netclass assignments, filled copper and DRC. Compiler report is not native DRC or an approval. Use real KiCad on candidate copies and prove rules with deliberately failing and passing fixture cases, including mixed-class clearance. Keep source-specific timing checks separate.
 4. Review routing checklist again plus legacy optimization and compare evidence. Unknown critical applicable requirements block recommendation for approval; obtain reviewer evidence. No self-signing.
@@ -20,7 +20,7 @@ New checklist enforcement is agent-level, not an additional cryptographically en
 ## CLI
 ```
 python3 "$SKILL/scripts/highspeed_classifier.py" CLK_TEST --rise-ns 1 --er-eff 4 --length-mm 50
-python3 "$SKILL/scripts/multilayer_review.py" --stage 2 -o placement-multilayer-review.json
+python3 "$SKILL/scripts/skillctl.py" ledger --stage 2 --inventory project.json --full -o placement-review-draft.json
 python3 "$SKILL/scripts/constraint_compile.py" reviewed-profile.json --out-dir candidate-rules
 ```
 Copy `examples/constraint_profile_v32.json` and replace all illustrative data with project-specific sources. The example deliberately refuses compilation until reviewed. `reviewed: true` is an assertion, NOT cryptographic verification. The compiler does not apply candidate rules, validate impedance, extract datasheets automatically, or implement return-path simulation. Output `CANDIDATE_UNVALIDATED` is expected. Native validation and signed workflow remain mandatory.
